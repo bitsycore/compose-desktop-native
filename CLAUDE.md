@@ -393,8 +393,7 @@ source set (every `.kt` under it). `!<sourceSet>/kotlin/<pkg>/<File>.kt` refuses
 one file inside a grabbed folder - use it for files hand-vendored + edited under
 `src/{commonMain,…}` so the folder copy doesn't shadow them, or for upstream
 files the port doesn't want. A plain `<src> -> <dest>` still pins (or renames on
-copy) a single file. Re-declare `SET_FOLDER` to draw from a second upstream module
-(`:ui` pulls from ui + ui-graphics + ui-text). Every sync re-annotates the
+copy) a single file. Re-declare `SET_FOLDER` to draw from a second upstream module. Every sync re-annotates the
 manifest in place: commented `#     | src -> dest` lines under each folder
 directive list what it expands to, and a trailing `# >>> DIAGNOSTIC GAPS` block
 lists every upstream `.kt` under SET_FOLDER that no directive selects (grouped by
@@ -492,9 +491,11 @@ call sites don't care.
 
 ## Source-set hierarchy (:ui only)
 
-`:ui` owns the Skia RenderBackend + GPU bridges. The SAME source-set tree is used
-by `:ui-graphics` / `:ui-text` for their skiko `actual`s (only the deps differ);
-the `sdl3` cinterop lives in `:sdl-core` (see below). `:ui`'s tree:
+`:ui` owns the Skia RenderBackend + GPU bridges; the `sdl3` cinterop lives in
+`:sdl-core` (see below). `:ui-graphics` mirrors this tree for its few Skia-typed
+helpers; `:ui-skiko` / components-resources / coil use the simpler two-branch
+form (one skiko set per flavour over the same dirs, e.g. `skikoNonAndroidMain` +
+`skikoMingwNonAndroidMain`); `:ui-text` has no skiko at all. `:ui`'s tree:
 
 ```
 commonMain
@@ -661,9 +662,9 @@ drift / vendor-clean guardrails are in
   bound against the skiko fork's flat extern-C surface.
 
 ### Layout / composition wiring
-- `compose/ui/ui/src/commonMain/…/node/ComposeRootHost.kt` - root LayoutNode
+- `compose/ui/ui/src/nativeMain/…/node/ComposeRootHost.kt` - root LayoutNode
   host, hit-test, event dispatch, snapshot observer.
-- `compose/ui/ui/src/commonMain/…/node/impl/ComposeOwner.kt` - the
+- `compose/ui/ui/src/nativeMain/…/node/impl/ComposeOwner.kt` - the
   project `Owner` implementation + `ProjectOwnedLayer` (graphicsLayer / clip /
   alpha bridge).
 - `compose/ui/ui/src/commonMain/…/node/NodeApplier.kt`.
@@ -693,19 +694,18 @@ drift / vendor-clean guardrails are in
   `compose.desktop.native { fonts {} }` bundling of the default fonts.
 
 ### Resources
-- `compose/ui/ui/src/commonMain/…/res/Res.kt` - the project's
+- `compose/ui/ui-graphics/src/commonMain/…/res/Res.kt` - the project's
   `androidx.compose.ui.res` reimpl (`Painter`, `ImageLoader`).
 - `compose/ui/ui/src/nativeMain/…/ResourceIO.kt` - opens `data.kres` once via
   `SDL_GetBasePath()` + parses central directory; each entry served by an
   `fseek + fread`.
 
 ### Apps
-- `demo/src/nativeMain/kotlin/Main.kt` - sidebar demo (`--gpu`, `--screen`,
-  `--screenshot`).
+- `demo/src/nativeMain/kotlin/MainNative.kt` - sidebar demo (`--gpu`, `--screen`,
+  `--screenshot`) + the `--xxxtest` probe dispatch (probes in `probes/`).
 - `apidemo/src/nativeMain/kotlin/Main.kt` - API manager entry.
-  `apidemo/src/nativeMain/kotlin/UiCompat.kt` - project-local
-  `Dialog` / `DropdownMenu` / `DropdownMenuItem` / `TooltipBox` (m3 doesn't
-  ship drop-in equivalents for our anchor / scrim patterns).
+  `apidemo/src/{commonMain,nativeMain,jvmMain}/kotlin/compat/Compat*.kt` - the
+  expect/actual seams for SDL-backed APIs (dialogs, clipboard, memory images, …).
 
 ## Tooling
 

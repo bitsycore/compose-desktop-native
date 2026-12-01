@@ -27,7 +27,7 @@ expect val monoFontFamily: FontFamily?
 // MARK: Default proportional font (seam)
 // ==================
 // PARITY: the native side resolves FontFamily.Default to the BUNDLED NotoSans
-// (SkiaFonts.defaultTypeface is the fallback for every unresolved family), while
+// (BundledFonts, ahead of upstream FontCache's system aliases), while
 // stock Compose Desktop on the JVM resolves it to a SYSTEM font (Segoe UI on
 // Windows, Helvetica on macOS). Different typefaces mean different ascent /
 // descent / line-gap, so identical layout code puts glyphs at a different height

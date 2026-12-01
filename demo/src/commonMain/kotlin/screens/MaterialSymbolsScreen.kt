@@ -24,7 +24,7 @@ import com.compose.sdl.icons.material.symbols.MaterialSymbolsSharp
 
 /** The :material-symbols engine demos: the four variable-font axes (FILL /
    wght / GRAD / opsz), the animated fill transition, and the three style
-   families. Runs the SAME shared code on native (IconFont over Skia) and JVM
+   families. Runs the SAME shared code on native (upstream Font + IconFontIcon) and JVM
    (Skiko direct) - differences between the builds = port bugs. */
 @Composable
 internal fun MaterialSymbolsScreen() {

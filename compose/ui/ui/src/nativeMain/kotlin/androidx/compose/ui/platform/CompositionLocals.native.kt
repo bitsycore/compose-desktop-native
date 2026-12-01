@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION")
 
-// VENDOR-REIMPL: compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/CompositionLocals.skiko.kt @ v1.12.0
+// VENDOR-REIMPL: compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/CompositionLocals.skiko.kt @ v1.13.0
 // Project REIMPLEMENTATION, not a derived copy: same package + signatures,
 // different body (the port replaces upstream's skiko scene/platform layer).
 // Upstream edits to the counterpart do NOT need reconciling here - re-check

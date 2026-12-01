@@ -95,9 +95,9 @@ commonMain.dependencies {
 
     // Coil 3 - no mingwX64 upstream anywhere, and no desktop native at all for
     // its compose layer.
-    implementation("io.coil-kt.coil3:coil-compose:3.6.2")
-    implementation("io.coil-kt.coil3:coil-network-ktor3:3.6.2")
-    implementation("io.coil-kt.coil3:coil-svg:3.6.2")
+    implementation("io.coil-kt.coil3:coil-compose:3.6.3")
+    implementation("io.coil-kt.coil3:coil-network-ktor3:3.6.3")
+    implementation("io.coil-kt.coil3:coil-svg:3.6.3")
 
     // Pulse MVI
     implementation("com.bitsycore.lib:pulse:0.4.1")

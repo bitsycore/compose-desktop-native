@@ -4,9 +4,9 @@
 //   commonMain  - the MaterialSymbols codepoints + the PUBLIC API
 //                 (MaterialSymbols<Style> objects, axis defaults) so
 //                 consumers' shared code and IDE analysis resolve it.
-//   nativeMain  - actual renderer over the port's IconFont pipeline
-//                 (:foundation IconFontIcon; IconFont itself handles the
-//                 SDL3 / Skia renderer split - this module never sees it).
+//   nativeMain  - actual renderer: upstream Font(identity, data,
+//                 variationSettings) (via fontFromBytes) drawn by
+//                 :foundation IconFontIcon.
 //   jvmMain     - actual renderer over Skiko directly (Typeface.makeClone
 //                 per axes combination + TextLine on the native canvas);
 //                 the upstream Font(variationSettings) route is unusable -

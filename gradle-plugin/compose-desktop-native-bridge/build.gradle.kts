@@ -110,12 +110,14 @@ val vGenerateVersion = tasks.register("generateBridgeVersionResource") {
     val vComposeMaterial3 = libs.versions.composeMaterial3.get()
     val vComposeMaterial3Adaptive = libs.versions.composeMaterial3Adaptive.get()
     val vComposeRuntime = libs.versions.composeRuntime.get()
+    val vSkikoMingw = libs.versions.skikoMingw.get()
     val vOut = vVersionDir.get().file("com/bitsycore/compose/sdl/gradle/bridge-version.properties").asFile
     inputs.property("version", vVersion)
     inputs.property("compose", vCompose)
     inputs.property("composeMaterial3", vComposeMaterial3)
     inputs.property("composeMaterial3Adaptive", vComposeMaterial3Adaptive)
     inputs.property("composeRuntime", vComposeRuntime)
+    inputs.property("skikoMingw", vSkikoMingw)
     outputs.dir(vVersionDir)
     doLast {
         vOut.parentFile.mkdirs()
@@ -124,7 +126,8 @@ val vGenerateVersion = tasks.register("generateBridgeVersionResource") {
                 "compose=$vCompose\n" +
                 "composeMaterial3=$vComposeMaterial3\n" +
                 "composeMaterial3Adaptive=$vComposeMaterial3Adaptive\n" +
-                "composeRuntime=$vComposeRuntime\n"
+                "composeRuntime=$vComposeRuntime\n" +
+                "skikoMingw=$vSkikoMingw\n"
         )
     }
 }

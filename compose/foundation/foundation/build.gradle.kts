@@ -1,32 +1,16 @@
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
-// :foundation - androidx.compose.foundation.* AND androidx.compose.animation.*
-// (non-core) vendored VERBATIM from upstream. Sits on :ui (which still owns
-// androidx.compose.ui.*, the Skia renderer, cinterops) + :animation-core.
-//
-// Why the two upstream modules (`:animation` and `:foundation`) are combined
-// here: upstream splits `foundation-layout` off from `foundation`, then has
-// `:animation` `api`(`:foundation-layout`) and `:foundation` `api`(`:animation`).
-// We don't split foundation-layout out, so a single Gradle module owning both
-// packages is the smallest coherent unit that resolves without introducing a
-// 5th module. Keeps the source-package boundary intact (androidx.compose.animation.*
-// stays a distinct package from androidx.compose.foundation.*), only the Gradle
-// module boundary is coalesced.
+// :foundation - androidx.compose.foundation.* vendored VERBATIM from upstream.
+// Sits on :animation / :foundation-layout / :animation-core / :ui, like upstream.
 //
 // Provenance = foundation/compose-fork.txt + scripts/compose-fork/compose.properties.
-// Never hand-edit files under foundation/src/vendor/ - change the manifest and
-// re-run `bash scripts/compose-fork/sync.sh :foundation`.
+// Never hand-edit files under src/vendor/ - change the manifest and re-run
+// `python scripts/compose-fork/sync.py compose/foundation/foundation`.
 //
-// Note on DarkTheme: foundation declares `internal expect fun _isSystemInDarkTheme()`,
-// and its actual lives here as a plain nativeMain kt file (see
-// src/nativeMain/kotlin/androidx/compose/foundation/DarkTheme.native.kt) - a single
-// stub returning false. The upstream skiko per-renderer actuals were dropped
-// when :foundation was split from :ui: expect/actual must live in the same
-// module, and duplicating the skikoRenderer source-set hierarchy on
-// :foundation just to read `LocalSystemTheme` on the Skia path was more build
-// wiring than is worth it for one function no in-repo app calls.
+// DarkTheme: the `_isSystemInDarkTheme()` actual (src/nativeMain/.../DarkTheme.native.kt)
+// asks `systemThemeIsDarkProvider` (installed by the SDL window layer), else false.
 //
-// Publication artifactId (when set up): compose-desktop-native-foundation.
+// Published as com.bitsycore.compose.foundation:foundation.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)

@@ -249,6 +249,6 @@ private val bridgeProperties: Properties by lazy {
 	Properties().apply { stream.use { load(it) } }
 }
 
-private fun bridgeProperty(key: String): String =
+internal fun bridgeProperty(key: String): String =
 	bridgeProperties.getProperty(key)
 		?: throw GradleException("com.bitsycore.compose-desktop-native.bridge: bridge-version.properties has no '$key'")

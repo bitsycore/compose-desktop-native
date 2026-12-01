@@ -51,8 +51,8 @@ kRoot = Path(__file__).resolve().parent.parent
 #           ref clone: ../cmp-ref for compose-multiplatform-core, ../cmp-ref-<repo>
 #           for anything else - overridable via CMP_REF / CMP_REF_<REPO>.
 # upstream  module dir inside that repo; its api/<name>.klib.api is the reference.
-# ours      module dir in THIS repo whose dump mirrors it. Several upstream
-#           modules may map to one of ours (ui-graphics / ui-text merge into :ui).
+# ours      module dir in THIS repo whose dump mirrors it (1:1 - every module
+#           mirrors its upstream counterpart).
 
 kCoreRepo = "compose-multiplatform-core"
 kUmbrellaRepo = "compose-multiplatform"
@@ -64,8 +64,10 @@ kTargets = [
 	(kCoreRepo,     "compose/ui/ui-unit",                    "compose/ui/ui-unit"),
 	(kCoreRepo,     "compose/ui/ui-backhandler",             "compose/ui/ui-backhandler"),
 	(kCoreRepo,     "compose/ui/ui",                         "compose/ui/ui"),
-	(kCoreRepo,     "compose/ui/ui-graphics",                "compose/ui/ui"),
-	(kCoreRepo,     "compose/ui/ui-text",                    "compose/ui/ui"),
+	(kCoreRepo,     "compose/ui/ui-graphics",                "compose/ui/ui-graphics"),
+	(kCoreRepo,     "compose/ui/ui-text",                    "compose/ui/ui-text"),
+	(kCoreRepo,     "compose/ui/ui-skiko",                   "compose/ui/ui-skiko"),
+	(kCoreRepo,     "compose/ui/ui-tooling-preview",         "compose/ui/ui-tooling-preview"),
 	(kCoreRepo,     "compose/animation/animation-core",      "compose/animation/animation-core"),
 	(kCoreRepo,     "compose/animation/animation",           "compose/animation/animation"),
 	(kCoreRepo,     "compose/animation/animation-graphics",  "compose/animation/animation-graphics"),
@@ -73,6 +75,11 @@ kTargets = [
 	(kCoreRepo,     "compose/foundation/foundation",         "compose/foundation/foundation"),
 	(kCoreRepo,     "compose/material/material-ripple",      "compose/material/material-ripple"),
 	(kCoreRepo,     "compose/material3/material3",           "compose/material3/material3"),
+	(kCoreRepo,     "compose/material3/material3-ripple",    "compose/material3/material3-ripple"),
+	(kCoreRepo,     "compose/material3/adaptive/adaptive",   "compose/material3/adaptive/adaptive"),
+	(kCoreRepo,     "compose/material3/adaptive/adaptive-layout", "compose/material3/adaptive/adaptive-layout"),
+	(kCoreRepo,     "compose/material3/adaptive/adaptive-navigation", "compose/material3/adaptive/adaptive-navigation"),
+	(kCoreRepo,     "compose/material3/adaptive/adaptive-navigation3", "compose/material3/adaptive/adaptive-navigation3"),
 	(kCoreRepo,     "navigation3/navigation3-ui",            "navigation3/navigation3-ui"),
 	# Upstream keeps `library` as the leaf dir and sets artifactId by hand; the
 	# port renames the dir to the artifactId (leaf == project name == artifactId).

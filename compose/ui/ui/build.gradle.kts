@@ -57,12 +57,12 @@ kotlin {
                 api(libs.androidx.savedstate)
                 api(libs.androidx.savedstate.compose)
                 api("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
-                api("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
+                api(libs.androidx.lifecycle.runtime.compose)
                 api(libs.androidx.navigation3.runtime)
                 api(libs.androidx.lifecycle.viewmodel.navigation3)
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.okio)
-                implementation("org.jetbrains.kotlinx:atomicfu:0.23.1")
+                implementation(libs.kotlinx.atomicfu)
             }
         }
         // Vendored platform `actual`s + project SDL3 wrappers / Compose native code.

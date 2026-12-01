@@ -156,7 +156,7 @@ needs Navigation 2, which has no desktop-native klibs); use
 Every version is pinned in [`gradle/libs.versions.toml`](gradle/libs.versions.toml),
 the vendored upstream tags in [`compose.properties`](scripts/compose-fork/compose.properties)
 and SDL in [`build-sdl.properties`](scripts/build-sdl/build-sdl.properties).
-Release numbers are `<compose version>-<n>`, e.g. `1.12.2-4`.
+Release numbers are `<compose version>-<n>`, e.g. `1.13.0-1`.
 
 ## Building from source
 

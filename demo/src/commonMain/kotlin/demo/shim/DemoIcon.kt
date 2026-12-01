@@ -14,7 +14,7 @@ import com.compose.sdl.icons.material.symbols.MaterialSymbolsOutlined
 
 /** A platform-neutral icon reference for the shared demo screens. Now that
    :material-symbols exposes its API from commonMain (native draws through the
-   port's IconFont pipeline, JVM through upstream variable-font text), the
+   upstream Font + IconFontIcon, JVM through upstream variable-font text), the
    token resolves to a Material Symbols codepoint on BOTH stacks - the same
    glyphs render everywhere, which is exactly what the parity build compares. */
 enum class DemoIcon {

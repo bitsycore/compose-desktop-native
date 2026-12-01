@@ -38,7 +38,6 @@ import java.util.zip.ZipFile
 // rather than re-publishing it from the fork.
 
 private const val SKIKO_MINGW_VERSION_PROPERTY = "skikoMingwVersion"
-private const val DEFAULT_SKIKO_MINGW_VERSION = "0.150.1-mingw.2"
 
 /**
  * Provisions skiko-windows-x64.dll AND icudtl.dat next to the mingwX64
@@ -52,9 +51,10 @@ private const val DEFAULT_SKIKO_MINGW_VERSION = "0.150.1-mingw.2"
  */
 internal fun installWindowsSkiaDll(inProject: Project) {
 	val vVersion = inProject.providers.gradleProperty(SKIKO_MINGW_VERSION_PROPERTY).orNull
-		?: DEFAULT_SKIKO_MINGW_VERSION
+		// Default: the fork the port's klibs were built against (stamped from the catalog).
+		?: bridgeProperty("skikoMingw")
 	// The official skiko runtime that ships the matching icudtl.dat: strip the
-	// fork's `-mingw.N` suffix (e.g. 0.150.1-mingw.1 -> 0.150.1).
+	// fork's `-mingw.N` suffix (e.g. 0.156.1-mingw.1 -> 0.156.1).
 	val vSkikoVersion = vVersion.substringBefore("-mingw")
 
 	val vDllConfig = inProject.configurations.create("skikoWindowsRuntimeDll") {

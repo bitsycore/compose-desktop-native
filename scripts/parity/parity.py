@@ -38,7 +38,6 @@ OUT = REPO / "build" / "parity"
 TARGETS = {
     "mingwX64":   ("MingwX64",   "demo.exe"),
     "macosArm64": ("MacosArm64", "demo.kexe"),
-    "macosX64":   ("MacosX64",   "demo.kexe"),
     "linuxX64":   ("LinuxX64",   "demo.kexe"),
     "linuxArm64": ("LinuxArm64", "demo.kexe"),
 }
@@ -48,7 +47,9 @@ def host_target() -> str:
     s, m = platform.system(), platform.machine().lower()
     arm = m in ("arm64", "aarch64")
     if s == "Windows": return "mingwX64"
-    if s == "Darwin":  return "macosArm64" if arm else "macosX64"
+    if s == "Darwin":
+        if not arm: raise SystemExit("parity: Intel macOS is not a supported target (macosArm64 only)")
+        return "macosArm64"
     if s == "Linux":   return "linuxArm64" if arm else "linuxX64"
     raise SystemExit(f"parity: unsupported host {s}/{m}")
 

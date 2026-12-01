@@ -51,7 +51,6 @@ kotlin {
         val skikoNativeMain = create("skikoNativeMain") {
             dependsOn(skikoNonAndroidMain)
             kotlin.srcDir("src/vendor/native/kotlin")
-            kotlin.srcDir("src/skikoNativeMain/kotlin")
         }
         get("macosArm64Main").dependsOn(skikoNativeMain)
         get("linuxX64Main").dependsOn(skikoNativeMain)
@@ -71,7 +70,6 @@ kotlin {
             val skikoMingwNativeMain = create("skikoMingwNativeMain") {
                 dependsOn(skikoMingwNonAndroidMain)
                 kotlin.srcDir("src/vendor/native/kotlin")
-                kotlin.srcDir("src/skikoNativeMain/kotlin")
             }
             get("mingwX64Main").dependsOn(skikoMingwNativeMain)
         }

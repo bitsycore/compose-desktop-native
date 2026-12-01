@@ -9,7 +9,7 @@ this file is deleted; a `1.12.x` branch is cut only if a hotfix is ever needed.
 
 | Item | State |
 |---|---|
-| Compose Multiplatform 1.13.0 | **Builds + runs on Windows (mingwX64)**, uncommitted on `chore/compose-1.13.0`: ui-skiko split done, upstream text engine adopted, all demo probes pass, metadata + apiDump + drift/audit clean. macOS / Linux builds not yet verified (needs those hosts). See "Done on the branch". |
+| Compose Multiplatform 1.13.0 | **Builds + runs on Windows (mingwX64)**, committed + pushed on `chore/compose-1.13.0` (5ff1b504): ui-skiko split done, upstream text engine adopted, all demo probes pass, metadata + apiDump + drift/audit clean. macOS / Linux builds not yet verified (needs those hosts). See "Done on the branch". |
 | SDL3 3.4.22 | **Done** (pin bumped, static lib rebuilt + linked on Windows). |
 | skiko fork for 1.13 (`0.156.1-mingw.1`) | **Done**: published to maven.bitsycore.com and tagged `v0.156.1-mingw.1`. |
 | compose-fork tooling | Fixed on the branch (`ab194034`): every script now skips `.claude/` (session worktrees were being synced). Worth landing on `main` on its own. |
@@ -82,7 +82,7 @@ restructured exactly the modules where this port's own Skia code lives:
   `ui-graphics` / `ui-text` no longer depend on skiko: their `commonStubsMain`
   holds stubs, and `ui-skiko` supplies the Skia implementations
   (an implementation registry - see upstream `ImplementationRegistryTest`).
-### Done on the branch (uncommitted, 2026-12-01)
+### Done on the branch (2026-12-01)
 
 Decisions: adopt upstream's text engine (retires the port's hand-written one,
 PLAN.md §6) and vendor verbatim wherever upstream can work.
@@ -182,7 +182,8 @@ touch the same build files.
 
 ### Worth doing
 
-1. **Publish retry cleanup misses 19 artifacts (bug).**
+1. ~~**Publish retry cleanup misses 19 artifacts (bug).**~~ Lists completed
+   by hand (2026-12-01 recheck); generating them from Gradle is still worth it.
    `.github/workflows/publish.yml:155` `MODULES` and `group_of` (lines
    165-178) have no adaptive (4), Koin (4), Coil (7) or Pulse (4) modules, so
    a half-uploaded version of those can never be cleaned and stays poisoned
@@ -210,11 +211,8 @@ touch the same build files.
    `action-gh-release`. Install JDK 25 directly (line 77 installs 21 while
    `gradle/gradle-daemon-jvm.properties` wants 25, so every run downloads a
    second JDK). Same for the skiko fork's `publish-mingw.yml`. *(S)*
-6. **Stale docs.** `CLAUDE.md:42,545` and `TOOLING.md:174,199` say skiko fork
-   `0.150.1-mingw.2`; `CLAUDE.md:793,795` runtime 1.11.1; `CLAUDE.md:803`
-   navigation3-runtime 1.1.4; `compose/foundation/foundation/build.gradle.kts:3-29`
-   header describes a merged animation/foundation-layout module that is split
-   again. Fold into Part 1 step 9. *(S)*
+6. ~~**Stale docs.**~~ Done in the 2026-12-01 recheck (fork version, runtime /
+   navigation3 versions, foundation header, CLAUDE.md paths).
 
 ### Nice to have
 

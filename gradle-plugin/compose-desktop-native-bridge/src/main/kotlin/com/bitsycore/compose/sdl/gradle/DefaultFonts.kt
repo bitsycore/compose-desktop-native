@@ -24,11 +24,10 @@ import java.security.MessageDigest
 //
 // The runtime resolves FontFamily.Default to `font/NotoSans.ttf` (its
 // FontStyle.Italic to `font/NotoSans-Italic.ttf`) and FontFamily.Monospace to
-// `font/NotoSansMono.ttf`, read from data.kres by fixed path (SkiaFonts) - no
-// manifest needed. Without them text still renders - the paragraph's FontCollection
-// falls through to the system FontMgr - but the default typeface is EMPTY: text
-// looks different on every host (fontconfig / DirectWrite / CoreText pick), and
-// anything reading the style's own font metrics sees zeros (issue #5).
+// `font/NotoSansMono.ttf`, read from data.kres by fixed path (registerGenericFonts ->
+// BundledFonts) - no manifest needed. Without them those families resolve to
+// upstream's system fonts (Segoe UI / Consolas, .AppleSystemUIFont / Menlo, Noto
+// Sans / DejaVu), so text looks different on every host (issue #5).
 //
 // The fonts are pinned to an immutable google/fonts commit and SHA-256 verified,
 // downloaded once into the Gradle user home and shared by every project/clean.

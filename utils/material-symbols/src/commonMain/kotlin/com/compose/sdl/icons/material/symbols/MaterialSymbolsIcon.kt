@@ -18,9 +18,8 @@ import androidx.compose.ui.unit.dp
    shared code (and the IDE's common analysis) resolve it directly. Rendering
    goes through the internal expect below:
 
-     native  - the port's IconFont pipeline (:foundation IconFontIcon; the
-               SDL3 / Skia renderer split is handled inside :ui - this module
-               never sees it). Fonts come from data.kres.
+     native  - upstream Font(identity, data, variationSettings) drawn by
+               :foundation IconFontIcon. Fonts come from data.kres.
      jvm     - Skiko directly: the classpath font/<Style>.ttf, cloned per axis
                set (Typeface.makeClone) and drawn as a TextLine.
 

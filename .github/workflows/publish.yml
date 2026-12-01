@@ -68,16 +68,16 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       # SDL3's Linux static build needs the host graphics / audio / input dev
       # headers so its CMake configure can pick up wayland / X11 / ALSA / etc.
@@ -113,7 +113,7 @@ jobs:
       # sysroot) changes without a scripts/build-sdl/ edit.
       - name: Cache libs/
         id: cache-libs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: libs
           key: sdl-libs-v3-${{ matrix.host }}-${{ hashFiles('scripts/build-sdl/**') }}
@@ -151,8 +151,8 @@ jobs:
           set -e
           VER="${PUBLISH_VERSION#v}"
           OWNER="${GITHUB_REPOSITORY%%/*}"
-          # Keep in sync with the module list in settings.gradle.kts.
-          MODULES="sdl-core ui ui-graphics ui-text ui-skiko ui-util ui-geometry ui-unit ui-backhandler ui-tooling-preview animation animation-core animation-graphics foundation foundation-layout material3 material3-ripple material-ripple desktop-native-window navigation3-ui components-resources"
+          # Keep in sync with kPublishedLibs / kAreaGroups in root build.gradle.kts.
+          MODULES="sdl-core ui ui-graphics ui-text ui-skiko ui-util ui-geometry ui-unit ui-backhandler ui-tooling-preview animation animation-core animation-graphics foundation foundation-layout material3 material3-ripple material-ripple adaptive adaptive-layout adaptive-navigation adaptive-navigation3 desktop-native-window navigation3-ui components-resources koin-core-viewmodel koin-compose koin-compose-viewmodel koin-compose-navigation3 coil-core coil coil-compose-core coil-compose coil-svg coil-network-core coil-network-ktor3 pulse pulse-viewmodel pulse-compose pulse-test"
           case "${{ matrix.host }}" in
             macos)   SUFFIXES="-macosarm64" ;;
             linux)   SUFFIXES="-linuxx64 -linuxarm64" ;;
@@ -170,6 +170,11 @@ jobs:
               animation|animation-core|animation-graphics) echo "com.bitsycore.compose.animation" ;;
               material3|material3-ripple) echo "com.bitsycore.compose.material3" ;;
               material-ripple)        echo "com.bitsycore.compose.material" ;;
+              adaptive|adaptive-layout|adaptive-navigation|adaptive-navigation3)
+                                      echo "com.bitsycore.compose.material3.adaptive" ;;
+              koin-*)                 echo "com.bitsycore.koin" ;;
+              coil|coil-*)            echo "com.bitsycore.coil3" ;;
+              pulse|pulse-*)          echo "com.bitsycore.compose.desktop.native.pulse" ;;
               components-resources)   echo "com.bitsycore.compose.components" ;;
               navigation3-ui)         echo "com.bitsycore.navigation3" ;;
               desktop-native-window)  echo "com.bitsycore.compose" ;;
@@ -297,7 +302,7 @@ jobs:
           ls -la dist/
 
       - name: Attach demo + apidemo zips to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           files: dist/*.zip

@@ -26,17 +26,47 @@ import subprocess
 # MARK: Config
 # ==================
 
-CLONES = {
-	"COMPOSE_CORE_REF": pathlib.Path(r"C:\Dev\cmp-ref"),
-	"COMPOSE_REF": pathlib.Path(r"C:\Dev\cmp-ref-compose-multiplatform"),
+REPO = pathlib.Path(__file__).resolve().parents[2]
+PROPS = REPO / "scripts" / "compose-fork" / "compose.properties"
+
+# Pin variable -> candidate clone dir names (siblings of the repo checkout), the
+# same layout sync.py / check-vendor-drift.py use.
+CLONE_NAMES = {
+	"COMPOSE_CORE_REF": ("cmp-ref", "cmp-ref-core"),
+	"COMPOSE_REF": ("cmp-ref-compose-multiplatform",),
 }
-PIN = "v1.12.0"
 
 
-def read_upstream(inClone, inPath):
-	"""Return the file's contents at the pinned ref, or None if absent."""
+def read_pins():
+	"""NAME=value pairs from compose.properties (the pinned upstream refs)."""
+	vPins = {}
+	for vLine in PROPS.read_text(encoding="utf-8").splitlines():
+		vStripped = vLine.strip()
+		if vStripped and not vStripped.startswith("#") and "=" in vStripped:
+			vName, vValue = vStripped.split("=", 1)
+			vPins[vName.strip()] = vValue.strip()
+	return vPins
+
+
+def find_clone(inRepoKey):
+	for vName in CLONE_NAMES.get(inRepoKey, ()):
+		vPath = REPO.parent / vName
+		if (vPath / ".git").exists():
+			return vPath
+	return None
+
+
+PINS = read_pins()
+
+
+def read_upstream(inRepoKey, inPath):
+	"""Return the file's contents at the repo's pinned ref, or None if absent."""
+	vClone = find_clone(inRepoKey)
+	vRef = PINS.get(inRepoKey)
+	if vClone is None or vRef is None:
+		return None
 	vResult = subprocess.run(
-		["git", "-C", str(inClone), "show", f"{PIN}:{inPath}"],
+		["git", "-C", str(vClone), "show", f"{vRef}:{inPath}"],
 		capture_output=True,
 	)
 	if vResult.returncode != 0:
@@ -124,7 +154,7 @@ for vModule, vRepoKey, vUpPath, vCands in vRows:
 			continue
 		vSeen.add(vCand.as_posix())
 		vText = vCand.read_text(encoding="utf-8", errors="replace")
-		vUpstream = read_upstream(CLONES[vRepoKey], vUpPath)
+		vUpstream = read_upstream(vRepoKey, vUpPath)
 		vIdentical = (vUpstream is not None
 		              and strip_fork_header(vText) == strip_fork_header(vUpstream))
 		vEntry = (vCand.as_posix(), vUpstream is not None, vIdentical)
