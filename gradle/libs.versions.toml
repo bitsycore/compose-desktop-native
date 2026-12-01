@@ -43,34 +43,34 @@ kotlin = "2.4.21"
 #  Consumed by the bridge plugin (stamped into bridge-version.properties and
 #  exposed to consumers) and by demo / apidemo / material-symbols.
 
-compose = "1.12.2"
-composeMaterial3 = "1.12.0-alpha03"
+compose = "1.13.0"
+composeMaterial3 = "1.13.0"
 # material3-adaptive rides its own train too. Used ONLY for the apps' JVM parity
 # leg - the native leg gets the vendored :compose:material3:adaptive:* modules.
-composeMaterial3Adaptive = "1.3.0"
-composeRuntime = "1.12.2"
+composeMaterial3Adaptive = "1.4.0-alpha01"
+composeRuntime = "1.13.0"
 # androidx.compose.runtime:runtime-retain (GOOGLE coords) rides the Jetpack train,
 # not CMP's: Google published 1.12.1 and then jumped straight to 1.13.0-alpha, so
 # there is no 1.12.2. CMP 1.12.2's own ui-desktop POM still depends on 1.12.1, so
 # pinning it here IS policy 1 - it is what CMP ships. Keep it separate from
 # composeRuntime; the two only coincidentally matched before 1.12.2.
-composeRuntimeRetain = "1.12.1"
+composeRuntimeRetain = "1.13.0"
 
 # ============
 #  Skia
 
 # CMP 1.12.2 pins skiko 0.150.2, so macOS/Linux use exactly that.
-skiko = "0.150.2"
+skiko = "0.156.1"
 # The bitsycore skiko FORK for mingwX64 (skiko + Skia inside
 # skiko-windows-x64.dll). Its `-mingw.N` base MUST stay equal to `skiko` above.
 # Overridable per-build with -PskikoMingwVersion.
-skikoMingw = "0.150.2-mingw.1"
+skikoMingw = "0.156.1-mingw.1"
 
 # ============
 #  AndroidX  (CMP-pinned - policy 1)
 
 androidxLifecycle = "2.11.0"
-androidxCollection = "1.5.0"
+androidxCollection = "1.6.0"
 # material3-adaptive api-exposes window-core. GOOGLE coordinates like the rest of
 # the androidx stack here - both sets publish linux + mingw + macos for this one.
 androidxWindow = "1.5.1"
@@ -82,7 +82,7 @@ androidxNavigationEvent = "1.1.2"
 # (redirectversions.toml; upstream re-checked navigation3 out of release/1.11).
 # The vendored :navigation3:navigation3-ui is that same 1.1.7 source, so the
 # runtime has to follow it down - a 1.2.0-alpha runtime no longer matches.
-navigation3Runtime = "1.1.7"
+navigation3Runtime = "1.2.0"
 # EXCEPTION to policy 1, deliberate: CMP 1.12.2 builds against savedstate 1.5.0-alpha01,
 # and androidx.lifecycle 2.11.0 *requires* 1.4.0 - but only as a MINIMUM, so
 # 1.5.0 resolves with no conflict. Taken on purpose to hand consumers the newer
