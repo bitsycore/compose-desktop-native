@@ -121,6 +121,15 @@ class ComposeRootHost(inDensity: Float = 1f) {
 	val softwareKeyboardController: androidx.compose.ui.platform.SoftwareKeyboardController
 		get() = mOwner.softwareKeyboardController
 
+	// Upstream's common locals for this host's Owner, as upstream's own scene provides around
+	// its content: LocalOwner plus the locals derived from it. Since Compose 1.13 every
+	// platform local defaults to `LocalOwner.currentValue.<x>`, so nothing reads correctly
+	// without it. :ui-internal (LocalOwner / ProvideCommonCompositionLocals), hence the wrapper.
+	@androidx.compose.runtime.Composable
+	fun ProvideOwnerLocals(content: @androidx.compose.runtime.Composable () -> Unit) {
+		androidx.compose.ui.platform.ProvideCommonCompositionLocals(mOwner, content)
+	}
+
 	// PointerIconService and its composition local are :ui-internal, so ComposeWindow
 	// can't provide the local directly. This wrapper seeds it from the owner so
 	// Modifier.pointerHoverIcon reaches pointerIconService (which applies the SDL cursor).

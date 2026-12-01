@@ -2,6 +2,8 @@ SET_REPO=https://github.com/JetBrains/compose-multiplatform-core@<COMPOSE_CORE_R
 SET_FOLDER=compose/ui/ui-graphics/src
 
 commonMain/kotlin/ -> src/vendor/common/kotlin/
+#     | commonMain/kotlin/androidx/compose/ui/graphics/BaseMeshGradientRenderer.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/BaseMeshGradientRenderer.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/BaseShaderMeshGradientRenderer.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/BaseShaderMeshGradientRenderer.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Bezier.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Bezier.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/BlendMode.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/BlendMode.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Brush.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Brush.kt
@@ -10,6 +12,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Color.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Color.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/ColorFilter.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/ColorFilter.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/ColorMatrix.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/ColorMatrix.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/DefaultMeshGradientRenderer.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/DefaultMeshGradientRenderer.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Degrees.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Degrees.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/ExperimentalGraphicsApi.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/ExperimentalGraphicsApi.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/FilterQuality.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/FilterQuality.kt
@@ -21,6 +24,10 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/graphics/IntervalTree.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/IntervalTree.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/LayerOutsets.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/LayerOutsets.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Matrix.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Matrix.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradient.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradient.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradientConfig.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradientConfig.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradientTessellation.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradientTessellation.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Outline.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Outline.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Paint.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Paint.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/PaintingStyle.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/PaintingStyle.kt
@@ -46,6 +53,8 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/graphics/TileMode.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/TileMode.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/VertexMode.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/VertexMode.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/Vertices.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/Vertices.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/blur/BlurShaders.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/blur/BlurShaders.kt
+#     | commonMain/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/colorspace/Adaptation.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/colorspace/Adaptation.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/colorspace/ColorModel.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/colorspace/ColorModel.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/colorspace/ColorSpace.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/colorspace/ColorSpace.kt
@@ -87,37 +96,42 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 
 nonJvmMain/kotlin/androidx/compose/ui/graphics/internal/JvmDefaultWithCompatibility.nonJvm.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/internal/JvmDefaultWithCompatibility.native.kt
 
+nonAndroidMain/kotlin/ -> src/vendor/native/kotlin/
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/Canvas.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/Canvas.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/ColorFilter.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/ColorFilter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/ImageBitmap.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/ImageBitmap.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/Paint.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/Paint.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/Path.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/Path.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/PathEffect.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/PathEffect.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/PathIterator.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/PathIterator.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/PathMeasure.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/PathMeasure.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/Shader.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/Shader.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/TileMode.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/TileMode.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayer.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayer.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformBlurFilter.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformBlurFilter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformColorFilter.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformColorFilter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphics.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphics.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphicsContext.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphicsContext.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphicsLayer.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphicsLayer.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphicsRegistry.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformGraphicsRegistry.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformRenderEffect.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformRenderEffect.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/platform/PlatformShader.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/platform/PlatformShader.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/shadow/Blur.nonAndroid.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/shadow/Blur.nonAndroid.kt
+
 skikoMain/kotlin/ -> src/vendor/skikoRenderer/kotlin/
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/BlendMode.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/BlendMode.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/ImageBitmap.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/ImageBitmap.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/Matrices.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/Matrices.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/Rects.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/Rects.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedCanvas.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaBackedCanvas.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPaint.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaBackedPaint.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPath.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaBackedPath.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPathEffect.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaBackedPathEffect.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPathMeasure.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaBackedPathMeasure.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedRenderEffect.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaBackedRenderEffect.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaColorFilter.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaColorFilter.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaGraphicsContext.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaGraphicsContext.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaImageAsset.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaImageAsset.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaPathIterator.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaPathIterator.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaShader.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaShader.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaTileMode.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaTileMode.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkiaVertexMode.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkiaVertexMode.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/layer/SkiaGraphicsLayer.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/layer/SkiaGraphicsLayer.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/shadow/Blur.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/shadow/Blur.skiko.kt
-# B6.1 (2026-07-16): un-refused - skiko leg adopts upstream graphics actuals.
-# SkiaBackedCanvas is then MANUAL-VENDORED (moved to src/skikoRendererMain, re-refused
-# below) to also implement the port Native* draw contracts. See RENDERER_TASKS.md B6.1.
-# B6.2: un-refused - skiko leg adopts upstream GraphicsLayer/GraphicsContext (real
-# skiko RenderNode) now the canvas is SkiaBackedCanvas. See RENDERER_TASKS.md B6.2.
-!skikoMain/kotlin/androidx/compose/ui/graphics/SkiaBackedCanvas.skiko.kt
-# B6.1: MANUAL-VENDORED (flattened toBitmap/putBytesInto expect-actuals - see the file).
-!skikoMain/kotlin/androidx/compose/ui/graphics/SkiaImageAsset.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/graphics/Canvas.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/Canvas.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/graphics/Paint.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/Paint.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/graphics/RenderEffect.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/RenderEffect.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/graphics/SkikoGraphicsCompat.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/SkikoGraphicsCompat.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.skiko.kt -> src/vendor/skikoRenderer/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.skiko.kt
+# Since 1.13 SkiaBackedCanvas / SkiaImageAsset / the GraphicsLayer + GraphicsContext
+# Skia implementations live upstream in ui-skiko (see :compose:ui:ui-skiko, which
+# carries the port's SkiaBackedCanvas manual vendor); what is left here is Skia-typed
+# helpers both ui-skiko and the renderer use.
 
 # >>> ---- DIAGNOSTIC GAPS ---- <<<<
-#   androidMain (28)
+#   androidMain (34)
 #     | androidMain/kotlin/androidx/compose/ui/graphics/AndroidBlendMode.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/AndroidBlendMode.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/AndroidCanvas.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/AndroidCanvas.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/AndroidColor.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/AndroidColor.android.kt
@@ -136,7 +150,13 @@ skikoMain/kotlin/ -> src/vendor/skikoRenderer/kotlin/
 #     | androidMain/kotlin/androidx/compose/ui/graphics/AndroidTileMode.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/AndroidTileMode.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/AndroidVertexMode.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/AndroidVertexMode.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/CanvasUtils.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/CanvasUtils.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/graphics/MeshGradientRendererImpl.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/MeshGradientRendererImpl.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/graphics/MeshGradientRendererV34Impl.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/MeshGradientRendererV34Impl.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/graphics/ProgressiveBlurEffect.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/ProgressiveBlurEffect.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/RectHelper.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/RectHelper.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlurEffectV33.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlurEffectV33.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/layer/AndroidGraphicsLayer.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/layer/AndroidGraphicsLayer.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayerV23.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayerV23.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayerV29.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayerV29.android.kt
@@ -146,21 +166,28 @@ skikoMain/kotlin/ -> src/vendor/skikoRenderer/kotlin/
 #     | androidMain/kotlin/androidx/compose/ui/graphics/layer/view/ViewLayerContainer.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/layer/view/ViewLayerContainer.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/shadow/AndroidShadowContext.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/shadow/AndroidShadowContext.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/shadow/Blur.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/shadow/Blur.android.kt
-#   desktopMain (7)
-#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopColorFilter.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopColorFilter.desktop.kt
-#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopImageAsset.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopImageAsset.desktop.kt
-#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopImageConverters.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopImageConverters.desktop.kt
-#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopPath.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopPath.desktop.kt
-#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopPathEffect.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopPathEffect.desktop.kt
+#   commonStubsMain (18)
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/BlendMode.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/BlendMode.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/Canvas.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/Canvas.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/ColorFilter.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/ColorFilter.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/ImageBitmap.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/ImageBitmap.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/Paint.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/Paint.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/Path.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/Path.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/PathEffect.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/PathEffect.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/PathIterator.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/PathIterator.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/PathMeasure.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/PathMeasure.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/ProgressiveBlurEffect.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/ProgressiveBlurEffect.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/RenderEffect.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/RenderEffect.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/Shader.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/Shader.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/TileMode.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/TileMode.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/blur/ProgressiveBlur.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayer.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayer.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/graphics/shadow/Blur.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/graphics/shadow/Blur.commonStubs.kt
+#   desktopMain (2)
 #     | desktopMain/kotlin/androidx/compose/ui/graphics/RenderEffect.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/RenderEffect.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/graphics/awt/AwtColor.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/awt/AwtColor.desktop.kt
 #   jvmAndAndroidMain (1)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/ui/graphics/internal/JvmDefaultWithCompatibility.jvmAndroidAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/ui/graphics/internal/JvmDefaultWithCompatibility.jvmAndroidAndroid.kt
-#   nativeMain (1)
-#     | nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
-#   skikoExcludingWebMain (1)
-#     | skikoExcludingWebMain/kotlin/androidx/compose/ui/graphics/Actuals.skikoExcludingWeb.kt -> src/vendor/skikoExcludingWeb/kotlin/androidx/compose/ui/graphics/Actuals.skikoExcludingWeb.kt
-#   webMain (2)
-#     | webMain/kotlin/androidx/compose/ui/graphics/Actuals.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/graphics/Actuals.web.kt
-#     | webMain/kotlin/androidx/compose/ui/graphics/ImageAsset.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/graphics/ImageAsset.web.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

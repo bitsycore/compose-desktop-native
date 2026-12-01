@@ -152,7 +152,7 @@ jobs:
           VER="${PUBLISH_VERSION#v}"
           OWNER="${GITHUB_REPOSITORY%%/*}"
           # Keep in sync with the module list in settings.gradle.kts.
-          MODULES="sdl-core ui ui-graphics ui-text ui-util ui-geometry ui-unit ui-backhandler ui-tooling-preview animation animation-core animation-graphics foundation foundation-layout material3 material-ripple desktop-native-window navigation3-ui components-resources"
+          MODULES="sdl-core ui ui-graphics ui-text ui-skiko ui-util ui-geometry ui-unit ui-backhandler ui-tooling-preview animation animation-core animation-graphics foundation foundation-layout material3 material3-ripple material-ripple desktop-native-window navigation3-ui components-resources"
           case "${{ matrix.host }}" in
             macos)   SUFFIXES="-macosarm64" ;;
             linux)   SUFFIXES="-linuxx64 -linuxarm64" ;;
@@ -164,11 +164,11 @@ jobs:
           # package name is "<group>.<artifact>".
           group_of() {
             case "$1" in
-              ui|ui-graphics|ui-text|ui-util|ui-geometry|ui-unit|ui-backhandler|ui-tooling-preview)
+              ui|ui-graphics|ui-text|ui-skiko|ui-util|ui-geometry|ui-unit|ui-backhandler|ui-tooling-preview)
                                       echo "com.bitsycore.compose.ui" ;;
               foundation|foundation-layout)                echo "com.bitsycore.compose.foundation" ;;
               animation|animation-core|animation-graphics) echo "com.bitsycore.compose.animation" ;;
-              material3)              echo "com.bitsycore.compose.material3" ;;
+              material3|material3-ripple) echo "com.bitsycore.compose.material3" ;;
               material-ripple)        echo "com.bitsycore.compose.material" ;;
               components-resources)   echo "com.bitsycore.compose.components" ;;
               navigation3-ui)         echo "com.bitsycore.navigation3" ;;

@@ -59,7 +59,7 @@ internal fun M3ButtonsExtraScreen() {
 				ToggleButton(checked = vBase, onCheckedChange = { vBase = it }) { Text("Base") }
 				ElevatedToggleButton(checked = vA, onCheckedChange = { vA = it }) { Text("Elevated") }
 				OutlinedToggleButton(checked = vB, onCheckedChange = { vB = it }) { Text("Outlined") }
-				TonalToggleButton(checked = vC, onCheckedChange = { vC = it }) { Text("Tonal") }
+				FilledTonalToggleButton(checked = vC, onCheckedChange = { vC = it }) { Text("Tonal") }
 			}
 		}
 

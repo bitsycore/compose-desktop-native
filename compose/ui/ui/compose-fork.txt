@@ -9,6 +9,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/Expect.kt -> src/vendor/common/kotlin/androidx/compose/ui/Expect.kt
 #     | commonMain/kotlin/androidx/compose/ui/FrameRate.kt -> src/vendor/common/kotlin/androidx/compose/ui/FrameRate.kt
 #     | commonMain/kotlin/androidx/compose/ui/FrameRateCategory.kt -> src/vendor/common/kotlin/androidx/compose/ui/FrameRateCategory.kt
+#     | commonMain/kotlin/androidx/compose/ui/InteractionBarrier.kt -> src/vendor/common/kotlin/androidx/compose/ui/InteractionBarrier.kt
 #     | commonMain/kotlin/androidx/compose/ui/KeepScreenOn.kt -> src/vendor/common/kotlin/androidx/compose/ui/KeepScreenOn.kt
 #     | commonMain/kotlin/androidx/compose/ui/MediaQuery.kt -> src/vendor/common/kotlin/androidx/compose/ui/MediaQuery.kt
 #     | commonMain/kotlin/androidx/compose/ui/Modifier.kt -> src/vendor/common/kotlin/androidx/compose/ui/Modifier.kt
@@ -66,9 +67,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/focus/TwoDimensionalFocusSearch.kt -> src/vendor/common/kotlin/androidx/compose/ui/focus/TwoDimensionalFocusSearch.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/GraphicsLayerModifier.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/GraphicsLayerModifier.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/GraphicsLayerScope.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/GraphicsLayerScope.kt
-#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradient.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradient.kt
-#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradientConfig.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradientConfig.kt
-#     | commonMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/TransformOrigin.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/TransformOrigin.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/vector/DrawCache.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/vector/DrawCache.kt
 #     | commonMain/kotlin/androidx/compose/ui/graphics/vector/ImageVector.kt -> src/vendor/common/kotlin/androidx/compose/ui/graphics/vector/ImageVector.kt
@@ -209,6 +207,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/platform/ClipboardManager.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/ClipboardManager.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/CompositionLocals.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/CompositionLocals.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/DebugUtils.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/DebugUtils.kt
+#     | commonMain/kotlin/androidx/compose/ui/platform/GraphicsResourceCache.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/GraphicsResourceCache.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/InfiniteAnimationPolicy.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/InfiniteAnimationPolicy.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/InspectableValue.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/InspectableValue.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/InspectionMode.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/InspectionMode.kt
@@ -220,6 +219,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/platform/SoundEffect.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/SoundEffect.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/Subcomposition.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/Subcomposition.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/Synchronization.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/Synchronization.kt
+#     | commonMain/kotlin/androidx/compose/ui/platform/TaskDispatchers.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/TaskDispatchers.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/TestTag.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/TestTag.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/TextToolbar.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/TextToolbar.kt
 #     | commonMain/kotlin/androidx/compose/ui/platform/TextToolbarStatus.kt -> src/vendor/common/kotlin/androidx/compose/ui/platform/TextToolbarStatus.kt
@@ -246,7 +246,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/ui/viewinterop/InteropViewFactoryHolder.kt -> src/vendor/common/kotlin/androidx/compose/ui/viewinterop/InteropViewFactoryHolder.kt
 #     | commonMain/kotlin/androidx/compose/ui/window/Dialog.kt -> src/vendor/common/kotlin/androidx/compose/ui/window/Dialog.kt
 #     | commonMain/kotlin/androidx/compose/ui/window/Popup.kt -> src/vendor/common/kotlin/androidx/compose/ui/window/Popup.kt
-!commonMain/kotlin/androidx/compose/ui/platform/Synchronization.kt
 
 nativeMain/kotlin/ -> src/vendor/native/kotlin/
 #     | nativeMain/kotlin/androidx/compose/ui/Actuals.native.kt -> src/vendor/native/kotlin/androidx/compose/ui/Actuals.native.kt
@@ -275,9 +274,6 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/ui/autofill/ContentDataType.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/autofill/ContentDataType.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/autofill/ContentType.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/autofill/ContentType.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/autofill/FillableData.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/autofill/FillableData.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/BaseMeshGradientRenderer.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/BaseMeshGradientRenderer.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/DefaultMeshGradientRenderer.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/DefaultMeshGradientRenderer.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/hapticfeedback/HapticFeedbackType.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/hapticfeedback/HapticFeedbackType.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/input/key/KeyEvent.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/input/key/KeyEvent.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/input/pointer/InternalPointerEvent.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/input/pointer/InternalPointerEvent.skiko.kt
@@ -300,13 +296,11 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/ui/node/EmptySemanticsElement.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/EmptySemanticsElement.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/node/FrameRateVoteCollector.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/FrameRateVoteCollector.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/node/GraphicsLayerOwnerLayer.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/GraphicsLayerOwnerLayer.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/node/LegacyRenderNodeLayer.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/LegacyRenderNodeLayer.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/ui/node/Matrices.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/Matrices.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/node/OwnedLayerManager.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/OwnedLayerManager.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/node/RootNodeOwner.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/RootNodeOwner.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/node/TraversableNodeInDrawOrder.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/node/TraversableNodeInDrawOrder.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/CompositionLocals.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/CompositionLocals.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/platform/DefaultAccessibilityManager.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/DefaultAccessibilityManager.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/platform/DefaultHapticFeedback.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/DefaultHapticFeedback.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/DefaultNavigationEventDispatcherOwner.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/DefaultNavigationEventDispatcherOwner.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/DefaultTextToolbar.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/DefaultTextToolbar.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/DefaultUiApplier.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/DefaultUiApplier.skiko.kt
@@ -329,7 +323,6 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/ui/platform/PlatformTextInputSession.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformTextInputSession.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/PlatformUriHandler.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformUriHandler.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/PlatformWindowInsets.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformWindowInsets.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/ui/platform/PlatformWindowInsetsProviderNode.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformWindowInsetsProviderNode.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/Subcomposition.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/Subcomposition.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/ui/platform/TranslationsCache.skiko.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/TranslationsCache.skiko.kt
@@ -366,7 +359,6 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 !skikoMain/kotlin/androidx/compose/ui/layout/OffsetToFocusedRect.skiko.kt
 !skikoMain/kotlin/androidx/compose/ui/node/DragAndDropOwner.skiko.kt
 !skikoMain/kotlin/androidx/compose/ui/node/GraphicsLayerOwnerLayer.skiko.kt
-!skikoMain/kotlin/androidx/compose/ui/node/LegacyRenderNodeLayer.skiko.kt
 !skikoMain/kotlin/androidx/compose/ui/node/RootNodeOwner.skiko.kt
 !skikoMain/kotlin/androidx/compose/ui/platform/CompositionLocals.skiko.kt
 !skikoMain/kotlin/androidx/compose/ui/platform/DefaultViewConfiguration.skiko.kt
@@ -411,7 +403,7 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowSize.desktop.kt -> src/vendo
 desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vendor/common/kotlin/androidx/compose/ui/window/WindowState.desktop.kt
 
 # >>> ---- DIAGNOSTIC GAPS ---- <<<<
-#   androidMain (125)
+#   androidMain (126)
 #     | androidMain/kotlin/androidx/compose/ui/Actual.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/Actual.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/AndroidComposeUiFlags.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/AndroidComposeUiFlags.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/adaptive/MediaQuery.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/adaptive/MediaQuery.android.kt
@@ -432,8 +424,6 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | androidMain/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/focus/FocusInteropUtils.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/focus/FocusInteropUtils.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/focus/Focusability.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/focus/Focusability.android.kt
-#     | androidMain/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/MeshGradientRenderer.android.kt
-#     | androidMain/kotlin/androidx/compose/ui/graphics/MeshGradientRendererImpl.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/MeshGradientRendererImpl.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/vector/compat/AndroidVectorResources.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/vector/compat/AndroidVectorResources.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/graphics/vector/compat/XmlVectorParser.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/graphics/vector/compat/XmlVectorParser.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/hapticfeedback/PlatformHapticFeedback.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/hapticfeedback/PlatformHapticFeedback.android.kt
@@ -452,7 +442,9 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | androidMain/kotlin/androidx/compose/ui/layout/GraphicLayerInfo.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/GraphicLayerInfo.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/layout/LayoutInfo.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/LayoutInfo.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/layout/ValueInsets.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/ValueInsets.android.kt
-#     | androidMain/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/layout/WindowInsetsRulersOld.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/WindowInsetsRulersOld.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/layout/WindowInsetsRulersProvider.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/WindowInsetsRulersProvider.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/layout/WindowInsetsWatcher.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/layout/WindowInsetsWatcher.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/node/DelegatableNode.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/node/DelegatableNode.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/node/UiApplier.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/node/UiApplier.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/node/ViewInterop.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/node/ViewInterop.android.kt
@@ -466,6 +458,7 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | androidMain/kotlin/androidx/compose/ui/platform/AndroidFontResourceLoader.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidFontResourceLoader.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/platform/AndroidPlatformTextInputSession.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidPlatformTextInputSession.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/platform/AndroidSoundEffect.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidSoundEffect.android.kt
+#     | androidMain/kotlin/androidx/compose/ui/platform/AndroidTaskDispatchers.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidTaskDispatchers.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/platform/AndroidTextToolbar.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidTextToolbar.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/platform/AndroidUiDispatcher.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidUiDispatcher.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/platform/AndroidUiFrameClock.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/platform/AndroidUiFrameClock.android.kt
@@ -537,7 +530,35 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | androidMain/kotlin/androidx/compose/ui/window/AndroidDialog.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/window/AndroidDialog.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/window/AndroidPopup.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/window/AndroidPopup.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/window/SecureFlagPolicy.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/window/SecureFlagPolicy.android.kt
-#   desktopMain (171)
+#   commonStubsMain (27)
+#     | commonStubsMain/kotlin/androidx/compose/ui/Actual.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/Actual.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/autofill/ContentDataType.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/autofill/ContentDataType.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/autofill/ContentType.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/autofill/ContentType.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/autofill/FillableData.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/autofill/FillableData.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/hapticfeedback/PlatformHapticFeedbackType.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/hapticfeedback/PlatformHapticFeedbackType.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/key/Key.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/key/Key.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/key/KeyEvent.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/key/KeyEvent.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/pointer/InternalPointerEvent.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/pointer/InternalPointerEvent.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/pointer/PointerEvent.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/pointer/PointerEvent.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/pointer/PointerIcon.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/pointer/PointerIcon.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/pointer/PointerInputEvent.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/pointer/PointerInputEvent.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/pointer/util/PlatformVelocityTracker.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/pointer/util/PlatformVelocityTracker.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/input/rotary/RotaryScrollEvent.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/input/rotary/RotaryScrollEvent.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/platform/CompositionLocals.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/platform/CompositionLocals.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/platform/PlatformClipboardManager.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/platform/PlatformClipboardManager.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/platform/PlatformTextInputMethodRequest.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/platform/PlatformTextInputMethodRequest.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/platform/PlatformTextInputSession.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/platform/PlatformTextInputSession.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/platform/Synchronization.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/platform/Synchronization.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/platform/Wrapper.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/platform/Wrapper.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/semantics/SemanticsRegion.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/semantics/SemanticsRegion.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/viewinterop/InteropView.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/viewinterop/InteropView.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/viewinterop/InteropViewFactoryHolder.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/viewinterop/InteropViewFactoryHolder.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/window/Dialog.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/window/Dialog.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/ui/window/Popup.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/window/Popup.commonStubs.kt
+#   desktopMain (173)
 #     | desktopMain/kotlin/androidx/compose/ui/Actuals.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/Actuals.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/ComposeDesktopEntryPoint.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/ComposeDesktopEntryPoint.kt
 #     | desktopMain/kotlin/androidx/compose/ui/ComposeFeatureFlags.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/ComposeFeatureFlags.desktop.kt
@@ -574,9 +595,11 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | desktopMain/kotlin/androidx/compose/ui/input/pointer/util/PlatformVelocityTracker.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/input/pointer/util/PlatformVelocityTracker.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/internal/Threading.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/internal/Threading.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/AwtDragAndDropManager.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/AwtDragAndDropManager.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/platform/DesktopOutOfFrameExecutor.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/DesktopOutOfFrameExecutor.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/DesktopPlatform.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/DesktopPlatform.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/DesktopPlatformInput.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/DesktopPlatformInput.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/DesktopTextInputService2.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/DesktopTextInputService2.kt
+#     | desktopMain/kotlin/androidx/compose/ui/platform/MediaScope.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/MediaScope.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/PlatformClipboard.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/PlatformComponent.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/PlatformComponent.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/platform/PlatformLocalization.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/platform/PlatformLocalization.desktop.kt
@@ -709,9 +732,9 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | desktopMain/kotlin/androidx/compose/ui/window/v2/Window.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/window/v2/Window.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/window/v2/WindowGeometryProviders.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/window/v2/WindowGeometryProviders.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/ui/window/v2/WindowState.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/window/v2/WindowState.desktop.kt
-#   iosMain (128)
+#   iosMain (136)
 #     | iosMain/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/draganddrop/UIKitDragAndDropManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/draganddrop/UIKitDragAndDropManager.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/draganddrop/IosDragAndDropManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/draganddrop/IosDragAndDropManager.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/focus/Focusability.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/focus/Focusability.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/hapticfeedback/HapticFeedback.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/hapticfeedback/HapticFeedback.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/input/key/Key.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/input/key/Key.ios.kt
@@ -721,21 +744,25 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | iosMain/kotlin/androidx/compose/ui/input/pointer/util/PlatformVelocityTracker.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/input/pointer/util/PlatformVelocityTracker.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/interop/LocalUIViewController.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/interop/LocalUIViewController.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/interop/UIKitView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/interop/UIKitView.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/navigationevent/UIKitNavigationEventInput.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/navigationevent/UIKitNavigationEventInput.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/navigationevent/IosBackNavigationEventInput.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/navigationevent/IosBackNavigationEventInput.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/Accessibility.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/Accessibility.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/ApplicationIdleTimer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/ApplicationIdleTimer.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/Constants.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/Constants.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/Conversions.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/Conversions.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/FrameChoreographer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/FrameChoreographer.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/IosUriHandler.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/IosUriHandler.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/MediaScope.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/MediaScope.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/MotionDurationScale.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/MotionDurationScale.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/NativeTextInputContext.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/NativeTextInputContext.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformClipboard.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/platform/PlatformUriHandler.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformUriHandler.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/platform/PlatformWindowContext.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/PlatformWindowContext.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/SkikoUITextInputTraits.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/SkikoUITextInputTraits.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/Strings.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/Strings.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/TextEditingDelegateAdapter.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/TextEditingDelegateAdapter.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/TextInputContainer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/TextInputContainer.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/TextInputHelpers.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/TextInputHelpers.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/platform/UIKitIdleTimerManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/UIKitIdleTimerManager.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/platform/UIKitNativeTextInputContext.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/UIKitNativeTextInputContext.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/platform/UIKitTextInputService.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/UIKitTextInputService.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/platform/UIKitWindowInsetsManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/UIKitWindowInsetsManager.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/TextInputService.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/TextInputService.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/WindowContext.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/WindowContext.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/platform/WindowInsetsManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/WindowInsetsManager.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/accessibility/SemanticConfigurationUtils.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/accessibility/SemanticConfigurationUtils.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/accessibility/SemanticsNodeUtils.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/accessibility/SemanticsNodeUtils.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/platform/l10n/Ar.kt -> src/vendor/native/kotlin/androidx/compose/ui/platform/l10n/Ar.kt
@@ -786,10 +813,12 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | iosMain/kotlin/androidx/compose/ui/scene/ComposeHostingView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/ComposeHostingView.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/scene/ComposeHostingViewController.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/ComposeHostingViewController.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/scene/ComposeLayersViewController.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/ComposeLayersViewController.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/scene/ComposeSceneLayerView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/ComposeSceneLayerView.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/scene/ComposeSceneMediator.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/ComposeSceneMediator.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/scene/UIKitComposeSceneLayer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/UIKitComposeSceneLayer.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/scene/UIKitComposeSceneLayerView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/UIKitComposeSceneLayerView.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/scene/UIKitTextInputServiceAdapter.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/UIKitTextInputServiceAdapter.kt
+#     | iosMain/kotlin/androidx/compose/ui/scene/ComposeSceneSizing.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/ComposeSceneSizing.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/scene/FontScale.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/FontScale.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/scene/IosComposeSceneLayer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/IosComposeSceneLayer.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/scene/TextInputServiceAdapter.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/scene/TextInputServiceAdapter.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/text/input/ComposeTextInputConnection.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/input/ComposeTextInputConnection.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/text/input/NativeTextInputConnection.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/input/NativeTextInputConnection.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/text/input/SelectionContainerConnection.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/input/SelectionContainerConnection.ios.kt
@@ -805,22 +834,22 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | iosMain/kotlin/androidx/compose/ui/uikit/UIDragItemExtensions.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/uikit/UIDragItemExtensions.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/uikit/UIKitCompositionLocals.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/uikit/UIKitCompositionLocals.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/unit/Conversions.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/unit/Conversions.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/InteropElementLayout.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/InteropElementLayout.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/InteropTransaction.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/InteropTransaction.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/InteropWrappingView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/InteropWrappingView.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropContainer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropContainer.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropElementHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropElementHolder.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropElementLayout.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropElementLayout.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/IosInteropContainer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/IosInteropContainer.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/IosInteropElementHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/IosInteropElementHolder.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/IosInteropViewControllerHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/IosInteropViewControllerHolder.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/IosInteropViewHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/IosInteropViewHolder.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropInteractionMode.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropInteractionMode.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropProperties.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropProperties.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropRemeasureRequester.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropRemeasureRequester.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropRemeasureRequesterModifier.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropRemeasureRequesterModifier.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropTransaction.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropTransaction.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropViewControllerHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropViewControllerHolder.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropViewHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropViewHolder.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitInteropSafeAreaInsetsPolicy.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitInteropSafeAreaInsetsPolicy.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitView.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/viewinterop/UIKitViewController.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/viewinterop/UIKitViewController.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/ComposeContainerLifecycleDelegate.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ComposeContainerLifecycleDelegate.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/ComposeContainerView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ComposeContainerView.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/window/ComposeSceneKeyboardOffsetManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ComposeSceneKeyboardOffsetManager.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/ComposeTextInputView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ComposeTextInputView.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/ComposeUIView.uikit.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ComposeUIView.uikit.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/ComposeUIViewController.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ComposeUIViewController.ios.kt
@@ -828,12 +857,14 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | iosMain/kotlin/androidx/compose/ui/window/DisplayLinkListener.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/DisplayLinkListener.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/FocusedViewsList.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/FocusedViewsList.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/InputViews.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/InputViews.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/window/IosOutOfFrameExecutor.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/IosOutOfFrameExecutor.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/window/IosPrefetchScheduler.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/IosPrefetchScheduler.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/window/KeyboardInsetsManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/KeyboardInsetsManager.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/KeyboardVisibilityListener.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/KeyboardVisibilityListener.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/window/MetalOutOfFrameExecutor.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/MetalOutOfFrameExecutor.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/MetalRedrawer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/MetalRedrawer.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/MetalView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/MetalView.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/NativeTextInputView.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/NativeTextInputView.ios.kt
-#     | iosMain/kotlin/androidx/compose/ui/window/PlatformPrefetchScheduler.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/PlatformPrefetchScheduler.ios.kt
+#     | iosMain/kotlin/androidx/compose/ui/window/ReduceMotionStatusListener.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/ReduceMotionStatusListener.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/SceneActiveStateListener.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/SceneActiveStateListener.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/SceneForegroundStateListener.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/SceneForegroundStateListener.ios.kt
 #     | iosMain/kotlin/androidx/compose/ui/window/SurfaceMetalRedrawer.ios.kt -> src/vendor/native/kotlin/androidx/compose/ui/window/SurfaceMetalRedrawer.ios.kt
@@ -853,6 +884,16 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | jvmAndAndroidMain/kotlin/androidx/compose/ui/node/WeakReference.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/ui/node/WeakReference.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/ui/platform/JvmActuals.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/ui/platform/JvmActuals.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/ui/semantics/SemanticsModifier.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/ui/semantics/SemanticsModifier.jvmAndAndroid.kt
+#   linuxx64StubsMain (9)
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/Actual.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/Actual.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/AtomicReference.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/AtomicReference.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/input/pointer/SuspendingPointerInputFilter.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/input/pointer/SuspendingPointerInputFilter.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/node/TreeSet.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/node/TreeSet.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/node/WeakReference.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/node/WeakReference.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/platform/AtomicInt.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/platform/AtomicInt.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/platform/ClassHelpers.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/platform/ClassHelpers.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/platform/DebugUtils.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/platform/DebugUtils.linuxx64Stubs.kt
 #   macosMain (12)
 #     | macosMain/kotlin/androidx/compose/ui/appkit/Events.macos.kt -> src/vendor/native/kotlin/androidx/compose/ui/appkit/Events.macos.kt
 #     | macosMain/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.macos.kt -> src/vendor/native/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.macos.kt
@@ -870,7 +911,7 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | wasmJsMain/kotlin/androidx/compose/ui/Actuals.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/ui/Actuals.wasm.kt
 #     | wasmJsMain/kotlin/androidx/compose/ui/internal/System.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/ui/internal/System.wasm.kt
 #     | wasmJsMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/ui/platform/PlatformClipboard.wasm.kt
-#   webMain (40)
+#   webMain (52)
 #     | webMain/kotlin/androidx/compose/ui/dom/Events.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/dom/Events.web.kt
 #     | webMain/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/draganddrop/DragAndDrop.web.kt
 #     | webMain/kotlin/androidx/compose/ui/draganddrop/DragAndDropTransferData.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/draganddrop/DragAndDropTransferData.web.kt
@@ -896,10 +937,21 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | webMain/kotlin/androidx/compose/ui/platform/NotoFontFallbackData.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/NotoFontFallbackData.web.kt
 #     | webMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/PlatformClipboard.web.kt
 #     | webMain/kotlin/androidx/compose/ui/platform/PlatformUriHandler.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/PlatformUriHandler.web.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/WebOutOfFrameExecutor.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/WebOutOfFrameExecutor.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/WebPrefetchScheduler.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/WebPrefetchScheduler.kt
 #     | webMain/kotlin/androidx/compose/ui/platform/WebTextInputService.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/WebTextInputService.kt
 #     | webMain/kotlin/androidx/compose/ui/platform/WebTextToolbar.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/WebTextToolbar.web.kt
 #     | webMain/kotlin/androidx/compose/ui/platform/WebWakeLockManager.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/WebWakeLockManager.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/WebWindowInsetsManager.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/WebWindowInsetsManager.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/accessibility/A11YExposureUtils.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/accessibility/A11YExposureUtils.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/accessibility/A11YImplementationUtils.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/accessibility/A11YImplementationUtils.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/accessibility/A11YScrollUtils.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/accessibility/A11YScrollUtils.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/accessibility/A11YSliderUtils.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/accessibility/A11YSliderUtils.kt
 #     | webMain/kotlin/androidx/compose/ui/platform/accessibility/ComposeWebSemanticsListener.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/accessibility/ComposeWebSemanticsListener.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/webgl/AdoptedGLTexture.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/webgl/AdoptedGLTexture.web.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/webgl/WebGLRenderTarget.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/webgl/WebGLRenderTarget.web.kt
+#     | webMain/kotlin/androidx/compose/ui/platform/webgl/WebGLRenderTargetPainter.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/platform/webgl/WebGLRenderTargetPainter.web.kt
+#     | webMain/kotlin/androidx/compose/ui/viewinterop/FocusGroupNode.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/viewinterop/FocusGroupNode.web.kt
 #     | webMain/kotlin/androidx/compose/ui/viewinterop/InteropView.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/viewinterop/InteropView.web.kt
 #     | webMain/kotlin/androidx/compose/ui/viewinterop/WebInteropContainer.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/viewinterop/WebInteropContainer.web.kt
 #     | webMain/kotlin/androidx/compose/ui/viewinterop/WebInteropElementHolder.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/viewinterop/WebInteropElementHolder.web.kt
@@ -907,6 +959,7 @@ desktopMain/kotlin/androidx/compose/ui/window/WindowState.desktop.kt -> src/vend
 #     | webMain/kotlin/androidx/compose/ui/window/ComposeViewportConfiguration.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/ComposeViewportConfiguration.web.kt
 #     | webMain/kotlin/androidx/compose/ui/window/ComposeWindow.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/ComposeWindow.web.kt
 #     | webMain/kotlin/androidx/compose/ui/window/ComposeWindowInternal.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/ComposeWindowInternal.web.kt
+#     | webMain/kotlin/androidx/compose/ui/window/MediaQueryListener.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/MediaQueryListener.kt
 #     | webMain/kotlin/androidx/compose/ui/window/RootScrollObserver.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/RootScrollObserver.kt
 #     | webMain/kotlin/androidx/compose/ui/window/SystemThemeObserver.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/SystemThemeObserver.web.kt
 #     | webMain/kotlin/androidx/compose/ui/window/WebCompositionLocals.kt -> src/vendor/web/kotlin/androidx/compose/ui/window/WebCompositionLocals.kt

@@ -16,7 +16,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/animation/core/EasingFunctions.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/EasingFunctions.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/Expect.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/Expect.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/ExperimentalAnimationSpecApi.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/ExperimentalAnimationSpecApi.kt
-#     | commonMain/kotlin/androidx/compose/animation/core/ExperimentalDeferredTransitionApi.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/ExperimentalDeferredTransitionApi.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/ExperimentalTransitionApi.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/ExperimentalTransitionApi.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/FloatAnimationSpec.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/FloatAnimationSpec.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/FloatDecayAnimationSpec.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/FloatDecayAnimationSpec.kt
@@ -39,6 +38,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/animation/core/internal/Arrays.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/internal/Arrays.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/internal/JvmDefaultWithCompatibility.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/internal/JvmDefaultWithCompatibility.kt
 #     | commonMain/kotlin/androidx/compose/animation/core/internal/PlatformOptimizedCancellationException.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/internal/PlatformOptimizedCancellationException.kt
+#     | commonMain/kotlin/androidx/compose/animation/core/tooling/AnimationTooling.kt -> src/vendor/common/kotlin/androidx/compose/animation/core/tooling/AnimationTooling.kt
 nonJvmMain/kotlin/ -> src/vendor/native/kotlin/
 #     | nonJvmMain/kotlin/androidx/compose/animation/core/ArcSpline.nonJvm.kt -> src/vendor/native/kotlin/androidx/compose/animation/core/ArcSpline.nonJvm.kt
 #     | nonJvmMain/kotlin/androidx/compose/animation/core/AtomicReference.nonJvm.kt -> src/vendor/native/kotlin/androidx/compose/animation/core/AtomicReference.nonJvm.kt
@@ -48,11 +48,17 @@ nonJvmMain/kotlin/ -> src/vendor/native/kotlin/
 # >>> ---- DIAGNOSTIC GAPS ---- <<<<
 #   appleMain (1)
 #     | appleMain/kotlin/androidx/compose/animation/core/Expect.apple.kt -> src/vendor/native/kotlin/androidx/compose/animation/core/Expect.apple.kt
+#   commonStubsMain (1)
+#     | commonStubsMain/kotlin/androidx/compose/animation/core/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/animation/core/NotImplemented.commonStubs.kt
 #   jvmAndAndroidMain (4)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/animation/core/ActualJvm.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/animation/core/ActualJvm.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/animation/core/ArcSpline.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/animation/core/ArcSpline.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/animation/core/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/animation/core/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/animation/core/internal/PlatformOptimizedCancellationException.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/animation/core/internal/PlatformOptimizedCancellationException.jvmAndAndroid.kt
+#   linuxx64StubsMain (3)
+#     | linuxx64StubsMain/kotlin/androidx/compose/animation/core/Actual.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/animation/core/Actual.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/animation/core/ArcSpline.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/animation/core/ArcSpline.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/animation/core/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/animation/core/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt
 #   webMain (1)
 #     | webMain/kotlin/androidx/compose/animation/core/Expect.web.kt -> src/vendor/web/kotlin/androidx/compose/animation/core/Expect.web.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

@@ -16,7 +16,7 @@
 
 // MANUALLY VENDORED (NON-IDEMPOTENT) from compose-multiplatform-core:
 //   compose/ui/ui/src/skikoMain/.../node/GraphicsLayerOwnerLayer.skiko.kt
-// VENDOR-BASE: compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/node/GraphicsLayerOwnerLayer.skiko.kt @ v1.12.1
+// VENDOR-BASE: compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/node/GraphicsLayerOwnerLayer.skiko.kt @ v1.13.0
 // Change vs upstream: dropped the trailing `SkiaGraphicsContext.setLightingInfo`
 // extension + LIGHT_* constants (skiko-only shadow lighting; our shadows go via
 // NativeShadowCanvas). The class body is unchanged - it is the real OwnedLayer
@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.isIdentity
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.layer.setOutline
-import com.compose.sdl.graphics.prepareLayerTransformationMatrix
 import androidx.compose.ui.internal.checkPreconditionNotNull
 import androidx.compose.ui.internal.requirePrecondition
 import androidx.compose.ui.platform.invertTo
@@ -417,7 +416,7 @@ internal class GraphicsLayerOwnerLayer(
                 pivotX = pivotOffset.x
                 pivotY = pivotOffset.y
             }
-            prepareLayerTransformationMatrix(
+            prepareTransformationMatrix(
                 matrix = matrixCache,
                 pivotX = pivotX,
                 pivotY = pivotY,

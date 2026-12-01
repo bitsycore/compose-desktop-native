@@ -46,6 +46,8 @@ kotlin {
                 api(project(":compose:ui:ui-geometry"))
                 api(project(":compose:ui:ui-graphics"))
                 api(project(":compose:ui:ui-text"))
+                // The Skia implementation of ui-graphics / ui-text (upstream since CMP 1.13.0).
+                api(project(":compose:ui:ui-skiko"))
                 api(project(":compose:ui:ui-unit"))
                 api(project(":compose:ui:ui-backhandler"))
                 api("org.jetbrains.compose.runtime:runtime:${libs.versions.composeRuntime.get()}")

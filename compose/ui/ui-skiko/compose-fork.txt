@@ -1,0 +1,77 @@
+SET_REPO=https://github.com/JetBrains/compose-multiplatform-core@<COMPOSE_CORE_REF>
+SET_FOLDER=compose/ui/ui-skiko/src
+
+nonAndroidMain/kotlin/ -> src/vendor/nonAndroid/kotlin/
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/Rects.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/Rects.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedCanvas.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaBackedCanvas.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPaint.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaBackedPaint.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPath.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaBackedPath.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPathEffect.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaBackedPathEffect.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPathMeasure.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaBackedPathMeasure.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedRenderEffect.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaBackedRenderEffect.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaColorFilter.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaColorFilter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaConversions.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaConversions.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaGraphicsContext.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaGraphicsContext.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaImageAsset.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaImageAsset.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaPathIterator.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaPathIterator.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaShader.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkiaShader.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkikoGraphics.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/SkikoGraphics.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/layer/SkikoGraphicsLayer.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/layer/SkikoGraphicsLayer.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/graphics/shadow/SkikoBlurFilter.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/graphics/shadow/SkikoBlurFilter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/platform/ComposeUiSkikoRuntime.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/platform/ComposeUiSkikoRuntime.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/Cache.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/Cache.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/ParagraphDefaultFontAccess.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/ParagraphDefaultFontAccess.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/SkikoBulletPainter.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/SkikoBulletPainter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/SkikoCharHelpers.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/SkikoCharHelpers.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/SkikoParagraph.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/SkikoParagraph.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/SkikoText.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/SkikoText.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/font/SkiaFontLoader.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/font/SkiaFontLoader.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/ParagraphFontResolutions.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/ParagraphFontResolutions.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/ParagraphTextPaint.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/ParagraphTextPaint.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Platform.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/Platform.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/PlatformFont.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/PlatformFont.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/SkiaParagraph.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/SkiaParagraph.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/SkikoParagraphBuilder.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/SkikoParagraphBuilder.nonAndroid.kt
+#     | nonAndroidMain/kotlin/androidx/compose/ui/text/platform/SkikoParagraphIntrinsics.nonAndroid.kt -> src/vendor/nonAndroid/kotlin/androidx/compose/ui/text/platform/SkikoParagraphIntrinsics.nonAndroid.kt
+!nonAndroidMain/kotlin/androidx/compose/ui/graphics/SkiaBackedCanvas.nonAndroid.kt
+!nonAndroidMain/kotlin/androidx/compose/ui/text/platform/PlatformFont.nonAndroid.kt
+nonJvmMain/kotlin/ -> src/vendor/native/kotlin/
+#     | nonJvmMain/kotlin/androidx/compose/ui/text/CharHelpers.nonJvm.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/CharHelpers.nonJvm.kt
+nonAndroidExcludingWebMain/kotlin/ -> src/vendor/native/kotlin/
+#     | nonAndroidExcludingWebMain/kotlin/androidx/compose/ui/graphics/Actuals.skikoExcludingWeb.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/Actuals.skikoExcludingWeb.kt
+nativeMain/kotlin/ -> src/vendor/native/kotlin/
+#     | nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt -> src/vendor/native/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
+#     | nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/Cache.native.kt
+#     | nativeMain/kotlin/androidx/compose/ui/text/platform/NativeFont.native.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/platform/NativeFont.native.kt
+#     | nativeMain/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.native.kt -> src/vendor/native/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.native.kt
+
+# >>> ---- DIAGNOSTIC GAPS ---- <<<<
+#   desktopMain (20)
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopColorFilter.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopColorFilter.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopImageAsset.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopImageAsset.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopImageConverters.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopImageConverters.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopPath.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopPath.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/DesktopPathEffect.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/DesktopPathEffect.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPaintCompat.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/SkiaBackedPaintCompat.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPathCompat.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/SkiaBackedPathCompat.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/SkiaBackedPathMeasureCompat.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/SkiaBackedPathMeasureCompat.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/SkiaPathIteratorCompat.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/SkiaPathIteratorCompat.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/graphics/SkiaTileModeCompat.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/graphics/SkiaTileModeCompat.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/Cache.jvm.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/Cache.jvm.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/CharHelpers.jvm.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/CharHelpers.jvm.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/font/EmbeddedFontFamily.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/font/EmbeddedFontFamily.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/AwtFontInterop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/AwtFontInterop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/AwtFontUtils.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/AwtFontUtils.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/DesktopFont.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/DesktopFont.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/InternalFontApiChecker.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/InternalFontApiChecker.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/JetBrainsRuntimeFontFamilies.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/JetBrainsRuntimeFontFamilies.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.desktop.kt
+#     | desktopMain/kotlin/androidx/compose/ui/text/platform/ReflectionUtil.kt -> src/vendor/desktop/kotlin/androidx/compose/ui/text/platform/ReflectionUtil.kt
+#   webMain (5)
+#     | webMain/kotlin/androidx/compose/ui/graphics/Actuals.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/graphics/Actuals.web.kt
+#     | webMain/kotlin/androidx/compose/ui/graphics/ImageAsset.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/graphics/ImageAsset.web.kt
+#     | webMain/kotlin/androidx/compose/ui/text/Cache.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/text/Cache.web.kt
+#     | webMain/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/text/platform/ParagraphLayouter.web.kt
+#     | webMain/kotlin/androidx/compose/ui/text/platform/WebFont.web.kt -> src/vendor/web/kotlin/androidx/compose/ui/text/platform/WebFont.web.kt
+# <<< ---- DIAGNOSTIC GAPS ---- >>>>

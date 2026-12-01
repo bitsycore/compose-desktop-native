@@ -25,3 +25,9 @@ expect fun rendererPreferredGpuMode(): GpuMode
    is set yet. A render backend installs it when it is created; compositions that run before any
    window exists - a Tray icon from painterResource, a tray-only app - need it earlier. */
 expect fun ensureImageDecoder()
+
+/** Registers the Skia implementation of ui-graphics / ui-text (:ui-skiko,
+   `registerSkikoComposeImplementation`), as upstream's application {} does: nothing draws or
+   lays out text until it is. Idempotent. An expect because :ui-skiko's registration lives in
+   its skiko-bound source sets, which this shared nativeMain can't see. */
+expect fun ensureSkikoImplementation()

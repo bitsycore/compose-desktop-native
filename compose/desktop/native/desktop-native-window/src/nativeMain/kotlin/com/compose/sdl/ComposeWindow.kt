@@ -214,6 +214,7 @@ fun nativeComposeApp(content: @Composable ApplicationScope.() -> Unit) {
 	// window - a Tray icon from painterResource - can load and decode bundled resources.
 	composeResourceReader = ::loadComposeResourceBytes
 	ensureImageDecoder()
+	ensureSkikoImplementation()
 
 	val runtime = AppRuntime()
 

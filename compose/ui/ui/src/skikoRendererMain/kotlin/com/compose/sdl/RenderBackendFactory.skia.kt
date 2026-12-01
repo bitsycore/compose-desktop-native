@@ -26,3 +26,7 @@ actual fun ensureImageDecoder() {
 		com.compose.sdl.graphics.encodedImageDecoder = SkiaEncodedImageDecoder()
 	}
 }
+
+actual fun ensureSkikoImplementation() {
+	androidx.compose.ui.platform.registerSkikoComposeImplementation()
+}

@@ -121,12 +121,18 @@ nativeMain/kotlin/ -> src/vendor/native/kotlin/
 #   androidMain (2)
 #     | androidMain/kotlin/androidx/compose/material3/adaptive/layout/PaneExpansionDraggableModifier.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/adaptive/layout/PaneExpansionDraggableModifier.android.kt
 #     | androidMain/kotlin/androidx/compose/material3/adaptive/layout/internal/Strings.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/adaptive/layout/internal/Strings.android.kt
+#   commonStubsMain (3)
+#     | commonStubsMain/kotlin/androidx/compose/material3/adaptive/layout/PaneExpansionDraggableModifier.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/adaptive/layout/PaneExpansionDraggableModifier.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/adaptive/layout/internal/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/adaptive/layout/internal/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/adaptive/layout/internal/Strings.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/adaptive/layout/internal/Strings.commonStubs.kt
 #   jsMain (2)
 #     | jsMain/kotlin/androidx/compose/material3/adaptive/layout/PaneScaffold.js.kt -> src/vendor/js/kotlin/androidx/compose/material3/adaptive/layout/PaneScaffold.js.kt
 #     | jsMain/kotlin/androidx/compose/material3/adaptive/layout/internal/System.js.kt -> src/vendor/js/kotlin/androidx/compose/material3/adaptive/layout/internal/System.js.kt
 #   jvmAndAndroidMain (2)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/material3/adaptive/layout/PaneScaffold.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/material3/adaptive/layout/PaneScaffold.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/material3/adaptive/layout/internal/System.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/material3/adaptive/layout/internal/System.jvmAndAndroid.kt
+#   linuxx64StubsMain (1)
+#     | linuxx64StubsMain/kotlin/androidx/compose/material3/adaptive/layout/internal/System.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/material3/adaptive/layout/internal/System.linuxx64Stubs.kt
 #   wasmJsMain (2)
 #     | wasmJsMain/kotlin/androidx/compose/material3/adaptive/layout/PaneScaffold.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/material3/adaptive/layout/PaneScaffold.wasm.kt
 #     | wasmJsMain/kotlin/androidx/compose/material3/adaptive/layout/internal/System.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/material3/adaptive/layout/internal/System.wasm.kt

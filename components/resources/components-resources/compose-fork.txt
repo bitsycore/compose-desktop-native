@@ -2,13 +2,11 @@
 # NOT compose-multiplatform-core) into :components-resources. The official
 # org.jetbrains.compose.components:components-resources artifact publishes NO
 # mingwX64/linux variants, so the runtime library is vendored and the platform
-# actuals are project code:
+# platform layer is project code:
 #   src/nativeMain      - ResourceReader (data.kres), getSystemEnvironment (SDL),
-#                         pure-Kotlin DomXmlParser (upstream's is Darwin NSXMLParser),
-#                         and the Font/Image resource actuals: renderer-agnostic
-#                         project code (image decode via the :ui-graphics Skia
-#                         decoder, Font via the project font registry)
-# Re-sync: python scripts/compose-fork/sync.py components/resources/library
+#                         pure-Kotlin DomXmlParser (upstream's is Darwin NSXMLParser)
+# The Font / Image / SVG actuals are upstream's skikoMain, vendored verbatim.
+# Re-sync: python scripts/compose-fork/sync.py components/resources/components-resources
 
 SET_REPO=https://github.com/JetBrains/compose-multiplatform@<COMPOSE_REF>
 SET_FOLDER=components/resources/library/src
@@ -23,6 +21,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/org/jetbrains/compose/resources/ResourceCaches.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/ResourceCaches.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/ResourceContentHash.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/ResourceContentHash.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.kt
+#     | commonMain/kotlin/org/jetbrains/compose/resources/ResourceLock.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/ResourceLock.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/ResourceReader.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/ResourceReader.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/ResourceState.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/ResourceState.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/StringArrayResources.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/StringArrayResources.kt
@@ -38,10 +37,14 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/MalformedXMLException.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/vector/xmldom/MalformedXMLException.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/Node.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/vector/xmldom/Node.kt
 #     | commonMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeList.kt -> src/vendor/common/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeList.kt
-blockingMain/kotlin/ -> src/vendor/native/kotlin/
-#     | blockingMain/kotlin/org/jetbrains/compose/resources/ResourceState.blocking.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ResourceState.blocking.kt
+blockingMain/kotlin/ -> src/vendor/blocking/kotlin/
+#     | blockingMain/kotlin/org/jetbrains/compose/resources/ImageResources.blocking.kt -> src/vendor/blocking/kotlin/org/jetbrains/compose/resources/ImageResources.blocking.kt
+#     | blockingMain/kotlin/org/jetbrains/compose/resources/ResourceCaches.blocking.kt -> src/vendor/blocking/kotlin/org/jetbrains/compose/resources/ResourceCaches.blocking.kt
+#     | blockingMain/kotlin/org/jetbrains/compose/resources/ResourceState.blocking.kt -> src/vendor/blocking/kotlin/org/jetbrains/compose/resources/ResourceState.blocking.kt
 nativeMain/kotlin/ -> src/vendor/native/kotlin/
 #     | nativeMain/kotlin/org/jetbrains/compose/resources/ImageResources.native.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ImageResources.native.kt
+#     | nativeMain/kotlin/org/jetbrains/compose/resources/ResourceLock.native.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ResourceLock.native.kt
+#     | nativeMain/kotlin/org/jetbrains/compose/resources/ResourceState.native.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ResourceState.native.kt
 #     | nativeMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.kt
 # Darwin-only (Foundation NSXMLParser) - replaced by a pure-Kotlin project parser
 # in src/nativeMain so mingwX64/linux compile.
@@ -52,15 +55,14 @@ nativeMain/kotlin/ -> src/vendor/native/kotlin/
 skikoMain/kotlin/org/jetbrains/compose/resources/ImageDecoders.skiko.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ImageDecoders.skiko.kt
 skikoMain/kotlin/org/jetbrains/compose/resources/ResourceReader.skiko.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ResourceReader.skiko.kt
 
-# Skia-bound pieces - upstream's skikoMain actuals rely on Compose-Desktop Skia
-# extensions (SystemFont / toComposeImageBitmap / nativeCanvas) this port's :ui
-# doesn't expose. The module's own Font/Image actuals (src/nativeMain/kotlin/)
-# use pure project APIs (IconFont / NamedFont / decodeEncodedImageBitmap)
-# instead, so opt the upstream Skia-bound files out.
-!skikoMain/kotlin/org/jetbrains/compose/resources/ImageResources.skiko.kt
-!skikoMain/kotlin/org/jetbrains/compose/resources/FontResources.skiko.kt
-!skikoMain/kotlin/org/jetbrains/compose/resources/SvgPainter.kt
-!skikoMain/kotlin/org/jetbrains/compose/resources/DrawCache.kt
+# Skia-bound actuals (Font / Image / SVG): they use org.jetbrains.skia and :ui-skiko's
+# skiko-side API (Font(identity, data) / SystemFont / toComposeImageBitmap /
+# nativeCanvas), so they compile on the module's two parallel skiko branches
+# (official + fork, see build.gradle.kts), not the shared nativeMain.
+skikoMain/kotlin/org/jetbrains/compose/resources/FontResources.skiko.kt -> src/vendor/skiko/kotlin/org/jetbrains/compose/resources/FontResources.skiko.kt
+skikoMain/kotlin/org/jetbrains/compose/resources/ImageResources.skiko.kt -> src/vendor/skiko/kotlin/org/jetbrains/compose/resources/ImageResources.skiko.kt
+skikoMain/kotlin/org/jetbrains/compose/resources/SvgPainter.kt -> src/vendor/skiko/kotlin/org/jetbrains/compose/resources/SvgPainter.kt
+skikoMain/kotlin/org/jetbrains/compose/resources/DrawCache.kt -> src/vendor/skiko/kotlin/org/jetbrains/compose/resources/DrawCache.kt
 
 # >>> ---- DIAGNOSTIC GAPS ---- <<<<
 #   androidMain (5)
@@ -82,18 +84,15 @@ skikoMain/kotlin/org/jetbrains/compose/resources/ResourceReader.skiko.kt -> src/
 #     | jsMain/kotlin/org/jetbrains/compose/resources/ResourceReader.js.kt -> src/vendor/js/kotlin/org/jetbrains/compose/resources/ResourceReader.js.kt
 #     | jsMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/ElementImpl.kt -> src/vendor/js/kotlin/org/jetbrains/compose/resources/vector/xmldom/ElementImpl.kt
 #     | jsMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeImpl.kt -> src/vendor/js/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeImpl.kt
-#   jvmAndAndroidMain (3)
+#   jvmAndAndroidMain (5)
 #     | jvmAndAndroidMain/kotlin/org/jetbrains/compose/resources/ImageResources.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/org/jetbrains/compose/resources/ImageResources.jvmAndAndroid.kt
+#     | jvmAndAndroidMain/kotlin/org/jetbrains/compose/resources/ResourceLock.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/org/jetbrains/compose/resources/ResourceLock.jvmAndAndroid.kt
+#     | jvmAndAndroidMain/kotlin/org/jetbrains/compose/resources/ResourceState.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/org/jetbrains/compose/resources/ResourceState.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/ElementImpl.kt -> src/vendor/jvmAndAndroid/kotlin/org/jetbrains/compose/resources/vector/xmldom/ElementImpl.kt
 #     | jvmAndAndroidMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeImpl.kt -> src/vendor/jvmAndAndroid/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeImpl.kt
 #   macosMain (2)
 #     | macosMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.macos.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.macos.kt
 #     | macosMain/kotlin/org/jetbrains/compose/resources/ResourceReader.macos.kt -> src/vendor/native/kotlin/org/jetbrains/compose/resources/ResourceReader.macos.kt
-#   skikoMain (4)
-#     | skikoMain/kotlin/org/jetbrains/compose/resources/DrawCache.kt -> src/vendor/skikoRenderer/kotlin/org/jetbrains/compose/resources/DrawCache.kt
-#     | skikoMain/kotlin/org/jetbrains/compose/resources/FontResources.skiko.kt -> src/vendor/skikoRenderer/kotlin/org/jetbrains/compose/resources/FontResources.skiko.kt
-#     | skikoMain/kotlin/org/jetbrains/compose/resources/ImageResources.skiko.kt -> src/vendor/skikoRenderer/kotlin/org/jetbrains/compose/resources/ImageResources.skiko.kt
-#     | skikoMain/kotlin/org/jetbrains/compose/resources/SvgPainter.kt -> src/vendor/skikoRenderer/kotlin/org/jetbrains/compose/resources/SvgPainter.kt
 #   wasmJsMain (6)
 #     | wasmJsMain/kotlin/org/jetbrains/compose/resources/ImageResources.wasmJs.kt -> src/vendor/wasmJs/kotlin/org/jetbrains/compose/resources/ImageResources.wasmJs.kt
 #     | wasmJsMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.wasmJs.kt -> src/vendor/wasmJs/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.wasmJs.kt
@@ -101,8 +100,13 @@ skikoMain/kotlin/org/jetbrains/compose/resources/ResourceReader.skiko.kt -> src/
 #     | wasmJsMain/kotlin/org/jetbrains/compose/resources/WasmByteArrayUtils.kt -> src/vendor/wasmJs/kotlin/org/jetbrains/compose/resources/WasmByteArrayUtils.kt
 #     | wasmJsMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/ElementImpl.kt -> src/vendor/wasmJs/kotlin/org/jetbrains/compose/resources/vector/xmldom/ElementImpl.kt
 #     | wasmJsMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeImpl.kt -> src/vendor/wasmJs/kotlin/org/jetbrains/compose/resources/vector/xmldom/NodeImpl.kt
-#   webMain (3)
+#   webMain (8)
+#     | webMain/kotlin/org/jetbrains/compose/resources/ImageResources.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/ImageResources.web.kt
+#     | webMain/kotlin/org/jetbrains/compose/resources/PromiseUtils.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/PromiseUtils.web.kt
 #     | webMain/kotlin/org/jetbrains/compose/resources/Resource.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/Resource.web.kt
+#     | webMain/kotlin/org/jetbrains/compose/resources/ResourceCaches.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/ResourceCaches.web.kt
+#     | webMain/kotlin/org/jetbrains/compose/resources/ResourceLock.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/ResourceLock.web.kt
+#     | webMain/kotlin/org/jetbrains/compose/resources/ResourceReader.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/ResourceReader.web.kt
 #     | webMain/kotlin/org/jetbrains/compose/resources/ResourceState.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/ResourceState.web.kt
 #     | webMain/kotlin/org/jetbrains/compose/resources/ResourceWebCache.web.kt -> src/vendor/web/kotlin/org/jetbrains/compose/resources/ResourceWebCache.web.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

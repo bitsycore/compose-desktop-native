@@ -20,4 +20,6 @@ nonJvmMain/kotlin/androidx/compose/ui/tooling/preview/internal/JvmDefaultWithCom
 #     | desktopMain/kotlin/androidx/compose/desktop/ui/tooling/preview/Preview.kt -> src/vendor/desktop/kotlin/androidx/compose/desktop/ui/tooling/preview/Preview.kt
 #   jvmAndAndroidMain (1)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/ui/tooling/preview/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/ui/tooling/preview/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt
+#   linuxx64StubsMain (1)
+#     | linuxx64StubsMain/kotlin/androidx/compose/ui/tooling/preview/internal/JvmDefaultWithCompatibility.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/ui/tooling/preview/internal/JvmDefaultWithCompatibility.linuxx64Stubs.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

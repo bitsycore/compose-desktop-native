@@ -15,8 +15,8 @@ import java.util.Properties
  * coordinates. The fork mirrors upstream's per-area groups under the bitsycore
  * name (org.jetbrains.compose.ui:ui → com.bitsycore.compose.ui:ui, …), so each
  * value is the full `group:artifact`. Mirrors the repo-internal
- * FULL-COMMONIZATION BRIDGE (root build.gradle.kts): ui-graphics / ui-text are
- * their own modules (upstream layout). The runtime is deliberately absent - the
+ * FULL-COMMONIZATION BRIDGE (root build.gradle.kts): ui-graphics / ui-text /
+ * ui-skiko are their own modules (upstream layout). The runtime is deliberately absent - the
  * official org.jetbrains.compose.runtime klibs serve every target, never
  * substituted. The table also covers the ECOSYSTEM libraries the port vendors
  * (Koin, Coil 3, Pulse MVI) - see the grouped entries below.
@@ -35,6 +35,7 @@ private val bridgeTable = mapOf(
     "org.jetbrains.compose.ui:ui" to "com.bitsycore.compose.ui:ui",
     "org.jetbrains.compose.ui:ui-graphics" to "com.bitsycore.compose.ui:ui-graphics",
     "org.jetbrains.compose.ui:ui-text" to "com.bitsycore.compose.ui:ui-text",
+    "org.jetbrains.compose.ui:ui-skiko" to "com.bitsycore.compose.ui:ui-skiko",
     "org.jetbrains.compose.ui:ui-unit" to "com.bitsycore.compose.ui:ui-unit",
     "org.jetbrains.compose.ui:ui-geometry" to "com.bitsycore.compose.ui:ui-geometry",
     "org.jetbrains.compose.ui:ui-util" to "com.bitsycore.compose.ui:ui-util",
@@ -46,6 +47,7 @@ private val bridgeTable = mapOf(
     "org.jetbrains.compose.animation:animation-core" to "com.bitsycore.compose.animation:animation-core",
     "org.jetbrains.compose.animation:animation-graphics" to "com.bitsycore.compose.animation:animation-graphics",
     "org.jetbrains.compose.material3:material3" to "com.bitsycore.compose.material3:material3",
+    "org.jetbrains.compose.material3:material3-ripple" to "com.bitsycore.compose.material3:material3-ripple",
     "org.jetbrains.compose.material:material-ripple" to "com.bitsycore.compose.material:material-ripple",
     // material3-adaptive. Upstream publishes ios + macosArm64 only - no linux,
     // no mingw - so the four artifacts are vendored. Nothing in the sources

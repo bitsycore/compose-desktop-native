@@ -31,6 +31,8 @@ nonJvmMain/kotlin/androidx/compose/ui/unit/internal/JvmDefaultWithCompatibility.
 #     | androidMain/kotlin/androidx/compose/ui/unit/fontscaling/FontScaleConverterFactory.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/unit/fontscaling/FontScaleConverterFactory.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/unit/fontscaling/FontScaleConverterTable.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/unit/fontscaling/FontScaleConverterTable.android.kt
 #     | androidMain/kotlin/androidx/compose/ui/unit/fontscaling/MathUtils.android.kt -> src/vendor/android/kotlin/androidx/compose/ui/unit/fontscaling/MathUtils.android.kt
+#   commonStubsMain (1)
+#     | commonStubsMain/kotlin/androidx/compose/ui/unit/FontScaling.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/ui/unit/FontScaling.commonStubs.kt
 #   jvmAndAndroidMain (1)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/ui/unit/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/ui/unit/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

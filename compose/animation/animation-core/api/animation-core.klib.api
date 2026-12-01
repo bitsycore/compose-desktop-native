@@ -10,10 +10,6 @@ open annotation class androidx.compose.animation.core/ExperimentalAnimationSpecA
     constructor <init>() // androidx.compose.animation.core/ExperimentalAnimationSpecApi.<init>|<init>(){}[0]
 }
 
-open annotation class androidx.compose.animation.core/ExperimentalDeferredTransitionApi : kotlin/Annotation { // androidx.compose.animation.core/ExperimentalDeferredTransitionApi|null[0]
-    constructor <init>() // androidx.compose.animation.core/ExperimentalDeferredTransitionApi.<init>|<init>(){}[0]
-}
-
 open annotation class androidx.compose.animation.core/ExperimentalTransitionApi : kotlin/Annotation { // androidx.compose.animation.core/ExperimentalTransitionApi|null[0]
     constructor <init>() // androidx.compose.animation.core/ExperimentalTransitionApi.<init>|<init>(){}[0]
 }
@@ -80,6 +76,15 @@ abstract interface <#A: androidx.compose.animation.core/AnimationVector> android
 abstract interface <#A: androidx.compose.animation.core/AnimationVector> androidx.compose.animation.core/VectorizedFiniteAnimationSpec : androidx.compose.animation.core/VectorizedAnimationSpec<#A> { // androidx.compose.animation.core/VectorizedFiniteAnimationSpec|null[0]
     open val isInfinite // androidx.compose.animation.core/VectorizedFiniteAnimationSpec.isInfinite|{}isInfinite[0]
         open fun <get-isInfinite>(): kotlin/Boolean // androidx.compose.animation.core/VectorizedFiniteAnimationSpec.isInfinite.<get-isInfinite>|<get-isInfinite>(){}[0]
+}
+
+abstract interface <#A: kotlin/Any?, #B: androidx.compose.animation.core/AnimationVector> androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle { // androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle|null[0]
+    abstract val animatable // androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle.animatable|{}animatable[0]
+        abstract fun <get-animatable>(): androidx.compose.animation.core/Animatable<#A, #B> // androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle.animatable.<get-animatable>|<get-animatable>(){}[0]
+    abstract val animationSpec // androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle.animationSpec|{}animationSpec[0]
+        abstract fun <get-animationSpec>(): androidx.compose.animation.core/AnimationSpec<#A> // androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle.animationSpec.<get-animationSpec>|<get-animationSpec>(){}[0]
+
+    abstract fun setToolingOverrideState(androidx.compose.runtime/State<#A>?) // androidx.compose.animation.core.tooling/AnimateValueAsStateToolingHandle.setToolingOverrideState|setToolingOverrideState(androidx.compose.runtime.State<1:0>?){}[0]
 }
 
 abstract interface <#A: kotlin/Any?, #B: androidx.compose.animation.core/AnimationVector> androidx.compose.animation.core/Animation { // androidx.compose.animation.core/Animation|null[0]
@@ -341,6 +346,8 @@ final class <#A: kotlin/Any?, #B: androidx.compose.animation.core/AnimationVecto
         final fun <get-isIdle>(): kotlin/Boolean // androidx.compose.animation.core/DeferredTargetAnimation.isIdle.<get-isIdle>|<get-isIdle>(){}[0]
     final val pendingTarget // androidx.compose.animation.core/DeferredTargetAnimation.pendingTarget|{}pendingTarget[0]
         final fun <get-pendingTarget>(): #A? // androidx.compose.animation.core/DeferredTargetAnimation.pendingTarget.<get-pendingTarget>|<get-pendingTarget>(){}[0]
+    final val value // androidx.compose.animation.core/DeferredTargetAnimation.value|{}value[0]
+        final fun <get-value>(): #A? // androidx.compose.animation.core/DeferredTargetAnimation.value.<get-value>|<get-value>(){}[0]
 
     final fun updateTarget(#A, kotlinx.coroutines/CoroutineScope, androidx.compose.animation.core/FiniteAnimationSpec<#A> = ...): #A // androidx.compose.animation.core/DeferredTargetAnimation.updateTarget|updateTarget(1:0;kotlinx.coroutines.CoroutineScope;androidx.compose.animation.core.FiniteAnimationSpec<1:0>){}[0]
 }
@@ -1025,7 +1032,7 @@ final fun <#A: kotlin/Any?> androidx.compose.animation.core/infiniteRepeatable(a
 final fun <#A: kotlin/Any?> androidx.compose.animation.core/keyframes(kotlin/Function1<androidx.compose.animation.core/KeyframesSpec.KeyframesSpecConfig<#A>, kotlin/Unit>): androidx.compose.animation.core/KeyframesSpec<#A> // androidx.compose.animation.core/keyframes|keyframes(kotlin.Function1<androidx.compose.animation.core.KeyframesSpec.KeyframesSpecConfig<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> androidx.compose.animation.core/keyframesWithSpline(kotlin/Float, kotlin/Function1<androidx.compose.animation.core/KeyframesWithSplineSpec.KeyframesWithSplineSpecConfig<#A>, kotlin/Unit>): androidx.compose.animation.core/KeyframesWithSplineSpec<#A> // androidx.compose.animation.core/keyframesWithSpline|keyframesWithSpline(kotlin.Float;kotlin.Function1<androidx.compose.animation.core.KeyframesWithSplineSpec.KeyframesWithSplineSpecConfig<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> androidx.compose.animation.core/keyframesWithSpline(kotlin/Function1<androidx.compose.animation.core/KeyframesWithSplineSpec.KeyframesWithSplineSpecConfig<#A>, kotlin/Unit>): androidx.compose.animation.core/KeyframesWithSplineSpec<#A> // androidx.compose.animation.core/keyframesWithSpline|keyframesWithSpline(kotlin.Function1<androidx.compose.animation.core.KeyframesWithSplineSpec.KeyframesWithSplineSpecConfig<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
-final fun <#A: kotlin/Any?> androidx.compose.animation.core/rememberTransition(androidx.compose.animation.core/DeferredTransitionState<#A>, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.animation.core/DeferredTransition<#A> // androidx.compose.animation.core/rememberTransition|rememberTransition(androidx.compose.animation.core.DeferredTransitionState<0:0>;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> androidx.compose.animation.core/rememberDeferredTransition(androidx.compose.animation.core/DeferredTransitionState<#A>, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.animation.core/DeferredTransition<#A> // androidx.compose.animation.core/rememberDeferredTransition|rememberDeferredTransition(androidx.compose.animation.core.DeferredTransitionState<0:0>;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> androidx.compose.animation.core/rememberTransition(androidx.compose.animation.core/TransitionState<#A>, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.animation.core/Transition<#A> // androidx.compose.animation.core/rememberTransition|rememberTransition(androidx.compose.animation.core.TransitionState<0:0>;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> androidx.compose.animation.core/repeatable(kotlin/Int, androidx.compose.animation.core/DurationBasedAnimationSpec<#A>, androidx.compose.animation.core/RepeatMode = ...): androidx.compose.animation.core/RepeatableSpec<#A> // androidx.compose.animation.core/repeatable|repeatable(kotlin.Int;androidx.compose.animation.core.DurationBasedAnimationSpec<0:0>;androidx.compose.animation.core.RepeatMode){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> androidx.compose.animation.core/repeatable(kotlin/Int, androidx.compose.animation.core/DurationBasedAnimationSpec<#A>, androidx.compose.animation.core/RepeatMode = ..., androidx.compose.animation.core/StartOffset = ...): androidx.compose.animation.core/RepeatableSpec<#A> // androidx.compose.animation.core/repeatable|repeatable(kotlin.Int;androidx.compose.animation.core.DurationBasedAnimationSpec<0:0>;androidx.compose.animation.core.RepeatMode;androidx.compose.animation.core.StartOffset){0§<kotlin.Any?>}[0]

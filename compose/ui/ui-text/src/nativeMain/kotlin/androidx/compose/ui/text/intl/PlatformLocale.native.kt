@@ -22,3 +22,9 @@ internal actual fun createPlatformLocaleDelegate(): PlatformLocaleDelegate =
 				else LocaleList(tags.map(::Locale))
 			}
 	}
+
+// RTL languages, as upstream's web / desktop actuals decide it (AWT's
+// ComponentOrientation.getOrientation): there is no platform locale API on every native leg.
+private val kRtlLanguages = setOf("ar", "fa", "he", "iw", "ji", "ur", "yi")
+
+actual fun Locale.isRtl(): Boolean = language in kRtlLanguages

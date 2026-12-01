@@ -14,4 +14,7 @@ nonAndroidMain/kotlin/androidx/compose/material/ripple/Ripple.nonAndroid.kt -> s
 #     | androidMain/kotlin/androidx/compose/material/ripple/Ripple.android.kt -> src/vendor/android/kotlin/androidx/compose/material/ripple/Ripple.android.kt
 #     | androidMain/kotlin/androidx/compose/material/ripple/RippleContainer.android.kt -> src/vendor/android/kotlin/androidx/compose/material/ripple/RippleContainer.android.kt
 #     | androidMain/kotlin/androidx/compose/material/ripple/RippleHostView.android.kt -> src/vendor/android/kotlin/androidx/compose/material/ripple/RippleHostView.android.kt
+#   commonStubsMain (2)
+#     | commonStubsMain/kotlin/androidx/compose/material/ripple/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material/ripple/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material/ripple/Ripple.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material/ripple/Ripple.commonStubs.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

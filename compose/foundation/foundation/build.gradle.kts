@@ -52,6 +52,8 @@ kotlin {
                 api(project(":compose:animation:animation-core"))
                 api(project(":compose:animation:animation"))
                 api(project(":compose:foundation:foundation-layout"))
+                // PolygonShape / MorphPolygonShape (new in Compose Multiplatform 1.13.0).
+                implementation(libs.androidx.graphics.shapes)
             }
         }
         nativeMain {

@@ -8,6 +8,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.carousel.HorizontalCenteredHeroCarousel
+import androidx.compose.material3.carousel.carouselParallaxScrollEffect
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.HorizontalUncontainedCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
@@ -57,19 +58,27 @@ internal fun M3CarouselScreen() {
 				CarouselCard(vIdx)
 			}
 		}
-		Section("MultiAspectCarouselScope", "Scope entry point for lazy-list multi-aspect carousels (maskClip lives on it)") {
-			androidx.compose.material3.carousel.MultiAspectCarouselScope {
-				androidx.compose.foundation.lazy.LazyRow(
-					modifier = Modifier.fillMaxWidth().height(80.dp),
-					horizontalArrangement = Arrangement.spacedBy(8.dp),
-				) {
-					items(CarouselColors.size) { vIdx ->
-						Box(
-							modifier = Modifier.width(120.dp).fillMaxHeight().background(CarouselColors[vIdx % CarouselColors.size]),
-							contentAlignment = Alignment.Center,
-						) {
-							Text("Item $vIdx", color = MaterialTheme.colorScheme.onPrimary)
-						}
+		Section("carouselParallaxScrollEffect", "Multi-aspect carousel on a plain LazyRow: items vary in width and are clipped + translated as they scroll") {
+			val vListState = androidx.compose.foundation.lazy.rememberLazyListState()
+			val vEffect = androidx.compose.runtime.remember(vListState) {
+				androidx.compose.material3.carousel.CarouselParallaxScrollEffectState(vListState)
+			}
+			val vWidths = listOf(160.dp, 100.dp, 140.dp, 190.dp, 80.dp, 130.dp)
+			androidx.compose.foundation.lazy.LazyRow(
+				state = vListState,
+				modifier = Modifier.fillMaxWidth().height(80.dp),
+				horizontalArrangement = Arrangement.spacedBy(8.dp),
+			) {
+				items(CarouselColors.size) { vIdx ->
+					Box(
+						modifier = Modifier
+							.width(vWidths[vIdx % vWidths.size])
+							.fillMaxHeight()
+							.carouselParallaxScrollEffect(vIdx, vEffect, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+							.background(CarouselColors[vIdx % CarouselColors.size]),
+						contentAlignment = Alignment.Center,
+					) {
+						Text("Item $vIdx", color = MaterialTheme.colorScheme.onPrimary)
 					}
 				}
 			}

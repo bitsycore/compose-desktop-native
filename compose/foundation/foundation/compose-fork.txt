@@ -96,6 +96,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyList.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyList.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyListBeyondBoundsModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyListBeyondBoundsModifier.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyListCacheWindowStrategy.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyListCacheWindowStrategy.kt
+#     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyListDefaults.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyListDefaults.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyListIntervalContent.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyListIntervalContent.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyListItemInfo.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyListItemInfo.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/LazyListItemProvider.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/LazyListItemProvider.kt
@@ -113,6 +114,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGrid.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGrid.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGridBeyondBoundsModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGridBeyondBoundsModifier.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGridCacheWindowStrategy.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGridCacheWindowStrategy.kt
+#     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGridDefaults.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGridDefaults.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGridDsl.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGridDsl.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGridIntervalContent.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGridIntervalContent.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazyGridItemInfo.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazyGridItemInfo.kt
@@ -136,6 +138,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/grid/LazySemantics.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/grid/LazySemantics.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/AwaitFirstLayoutModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/AwaitFirstLayoutModifier.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/CacheWindowLogic.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/CacheWindowLogic.kt
+#     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/CacheWindowScope.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/CacheWindowScope.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/IntervalList.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/IntervalList.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/LazyLayout.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/LazyLayout.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/LazyLayoutAnimateItemModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/LazyLayoutAnimateItemModifier.kt
@@ -166,7 +169,9 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/layout/PrefetchScheduler.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/layout/PrefetchScheduler.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGrid.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGrid.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridBeyondBoundsModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridBeyondBoundsModifier.kt
+#     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCells.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCells.kt
+#     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridDefaults.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridDefaults.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridDsl.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridDsl.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridIntervalContent.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridIntervalContent.kt
 #     | commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridItemProvider.kt -> src/vendor/common/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridItemProvider.kt
@@ -210,15 +215,33 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/shape/CornerSize.kt -> src/vendor/common/kotlin/androidx/compose/foundation/shape/CornerSize.kt
 #     | commonMain/kotlin/androidx/compose/foundation/shape/CutCornerShape.kt -> src/vendor/common/kotlin/androidx/compose/foundation/shape/CutCornerShape.kt
 #     | commonMain/kotlin/androidx/compose/foundation/shape/GenericShape.kt -> src/vendor/common/kotlin/androidx/compose/foundation/shape/GenericShape.kt
+#     | commonMain/kotlin/androidx/compose/foundation/shape/MorphPolygonShape.kt -> src/vendor/common/kotlin/androidx/compose/foundation/shape/MorphPolygonShape.kt
+#     | commonMain/kotlin/androidx/compose/foundation/shape/PolygonShape.kt -> src/vendor/common/kotlin/androidx/compose/foundation/shape/PolygonShape.kt
 #     | commonMain/kotlin/androidx/compose/foundation/shape/RoundedCornerShape.kt -> src/vendor/common/kotlin/androidx/compose/foundation/shape/RoundedCornerShape.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/Appearance.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/Appearance.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/CommonStyle.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/CommonStyle.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/CustomStyle.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/CustomStyle.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/ExperimentalFoundationStyleApi.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/ExperimentalFoundationStyleApi.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/NestedStyles.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/NestedStyles.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/Placement.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/Placement.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/ResolvedStyle.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/ResolvedStyle.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/Style.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/Style.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/StyleAnimations.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleAnimations.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleGraphicsLayerModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleGraphicsLayerModifier.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleLayerScope.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleLayerScope.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/StyleModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleModifier.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StylePadding.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StylePadding.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/StyleProperties.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleProperties.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleProperty.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleProperty.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StylePropertyCollector.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StylePropertyCollector.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleResolver.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleResolver.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleResolverNode.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleResolverNode.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/StyleScope.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleScope.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleScopeMarker.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleScopeMarker.kt
 #     | commonMain/kotlin/androidx/compose/foundation/style/StyleState.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleState.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleableAnimations.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleableAnimations.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleableModifier.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleableModifier.kt
+#     | commonMain/kotlin/androidx/compose/foundation/style/StyleableProperties.kt -> src/vendor/common/kotlin/androidx/compose/foundation/style/StyleableProperties.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/AnnotatedStringResolveInlineContent.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/AnnotatedStringResolveInlineContent.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/AutofillHighlight.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/AutofillHighlight.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/BasicSecureTextField.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/BasicSecureTextField.kt
@@ -334,7 +357,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/text/modifiers/TextAutoSizeLayoutScope.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/modifiers/TextAutoSizeLayoutScope.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/modifiers/TextStringSimpleElement.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/modifiers/TextStringSimpleElement.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/modifiers/TextStringSimpleNode.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/modifiers/TextStringSimpleNode.kt
-#     | commonMain/kotlin/androidx/compose/foundation/text/modifiers/TextStyleProviderNode.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/modifiers/TextStyleProviderNode.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/selection/MultiWidgetSelectionDelegate.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/selection/MultiWidgetSelectionDelegate.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/selection/PlatformSelectionBehaviors.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/selection/PlatformSelectionBehaviors.kt
 #     | commonMain/kotlin/androidx/compose/foundation/text/selection/Selectable.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/selection/Selectable.kt
@@ -358,6 +380,10 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/text/selection/TextSelectionDelegate.kt -> src/vendor/common/kotlin/androidx/compose/foundation/text/selection/TextSelectionDelegate.kt
 
 macosMain/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.native.kt
+macosMain/kotlin/androidx/compose/foundation/text/BasicTextField.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/BasicTextField.native.kt
+macosMain/kotlin/androidx/compose/foundation/text/CoreTextField.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/CoreTextField.native.kt
+macosMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.native.kt
+macosMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.native.kt
 
 nativeMain/kotlin/ -> src/vendor/native/kotlin/
 #     | nativeMain/kotlin/androidx/compose/foundation/internal/System.native.kt -> src/vendor/native/kotlin/androidx/compose/foundation/internal/System.native.kt
@@ -395,6 +421,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/foundation/OnClick.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/OnClick.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/PointerMatcher.kt -> src/vendor/native/kotlin/androidx/compose/foundation/PointerMatcher.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/Scrollbar.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/Scrollbar.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/foundation/border/BorderLogic.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/border/BorderLogic.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/content/MediaType.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/content/MediaType.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/content/TransferableContent.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/content/TransferableContent.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/content/internal/DragAndDropRequestPermission.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/content/internal/DragAndDropRequestPermission.skiko.kt
@@ -403,6 +430,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/foundation/draganddrop/DragAndDropSource.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/draganddrop/DragAndDropSource.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/gestures/BringIntoViewSpec.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/gestures/BringIntoViewSpec.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/gestures/DragGesture.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/gestures/DragGesture.skiko.kt
+#     | skikoMain/kotlin/androidx/compose/foundation/gestures/DragGestureDetector.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/gestures/DragGestureDetector.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/gestures/TapGestureDetector.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/gestures/TapGestureDetector.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/gestures/TapGesturesDetector.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/gestures/TapGesturesDetector.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/gestures/cupertino/CupertinoFlingBehavior.kt -> src/vendor/native/kotlin/androidx/compose/foundation/gestures/cupertino/CupertinoFlingBehavior.kt
@@ -412,10 +440,8 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/foundation/text/AutofillHighlight.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/AutofillHighlight.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/BasicSecureTextField.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/BasicSecureTextField.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/BasicText.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/BasicText.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/foundation/text/BasicTextField.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/BasicTextField.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuIcons.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/ContextMenuIcons.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/foundation/text/CoreTextField.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/CoreTextField.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/CupertinoTextFieldPointerModifier.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/CupertinoTextFieldPointerModifier.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/DeadKeyCombiner.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/DeadKeyCombiner.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/foundation/text/KeyMapping.skiko.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/KeyMapping.skiko.kt
@@ -531,7 +557,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 !skikoMain/kotlin/androidx/compose/foundation/v2/Scrollbar.skiko.kt
 
 # >>> ---- DIAGNOSTIC GAPS ---- <<<<
-#   androidMain (94)
+#   androidMain (96)
 #     | androidMain/kotlin/androidx/compose/foundation/AndroidExternalSurface.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/AndroidExternalSurface.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/AndroidOverscroll.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/AndroidOverscroll.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/BasicTooltip.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/BasicTooltip.android.kt
@@ -548,6 +574,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | androidMain/kotlin/androidx/compose/foundation/RectListNode.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/RectListNode.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/RequestFocusOnClick.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/RequestFocusOnClick.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/SystemGestureExclusion.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/SystemGestureExclusion.android.kt
+#     | androidMain/kotlin/androidx/compose/foundation/border/BorderLogic.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/border/BorderLogic.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/content/MediaType.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/content/MediaType.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/content/TransferableContent.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/content/TransferableContent.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/content/internal/DragAndDropRequestPermission.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/content/internal/DragAndDropRequestPermission.android.kt
@@ -558,6 +585,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | androidMain/kotlin/androidx/compose/foundation/draganddrop/LegacyDragAndDropSourceWithDefaultPainter.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/draganddrop/LegacyDragAndDropSourceWithDefaultPainter.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/gestures/AndroidScrollable.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/gestures/AndroidScrollable.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/gestures/BringIntoViewSpec.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/gestures/BringIntoViewSpec.android.kt
+#     | androidMain/kotlin/androidx/compose/foundation/gestures/DragGestureDetector.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/gestures/DragGestureDetector.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/gestures/Scrollable.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/gestures/Scrollable.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/gestures/TapGestureDetector.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/gestures/TapGestureDetector.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/internal/ClipboardUtils.android.kt
@@ -626,6 +654,69 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | androidMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/text/selection/SelectionManager.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.android.kt
+#   commonStubsMain (62)
+#     | commonStubsMain/kotlin/androidx/compose/foundation/BasicTooltip.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/BasicTooltip.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/Clickable.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/Clickable.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/ComposeFoundationFlags.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/ComposeFoundationFlags.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/DarkTheme.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/DarkTheme.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/DesktopOverscroll.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/DesktopOverscroll.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/border/BorderLogic.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/border/BorderLogic.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/content/MediaType.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/content/MediaType.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/content/TransferableContent.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/content/TransferableContent.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/content/internal/DragAndDropRequestPermission.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/content/internal/DragAndDropRequestPermission.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/contextmenu/ContextMenuUi.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/contextmenu/ContextMenuUi.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/draganddrop/DragAndDropSource.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/draganddrop/DragAndDropSource.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/gestures/BringIntoViewSpec.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/gestures/BringIntoViewSpec.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/gestures/DesktopScrollable.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/gestures/DesktopScrollable.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/gestures/DragGestureDetector.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/gestures/DragGestureDetector.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/gestures/Scrollable.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/gestures/Scrollable.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/gestures/TapGestureDetector.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/gestures/TapGestureDetector.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/internal/ClipboardUtils.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/internal/PlatformUtils.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/internal/PlatformUtils.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/lazy/LazyList.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/lazy/LazyList.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/lazy/layout/Lazy.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/lazy/layout/Lazy.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/lazy/layout/PrefetchScheduler.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/lazy/layout/PrefetchScheduler.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/platform/Synchronization.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/platform/Synchronization.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/AutofillHighlight.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/AutofillHighlight.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/BasicSecureTextField.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/BasicSecureTextField.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/BasicText.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/BasicText.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/BasicTextField.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/BasicTextField.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/ContextMenu.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/ContextMenu.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/ContextMenuIcons.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/ContextMenuIcons.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/ContextMenuStrings.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/CoreTextField.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/CoreTextField.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/CursorHandle.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/CursorHandle.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/DeadKeyCombiner.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/DeadKeyCombiner.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/KeyEventHelpers.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/KeyEventHelpers.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/KeyMapping.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/KeyMapping.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/StringHelpers.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/StringHelpers.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TextFieldCursor.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TextFieldCursor.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TextFieldFocusModifier.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TextFieldFocusModifier.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TextFieldScroll.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TextFieldScroll.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TextPointerIcon.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TextPointerIcon.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/TouchMode.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/TouchMode.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/contextmenu/internal/ProvideDefaultPlatformTextContextMenuProviders.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/contextmenu/internal/ProvideDefaultPlatformTextContextMenuProviders.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/handwriting/StylusHandwriting.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/handwriting/StylusHandwriting.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/LegacyPlatformTextInputServiceAdapter.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/LegacyPlatformTextInputServiceAdapter.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldDragAndDropNode.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/TextFieldDragAndDropNode.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldLayoutStateCache.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/TextFieldLayoutStateCache.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/TextInputSession.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/TextInputSession.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/ToCharArray.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/ToCharArray.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldMagnifier.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldMagnifier.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/selection/PlatformSelectionBehaviors.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/selection/PlatformSelectionBehaviors.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/selection/SelectionManager.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.commonStubs.kt
 #   desktopMain (37)
 #     | desktopMain/kotlin/androidx/compose/foundation/BasicContextMenuRepresentation.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/foundation/BasicContextMenuRepresentation.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/foundation/Clickable.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/foundation/Clickable.desktop.kt
@@ -664,7 +755,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | desktopMain/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/foundation/v2/Actuals.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/foundation/v2/Actuals.desktop.kt
 #     | desktopMain/kotlin/androidx/compose/foundation/window/WindowDraggableArea.desktop.kt -> src/vendor/desktop/kotlin/androidx/compose/foundation/window/WindowDraggableArea.desktop.kt
-#   iosMain (30)
+#   iosMain (32)
 #     | iosMain/kotlin/androidx/compose/foundation/Clickable.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/Clickable.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/Magnifier.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/Magnifier.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/Overscroll.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/Overscroll.ios.kt
@@ -677,13 +768,14 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | iosMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/internal/ClipboardUtils.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/lazy/LazyList.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/lazy/LazyList.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/AddTextContextMenuDataComponentsElement.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/AddTextContextMenuDataComponentsElement.ios.kt
+#     | iosMain/kotlin/androidx/compose/foundation/text/BasicTextField.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/BasicTextField.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/ContextMenu.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/ContextMenu.ios.kt
-#     | iosMain/kotlin/androidx/compose/foundation/text/ContextMenuNode.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/ContextMenuNode.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/CoreTextField.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/CoreTextField.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/KeyMapping.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/KeyMapping.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/TextFieldScroll.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldScroll.ios.kt
+#     | iosMain/kotlin/androidx/compose/foundation/text/TextInputHolder.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextInputHolder.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/TouchMode.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TouchMode.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.ios.kt
@@ -691,6 +783,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | iosMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.ios.kt
+#     | iosMain/kotlin/androidx/compose/foundation/text/selection/SelectionContainer.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/selection/SelectionContainer.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.ios.kt
 #     | iosMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.ios.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/selection/SelectionManager.ios.kt
@@ -709,7 +802,18 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | jvmAndAndroidMain/kotlin/androidx/compose/foundation/text/UndoManager.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/foundation/text/UndoManager.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/foundation/text/input/internal/CodepointHelpers.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/foundation/text/input/internal/CodepointHelpers.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/foundation/text/selection/SelectionManager.jvmAndAndroid.kt
-#   macosMain (23)
+#   jvmStubsMain (1)
+#     | jvmStubsMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.jvmStubs.kt -> src/vendor/jvmStubs/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.jvmStubs.kt
+#   linuxx64StubsMain (8)
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/Actual.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/Actual.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/internal/System.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/internal/System.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/text/ClipboardEventsHandler.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/text/ClipboardEventsHandler.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/text/StringHelpers.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/text/StringHelpers.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/text/UndoManager.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/text/UndoManager.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/text/input/internal/CodepointHelpers.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/text/input/internal/CodepointHelpers.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.linuxx64Stubs.kt
+#   macosMain (20)
 #     | macosMain/kotlin/androidx/compose/foundation/Clickable.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/Clickable.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/Overscroll.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/Overscroll.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/RequestFocusOnClick.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/RequestFocusOnClick.macos.kt
@@ -718,10 +822,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | macosMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/internal/ClipboardUtils.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/lazy/LazyList.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/lazy/LazyList.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/text/ContextMenu.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/ContextMenu.macos.kt
-#     | macosMain/kotlin/androidx/compose/foundation/text/CoreTextField.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/CoreTextField.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/text/KeyMapping.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/KeyMapping.macos.kt
-#     | macosMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.macos.kt
-#     | macosMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/text/TextFieldScroll.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TextFieldScroll.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/text/TouchMode.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/TouchMode.macos.kt
 #     | macosMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.macos.kt -> src/vendor/native/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.macos.kt
@@ -737,7 +838,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | wasmJsMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/foundation/internal/ClipboardUtils.wasm.kt
 #     | wasmJsMain/kotlin/androidx/compose/foundation/text/ClipboardEventsHandler.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/foundation/text/ClipboardEventsHandler.wasm.kt
 #     | wasmJsMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.wasm.kt
-#   webMain (34)
+#   webMain (35)
 #     | webMain/kotlin/androidx/compose/foundation/Clickable.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/Clickable.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/Overscroll.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/Overscroll.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/RequestFocusOnClick.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/RequestFocusOnClick.web.kt
@@ -745,7 +846,8 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | webMain/kotlin/androidx/compose/foundation/gestures/Scrollable.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/gestures/Scrollable.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/internal/System.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/internal/System.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/lazy/LazyList.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/lazy/LazyList.web.kt
-#     | webMain/kotlin/androidx/compose/foundation/lazy/layout/Lazy.js.kt -> src/vendor/web/kotlin/androidx/compose/foundation/lazy/layout/Lazy.js.kt
+#     | webMain/kotlin/androidx/compose/foundation/lazy/layout/Lazy.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/lazy/layout/Lazy.web.kt
+#     | webMain/kotlin/androidx/compose/foundation/text/BasicTextField.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/text/BasicTextField.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/text/ContextMenu.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/text/ContextMenu.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/text/CoreTextField.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/text/CoreTextField.web.kt
 #     | webMain/kotlin/androidx/compose/foundation/text/KeyEventHelpers.web.kt -> src/vendor/web/kotlin/androidx/compose/foundation/text/KeyEventHelpers.web.kt

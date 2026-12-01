@@ -2,11 +2,13 @@ package apidemo.compat
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.platform.ClipEntry
 import com.compose.sdl.LocalComposeNativeWindow
-import com.compose.sdl.TextLayoutConfig
 import com.compose.sdl.appDataDir
 import com.compose.sdl.fileManagerName
 import com.compose.sdl.registerMemoryResource
@@ -16,12 +18,14 @@ import com.compose.sdl.res.painterResource
 import com.compose.sdl.revealInFileManager
 import com.compose.sdl.showOpenFileDialog
 import com.compose.sdl.showSaveFileDialog
-import com.compose.sdl.text.namedFontFamily
-import androidx.compose.ui.text.Paragraph
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import io.ktor.client.*
 import io.ktor.client.engine.curl.*
@@ -55,36 +59,28 @@ actual fun removeMemoryImage(inKey: String) = removeMemoryResource(inKey)
 actual fun memoryImagePainter(inKey: String, inSvg: Boolean): Painter =
     painterResource(inKey, if (inSvg) ResourceKind.Svg else ResourceKind.Raster)
 
-// Cached resolver for wrappedRowCount - the skiko engine resolves fonts by name
-// (projectFontName), so this is just the required non-null Paragraph argument.
-private val mRowCountFontResolver = createFontFamilyResolver()
-
-actual fun wrappedRowCount(inText: String, inFontPx: Int, inMaxWidthPx: Int, inFamilyName: String?): Int {
-    if (inText.isEmpty()) return 1
-    // inFontPx is already physical pixels, so measure at density 1 (fontSize.value
-    // * density = inFontPx) and wrap at inMaxWidthPx px by building a Paragraph.
-    // lineCount comes from skiko's paragraph layout.
-    val vStyle = TextStyle(
-        fontSize = inFontPx.sp,
-        fontFamily = inFamilyName?.let { namedFontFamily(it) },
-    )
-    return Paragraph(
-        text = inText,
-        style = vStyle,
-        constraints = Constraints(maxWidth = inMaxWidthPx.coerceAtLeast(0)),
-        density = Density(1f),
-        fontFamilyResolver = mRowCountFontResolver,
-        spanStyles = emptyList(),
-        placeholders = emptyList(),
-        maxLines = Int.MAX_VALUE,
-        ellipsis = false,
-    ).lineCount
+/** Upstream TextMeasurer at density 1 so the px-valued font size maps 1:1
+(the caller passes an already density-scaled size). Same as the jvm actual. */
+private val kRowMeasurer: TextMeasurer by lazy {
+    TextMeasurer(createFontFamilyResolver(), Density(1f), LayoutDirection.Ltr)
 }
 
+actual fun wrappedRowCount(inText: String, inFontPx: Int, inMaxWidthPx: Int, inFamilyName: String?): Int =
+    runCatching {
+        kRowMeasurer.measure(
+            AnnotatedString(inText),
+            TextStyle(fontSize = inFontPx.sp, fontFamily = apidemo.monoFontFamily ?: FontFamily.Monospace),
+            constraints = Constraints(maxWidth = inMaxWidthPx.coerceAtLeast(0)),
+        ).lineCount
+    }.getOrDefault(1)
+
+/** Upstream's text pipeline has no global tab-width knob, so - like the jvm actual -
+this only stores the preference. Backed by state so menu checkmarks recompose. */
+private var mTabWidth by mutableStateOf(4)
 actual var editorTabWidth: Int
-    get() = TextLayoutConfig.tabWidth
+    get() = mTabWidth
     set(value) {
-        TextLayoutConfig.tabWidth = value
+        mTabWidth = value
     }
 
 internal actual val systemFileSystem: FileSystem = FileSystem.SYSTEM

@@ -27,7 +27,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/material3/Divider.kt -> src/vendor/common/kotlin/androidx/compose/material3/Divider.kt
 #     | commonMain/kotlin/androidx/compose/material3/DragHandle.kt -> src/vendor/common/kotlin/androidx/compose/material3/DragHandle.kt
 #     | commonMain/kotlin/androidx/compose/material3/ExperimentalMaterial3Api.kt -> src/vendor/common/kotlin/androidx/compose/material3/ExperimentalMaterial3Api.kt
-#     | commonMain/kotlin/androidx/compose/material3/ExperimentalMaterial3ComponentOverrideApi.kt -> src/vendor/common/kotlin/androidx/compose/material3/ExperimentalMaterial3ComponentOverrideApi.kt
 #     | commonMain/kotlin/androidx/compose/material3/ExperimentalMaterial3ExpressiveApi.kt -> src/vendor/common/kotlin/androidx/compose/material3/ExperimentalMaterial3ExpressiveApi.kt
 #     | commonMain/kotlin/androidx/compose/material3/ExposedDropdownMenu.kt -> src/vendor/common/kotlin/androidx/compose/material3/ExposedDropdownMenu.kt
 #     | commonMain/kotlin/androidx/compose/material3/FloatingActionButton.kt -> src/vendor/common/kotlin/androidx/compose/material3/FloatingActionButton.kt
@@ -42,7 +41,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/material3/ListItem.kt -> src/vendor/common/kotlin/androidx/compose/material3/ListItem.kt
 #     | commonMain/kotlin/androidx/compose/material3/ListItemDefaults.kt -> src/vendor/common/kotlin/androidx/compose/material3/ListItemDefaults.kt
 #     | commonMain/kotlin/androidx/compose/material3/LoadingIndicator.kt -> src/vendor/common/kotlin/androidx/compose/material3/LoadingIndicator.kt
-#     | commonMain/kotlin/androidx/compose/material3/Material3ExpressiveApi.kt -> src/vendor/common/kotlin/androidx/compose/material3/Material3ExpressiveApi.kt
 #     | commonMain/kotlin/androidx/compose/material3/MaterialShapes.kt -> src/vendor/common/kotlin/androidx/compose/material3/MaterialShapes.kt
 #     | commonMain/kotlin/androidx/compose/material3/MaterialTheme.kt -> src/vendor/common/kotlin/androidx/compose/material3/MaterialTheme.kt
 #     | commonMain/kotlin/androidx/compose/material3/Menu.kt -> src/vendor/common/kotlin/androidx/compose/material3/Menu.kt
@@ -93,11 +91,11 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/material3/carousel/Arrangement.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/Arrangement.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/Carousel.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/Carousel.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/CarouselItemScope.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/CarouselItemScope.kt
+#     | commonMain/kotlin/androidx/compose/material3/carousel/CarouselParallaxScrollEffect.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/CarouselParallaxScrollEffect.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/CarouselState.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/CarouselState.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/KeylineList.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/KeylineList.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/KeylineSnapPosition.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/KeylineSnapPosition.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/Keylines.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/Keylines.kt
-#     | commonMain/kotlin/androidx/compose/material3/carousel/MultiAspectCarousel.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/MultiAspectCarousel.kt
 #     | commonMain/kotlin/androidx/compose/material3/carousel/Strategy.kt -> src/vendor/common/kotlin/androidx/compose/material3/carousel/Strategy.kt
 #     | commonMain/kotlin/androidx/compose/material3/internal/AccessibilityServiceStateProvider.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/AccessibilityServiceStateProvider.kt
 #     | commonMain/kotlin/androidx/compose/material3/internal/AccessibilityUtil.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/AccessibilityUtil.kt
@@ -128,11 +126,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/material3/internal/System.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/System.kt
 #     | commonMain/kotlin/androidx/compose/material3/internal/SystemBarsDefaultInsets.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/SystemBarsDefaultInsets.kt
 #     | commonMain/kotlin/androidx/compose/material3/internal/TextFieldImpl.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/TextFieldImpl.kt
-#     | commonMain/kotlin/androidx/compose/material3/internal/ripple/Border.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/ripple/Border.kt
-#     | commonMain/kotlin/androidx/compose/material3/internal/ripple/CommonRipple.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/ripple/CommonRipple.kt
-#     | commonMain/kotlin/androidx/compose/material3/internal/ripple/Ripple.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/ripple/Ripple.kt
-#     | commonMain/kotlin/androidx/compose/material3/internal/ripple/RippleAnimation.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/ripple/RippleAnimation.kt
-#     | commonMain/kotlin/androidx/compose/material3/internal/ripple/RippleNodeConfig.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/ripple/RippleNodeConfig.kt
 #     | commonMain/kotlin/androidx/compose/material3/pulltorefresh/PullToRefresh.kt -> src/vendor/common/kotlin/androidx/compose/material3/pulltorefresh/PullToRefresh.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/AppBarLargeFlexibleTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/AppBarLargeFlexibleTokens.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/AppBarLargeTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/AppBarLargeTokens.kt
@@ -151,6 +144,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/material3/tokens/ButtonXLargeTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/ButtonXLargeTokens.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/ButtonXSmallTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/ButtonXSmallTokens.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/CheckboxTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/CheckboxTokens.kt
+#     | commonMain/kotlin/androidx/compose/material3/tokens/ChipsTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/ChipsTokens.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/CircularProgressIndicatorTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/CircularProgressIndicatorTokens.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/ColorDarkTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/ColorDarkTokens.kt
 #     | commonMain/kotlin/androidx/compose/material3/tokens/ColorLightTokens.kt -> src/vendor/common/kotlin/androidx/compose/material3/tokens/ColorLightTokens.kt
@@ -284,7 +278,6 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | skikoMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.kt -> src/vendor/native/kotlin/androidx/compose/material3/internal/PlatformDateFormat.kt
 #     | skikoMain/kotlin/androidx/compose/material3/internal/Strings.skiko.kt -> src/vendor/native/kotlin/androidx/compose/material3/internal/Strings.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/material3/internal/SystemBarsDefaultInsets.skiko.kt -> src/vendor/native/kotlin/androidx/compose/material3/internal/SystemBarsDefaultInsets.skiko.kt
-#     | skikoMain/kotlin/androidx/compose/material3/internal/ripple/Ripple.skiko.kt -> src/vendor/native/kotlin/androidx/compose/material3/internal/ripple/Ripple.skiko.kt
 #     | skikoMain/kotlin/androidx/compose/material3/l10n/Af.kt -> src/vendor/native/kotlin/androidx/compose/material3/l10n/Af.kt
 #     | skikoMain/kotlin/androidx/compose/material3/l10n/Am.kt -> src/vendor/native/kotlin/androidx/compose/material3/l10n/Am.kt
 #     | skikoMain/kotlin/androidx/compose/material3/l10n/Ar.kt -> src/vendor/native/kotlin/androidx/compose/material3/l10n/Ar.kt
@@ -364,7 +357,7 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 skikoMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.kt -> src/vendor/common/kotlin/androidx/compose/material3/internal/PlatformDateFormat.kt
 
 # >>> ---- DIAGNOSTIC GAPS ---- <<<<
-#   androidMain (29)
+#   androidMain (26)
 #     | androidMain/kotlin/androidx/compose/material3/AndroidAlertDialog.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/AndroidAlertDialog.android.kt
 #     | androidMain/kotlin/androidx/compose/material3/AndroidMenu.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/AndroidMenu.android.kt
 #     | androidMain/kotlin/androidx/compose/material3/CalendarLocale.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/CalendarLocale.android.kt
@@ -391,9 +384,27 @@ skikoMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.kt -> sr
 #     | androidMain/kotlin/androidx/compose/material3/internal/colorUtil/CamUtils.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/internal/colorUtil/CamUtils.android.kt
 #     | androidMain/kotlin/androidx/compose/material3/internal/colorUtil/Frame.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/internal/colorUtil/Frame.android.kt
 #     | androidMain/kotlin/androidx/compose/material3/internal/colorUtil/HCTSolver.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/internal/colorUtil/HCTSolver.android.kt
-#     | androidMain/kotlin/androidx/compose/material3/internal/ripple/Ripple.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/internal/ripple/Ripple.android.kt
-#     | androidMain/kotlin/androidx/compose/material3/internal/ripple/RippleContainer.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/internal/ripple/RippleContainer.android.kt
-#     | androidMain/kotlin/androidx/compose/material3/internal/ripple/RippleHostView.android.kt -> src/vendor/android/kotlin/androidx/compose/material3/internal/ripple/RippleHostView.android.kt
+#   commonStubsMain (20)
+#     | commonStubsMain/kotlin/androidx/compose/material3/AlertDialog.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/AlertDialog.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/CalendarLocale.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/CalendarLocale.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/DatePickerDialog.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/DatePickerDialog.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/ExposedDropdownMenu.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/ExposedDropdownMenu.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/ModalBottomSheet.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/ModalBottomSheet.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/PrecisionPointer.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/PrecisionPointer.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/SearchBar.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/SearchBar.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/SkikoMenu.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/SkikoMenu.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/TimeFormat.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/TimeFormat.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/TimePicker.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/TimePicker.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/WideNavigationRail.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/WideNavigationRail.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/AccessibilityServiceStateProvider.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/AccessibilityServiceStateProvider.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/BackHandler.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/BackHandler.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/BasicEdgeToEdgeDialog.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/BasicEdgeToEdgeDialog.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/BasicTooltip.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/BasicTooltip.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/CalendarModel.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/CalendarModel.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/DefaultPlatformTextStyle.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/DefaultPlatformTextStyle.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/Strings.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/Strings.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/material3/internal/SystemBarsDefaultInsets.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/material3/internal/SystemBarsDefaultInsets.commonStubs.kt
 #   darwinMain (2)
 #     | darwinMain/kotlin/androidx/compose/material3/CalendarLocale.darwin.kt -> src/vendor/native/kotlin/androidx/compose/material3/CalendarLocale.darwin.kt
 #     | darwinMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.darwin.kt -> src/vendor/native/kotlin/androidx/compose/material3/internal/PlatformDateFormat.darwin.kt
@@ -409,6 +420,12 @@ skikoMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.kt -> sr
 #     | jvmAndAndroidMain/kotlin/androidx/compose/material3/internal/LegacyCalendarModelImpl.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/material3/internal/LegacyCalendarModelImpl.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/material3/internal/PlatformOptimizedCancellationException.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/material3/internal/PlatformOptimizedCancellationException.jvmAndAndroid.kt
 #     | jvmAndAndroidMain/kotlin/androidx/compose/material3/internal/System.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/material3/internal/System.jvmAndAndroid.kt
+#   linuxx64StubsMain (5)
+#     | linuxx64StubsMain/kotlin/androidx/compose/material3/CalendarLocale.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/material3/CalendarLocale.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/material3/DatePicker.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/material3/DatePicker.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/material3/internal/InternalMutatorMutex.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/material3/internal/InternalMutatorMutex.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/material3/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/material3/internal/PlatformOptimizedCancellationException.linuxx64Stubs.kt
+#     | linuxx64StubsMain/kotlin/androidx/compose/material3/internal/System.linuxx64Stubs.kt -> src/vendor/linuxx64Stubs/kotlin/androidx/compose/material3/internal/System.linuxx64Stubs.kt
 #   wasmJsMain (1)
 #     | wasmJsMain/kotlin/androidx/compose/material3/internal/System.wasm.kt -> src/vendor/wasmJs/kotlin/androidx/compose/material3/internal/System.wasm.kt
 #   webMain (2)

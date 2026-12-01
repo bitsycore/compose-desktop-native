@@ -8,8 +8,7 @@ import kotlinx.serialization.json.JsonElement
 // ==================
 
 // Lenient + pretty, tab-indented (one '\t' per level) so formatted output
-// respects the editor's "tab size" (TextLayoutConfig.tabWidth), exactly like
-// typed tabs. Lenient so slightly-off JSON (single quotes, trailing commas)
+// renders like typed tabs. Lenient so slightly-off JSON (single quotes, trailing commas)
 // still reformats instead of failing.
 private val mPrettyJson = Json {
     prettyPrint = true

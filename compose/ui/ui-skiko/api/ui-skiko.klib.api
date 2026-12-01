@@ -1,0 +1,189 @@
+// Klib ABI Dump
+// Targets: [linuxArm64, linuxX64, macosArm64, mingwX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bitsycore.compose.ui:ui-skiko>
+final class androidx.compose.ui.graphics/SkiaBackedCanvas : androidx.compose.ui.graphics/Canvas, com.compose.sdl.graphics/NativeFinishableCanvas, com.compose.sdl.graphics/NativePainterCanvas, com.compose.sdl.graphics/NativeShadowCanvas { // androidx.compose.ui.graphics/SkiaBackedCanvas|null[0]
+    constructor <init>() // androidx.compose.ui.graphics/SkiaBackedCanvas.<init>|<init>(){}[0]
+
+    final var internalSkiaCanvas // androidx.compose.ui.graphics/SkiaBackedCanvas.internalSkiaCanvas|{}internalSkiaCanvas[0]
+        final fun <get-internalSkiaCanvas>(): org.jetbrains.skia/Canvas // androidx.compose.ui.graphics/SkiaBackedCanvas.internalSkiaCanvas.<get-internalSkiaCanvas>|<get-internalSkiaCanvas>(){}[0]
+        final fun <set-internalSkiaCanvas>(org.jetbrains.skia/Canvas) // androidx.compose.ui.graphics/SkiaBackedCanvas.internalSkiaCanvas.<set-internalSkiaCanvas>|<set-internalSkiaCanvas>(org.jetbrains.skia.Canvas){}[0]
+
+    final fun clipPath(androidx.compose.ui.graphics/Path, androidx.compose.ui.graphics/ClipOp) // androidx.compose.ui.graphics/SkiaBackedCanvas.clipPath|clipPath(androidx.compose.ui.graphics.Path;androidx.compose.ui.graphics.ClipOp){}[0]
+    final fun clipRect(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, androidx.compose.ui.graphics/ClipOp) // androidx.compose.ui.graphics/SkiaBackedCanvas.clipRect|clipRect(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;androidx.compose.ui.graphics.ClipOp){}[0]
+    final fun concat(androidx.compose.ui.graphics/Matrix) // androidx.compose.ui.graphics/SkiaBackedCanvas.concat|concat(androidx.compose.ui.graphics.Matrix){}[0]
+    final fun disableZ() // androidx.compose.ui.graphics/SkiaBackedCanvas.disableZ|disableZ(){}[0]
+    final fun drawArc(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Boolean, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawArc|drawArc(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Boolean;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawCircle(androidx.compose.ui.geometry/Offset, kotlin/Float, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawCircle|drawCircle(androidx.compose.ui.geometry.Offset;kotlin.Float;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawDropShadow(androidx.compose.ui.graphics/Outline, kotlin/Float, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawDropShadow|drawDropShadow(androidx.compose.ui.graphics.Outline;kotlin.Float;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color){}[0]
+    final fun drawImage(androidx.compose.ui.graphics/ImageBitmap, androidx.compose.ui.geometry/Offset, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawImage|drawImage(androidx.compose.ui.graphics.ImageBitmap;androidx.compose.ui.geometry.Offset;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawImageRect(androidx.compose.ui.graphics/ImageBitmap, androidx.compose.ui.unit/IntOffset, androidx.compose.ui.unit/IntSize, androidx.compose.ui.unit/IntOffset, androidx.compose.ui.unit/IntSize, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawImageRect|drawImageRect(androidx.compose.ui.graphics.ImageBitmap;androidx.compose.ui.unit.IntOffset;androidx.compose.ui.unit.IntSize;androidx.compose.ui.unit.IntOffset;androidx.compose.ui.unit.IntSize;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawLine(androidx.compose.ui.geometry/Offset, androidx.compose.ui.geometry/Offset, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawLine|drawLine(androidx.compose.ui.geometry.Offset;androidx.compose.ui.geometry.Offset;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawNativePainter(kotlin/String, com.compose.sdl.res/ResourceKind, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawNativePainter|drawNativePainter(kotlin.String;com.compose.sdl.res.ResourceKind;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun drawOval(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawOval|drawOval(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawPath(androidx.compose.ui.graphics/Path, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawPath|drawPath(androidx.compose.ui.graphics.Path;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawPoints(androidx.compose.ui.graphics/PointMode, kotlin.collections/List<androidx.compose.ui.geometry/Offset>, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawPoints|drawPoints(androidx.compose.ui.graphics.PointMode;kotlin.collections.List<androidx.compose.ui.geometry.Offset>;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawRawPoints(androidx.compose.ui.graphics/PointMode, kotlin/FloatArray, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawRawPoints|drawRawPoints(androidx.compose.ui.graphics.PointMode;kotlin.FloatArray;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawRect(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawRect|drawRect(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawRoundRect(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawRoundRect|drawRoundRect(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;androidx.compose.ui.graphics.Paint){}[0]
+    final fun drawVertices(androidx.compose.ui.graphics/Vertices, androidx.compose.ui.graphics/BlendMode, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.drawVertices|drawVertices(androidx.compose.ui.graphics.Vertices;androidx.compose.ui.graphics.BlendMode;androidx.compose.ui.graphics.Paint){}[0]
+    final fun enableZ() // androidx.compose.ui.graphics/SkiaBackedCanvas.enableZ|enableZ(){}[0]
+    final fun finish() // androidx.compose.ui.graphics/SkiaBackedCanvas.finish|finish(){}[0]
+    final fun restore() // androidx.compose.ui.graphics/SkiaBackedCanvas.restore|restore(){}[0]
+    final fun rotate(kotlin/Float) // androidx.compose.ui.graphics/SkiaBackedCanvas.rotate|rotate(kotlin.Float){}[0]
+    final fun save() // androidx.compose.ui.graphics/SkiaBackedCanvas.save|save(){}[0]
+    final fun saveLayer(androidx.compose.ui.geometry/Rect, androidx.compose.ui.graphics/Paint) // androidx.compose.ui.graphics/SkiaBackedCanvas.saveLayer|saveLayer(androidx.compose.ui.geometry.Rect;androidx.compose.ui.graphics.Paint){}[0]
+    final fun scale(kotlin/Float, kotlin/Float) // androidx.compose.ui.graphics/SkiaBackedCanvas.scale|scale(kotlin.Float;kotlin.Float){}[0]
+    final fun skew(kotlin/Float, kotlin/Float) // androidx.compose.ui.graphics/SkiaBackedCanvas.skew|skew(kotlin.Float;kotlin.Float){}[0]
+    final fun translate(kotlin/Float, kotlin/Float) // androidx.compose.ui.graphics/SkiaBackedCanvas.translate|translate(kotlin.Float;kotlin.Float){}[0]
+}
+
+final class androidx.compose.ui.graphics/SkiaCanvasHolder { // androidx.compose.ui.graphics/SkiaCanvasHolder|null[0]
+    constructor <init>(org.jetbrains.skia/Canvas? = ...) // androidx.compose.ui.graphics/SkiaCanvasHolder.<init>|<init>(org.jetbrains.skia.Canvas?){}[0]
+
+    final val skiaBackedCanvas // androidx.compose.ui.graphics/SkiaCanvasHolder.skiaBackedCanvas|{}skiaBackedCanvas[0]
+        final fun <get-skiaBackedCanvas>(): androidx.compose.ui.graphics/SkiaBackedCanvas // androidx.compose.ui.graphics/SkiaCanvasHolder.skiaBackedCanvas.<get-skiaBackedCanvas>|<get-skiaBackedCanvas>(){}[0]
+
+    final inline fun drawInto(org.jetbrains.skia/Canvas, crossinline kotlin/Function1<androidx.compose.ui.graphics/Canvas, kotlin/Unit>) // androidx.compose.ui.graphics/SkiaCanvasHolder.drawInto|drawInto(org.jetbrains.skia.Canvas;kotlin.Function1<androidx.compose.ui.graphics.Canvas,kotlin.Unit>){}[0]
+}
+
+final class androidx.compose.ui.graphics/SkiaGraphicsContext : androidx.compose.ui.graphics.platform/PlatformGraphicsContext { // androidx.compose.ui.graphics/SkiaGraphicsContext|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ...) // androidx.compose.ui.graphics/SkiaGraphicsContext.<init>|<init>(kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final fun close() // androidx.compose.ui.graphics/SkiaGraphicsContext.close|close(){}[0]
+    final fun createPlatformGraphicsLayer(): androidx.compose.ui.graphics.platform/PlatformGraphicsLayer // androidx.compose.ui.graphics/SkiaGraphicsContext.createPlatformGraphicsLayer|createPlatformGraphicsLayer(){}[0]
+    final fun setLightingInfo(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // androidx.compose.ui.graphics/SkiaGraphicsContext.setLightingInfo|setLightingInfo(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+}
+
+final class androidx.compose.ui.text.platform/FontLoadResult { // androidx.compose.ui.text.platform/FontLoadResult|null[0]
+    constructor <init>(org.jetbrains.skia/Typeface?, kotlin.collections/List<kotlin/String>) // androidx.compose.ui.text.platform/FontLoadResult.<init>|<init>(org.jetbrains.skia.Typeface?;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val aliases // androidx.compose.ui.text.platform/FontLoadResult.aliases|{}aliases[0]
+        final fun <get-aliases>(): kotlin.collections/List<kotlin/String> // androidx.compose.ui.text.platform/FontLoadResult.aliases.<get-aliases>|<get-aliases>(){}[0]
+    final val typeface // androidx.compose.ui.text.platform/FontLoadResult.typeface|{}typeface[0]
+        final fun <get-typeface>(): org.jetbrains.skia/Typeface? // androidx.compose.ui.text.platform/FontLoadResult.typeface.<get-typeface>|<get-typeface>(){}[0]
+}
+
+final class androidx.compose.ui.text.platform/FontLoader : androidx.compose.ui.text.font/Font.ResourceLoader, androidx.compose.ui.text.font/FontResourceLoaderWithResolver { // androidx.compose.ui.text.platform/FontLoader|null[0]
+    constructor <init>() // androidx.compose.ui.text.platform/FontLoader.<init>|<init>(){}[0]
+
+    final val fontFamilyResolver // androidx.compose.ui.text.platform/FontLoader.fontFamilyResolver|{}fontFamilyResolver[0]
+        final fun <get-fontFamilyResolver>(): androidx.compose.ui.text.font/FontFamily.Resolver // androidx.compose.ui.text.platform/FontLoader.fontFamilyResolver.<get-fontFamilyResolver>|<get-fontFamilyResolver>(){}[0]
+
+    final fun load(androidx.compose.ui.text.font/Font): org.jetbrains.skia/Typeface // androidx.compose.ui.text.platform/FontLoader.load|load(androidx.compose.ui.text.font.Font){}[0]
+}
+
+final class com.compose.sdl.renderer.skia/SkiaEncodedImageDecoder : com.compose.sdl.graphics/EncodedImageDecoder { // com.compose.sdl.renderer.skia/SkiaEncodedImageDecoder|null[0]
+    constructor <init>() // com.compose.sdl.renderer.skia/SkiaEncodedImageDecoder.<init>|<init>(){}[0]
+
+    final fun decode(kotlin/ByteArray): androidx.compose.ui.graphics/ImageBitmap? // com.compose.sdl.renderer.skia/SkiaEncodedImageDecoder.decode|decode(kotlin.ByteArray){}[0]
+    final fun decodeSvgAt(kotlin/ByteArray, kotlin/Int, kotlin/Int): androidx.compose.ui.graphics/ImageBitmap? // com.compose.sdl.renderer.skia/SkiaEncodedImageDecoder.decodeSvgAt|decodeSvgAt(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun svgIntrinsicSize(kotlin/ByteArray): androidx.compose.ui.geometry/Size? // com.compose.sdl.renderer.skia/SkiaEncodedImageDecoder.svgIntrinsicSize|svgIntrinsicSize(kotlin.ByteArray){}[0]
+}
+
+final class com.compose.sdl.renderer.skia/SkiaImageCache { // com.compose.sdl.renderer.skia/SkiaImageCache|null[0]
+    constructor <init>() // com.compose.sdl.renderer.skia/SkiaImageCache.<init>|<init>(){}[0]
+
+    final fun destroy() // com.compose.sdl.renderer.skia/SkiaImageCache.destroy|destroy(){}[0]
+    final fun draw(org.jetbrains.skia/Canvas, kotlin/String, com.compose.sdl.res/ResourceKind, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // com.compose.sdl.renderer.skia/SkiaImageCache.draw|draw(org.jetbrains.skia.Canvas;kotlin.String;com.compose.sdl.res.ResourceKind;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun intrinsicSize(kotlin/String, com.compose.sdl.res/ResourceKind): androidx.compose.ui.geometry/Size // com.compose.sdl.renderer.skia/SkiaImageCache.intrinsicSize|intrinsicSize(kotlin.String;com.compose.sdl.res.ResourceKind){}[0]
+}
+
+final class com.compose.sdl.renderer.skia/SkiaLeafDrawer { // com.compose.sdl.renderer.skia/SkiaLeafDrawer|null[0]
+    constructor <init>(com.compose.sdl.renderer.skia/SkiaImageCache) // com.compose.sdl.renderer.skia/SkiaLeafDrawer.<init>|<init>(com.compose.sdl.renderer.skia.SkiaImageCache){}[0]
+
+    final val imageCache // com.compose.sdl.renderer.skia/SkiaLeafDrawer.imageCache|{}imageCache[0]
+        final fun <get-imageCache>(): com.compose.sdl.renderer.skia/SkiaImageCache // com.compose.sdl.renderer.skia/SkiaLeafDrawer.imageCache.<get-imageCache>|<get-imageCache>(){}[0]
+}
+
+final object com.compose.sdl.text/BundledFonts { // com.compose.sdl.text/BundledFonts|null[0]
+    final var version // com.compose.sdl.text/BundledFonts.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.compose.sdl.text/BundledFonts.version.<get-version>|<get-version>(){}[0]
+
+    final fun isBundled(kotlin/String): kotlin/Boolean // com.compose.sdl.text/BundledFonts.isBundled|isBundled(kotlin.String){}[0]
+    final fun register(androidx.compose.ui.text.font/GenericFontFamily, kotlin/ByteArray) // com.compose.sdl.text/BundledFonts.register|register(androidx.compose.ui.text.font.GenericFontFamily;kotlin.ByteArray){}[0]
+    final fun register(kotlin/String, kotlin/ByteArray) // com.compose.sdl.text/BundledFonts.register|register(kotlin.String;kotlin.ByteArray){}[0]
+}
+
+final val androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaCanvasHolder$stableprop // androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaCanvasHolder$stableprop|#static{}androidx_compose_ui_graphics_SkiaCanvasHolder$stableprop[0]
+final val androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaGraphicsContext$stableprop // androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaGraphicsContext$stableprop|#static{}androidx_compose_ui_graphics_SkiaGraphicsContext$stableprop[0]
+final val androidx.compose.ui.graphics/nativeCanvas // androidx.compose.ui.graphics/nativeCanvas|@androidx.compose.ui.graphics.Canvas{}nativeCanvas[0]
+    final fun (androidx.compose.ui.graphics/Canvas).<get-nativeCanvas>(): org.jetbrains.skia/Canvas // androidx.compose.ui.graphics/nativeCanvas.<get-nativeCanvas>|<get-nativeCanvas>@androidx.compose.ui.graphics.Canvas(){}[0]
+final val androidx.compose.ui.graphics/skiaCanvas // androidx.compose.ui.graphics/skiaCanvas|@androidx.compose.ui.graphics.Canvas{}skiaCanvas[0]
+    final fun (androidx.compose.ui.graphics/Canvas).<get-skiaCanvas>(): org.jetbrains.skia/Canvas // androidx.compose.ui.graphics/skiaCanvas.<get-skiaCanvas>|<get-skiaCanvas>@androidx.compose.ui.graphics.Canvas(){}[0]
+final val androidx.compose.ui.graphics/skiaImageFilter // androidx.compose.ui.graphics/skiaImageFilter|@androidx.compose.ui.graphics.RenderEffect{}skiaImageFilter[0]
+    final fun (androidx.compose.ui.graphics/RenderEffect).<get-skiaImageFilter>(): org.jetbrains.skia/ImageFilter // androidx.compose.ui.graphics/skiaImageFilter.<get-skiaImageFilter>|<get-skiaImageFilter>@androidx.compose.ui.graphics.RenderEffect(){}[0]
+final val androidx.compose.ui.graphics/skiaPaint // androidx.compose.ui.graphics/skiaPaint|@androidx.compose.ui.graphics.Paint{}skiaPaint[0]
+    final fun (androidx.compose.ui.graphics/Paint).<get-skiaPaint>(): org.jetbrains.skia/Paint // androidx.compose.ui.graphics/skiaPaint.<get-skiaPaint>|<get-skiaPaint>@androidx.compose.ui.graphics.Paint(){}[0]
+final val androidx.compose.ui.graphics/skiaShader // androidx.compose.ui.graphics/skiaShader|@androidx.compose.ui.graphics.Shader{}skiaShader[0]
+    final fun (androidx.compose.ui.graphics/Shader).<get-skiaShader>(): org.jetbrains.skia/Shader // androidx.compose.ui.graphics/skiaShader.<get-skiaShader>|<get-skiaShader>@androidx.compose.ui.graphics.Shader(){}[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Immutable$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Immutable$stableprop|#static{}androidx_compose_ui_text_platform_ComputedStyle_Immutable$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Mutable$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Mutable$stableprop|#static{}androidx_compose_ui_text_platform_ComputedStyle_Mutable$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoadResult$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoadResult$stableprop|#static{}androidx_compose_ui_text_platform_FontLoadResult$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoader$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoader$stableprop|#static{}androidx_compose_ui_text_platform_FontLoader$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_EndPlaceholder$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_EndPlaceholder$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Cut_EndPlaceholder$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_PutPlaceholder$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_PutPlaceholder$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Cut_PutPlaceholder$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleAdd$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleAdd$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleAdd$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleRemove$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleRemove$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleRemove$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_EndPlaceholder$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_EndPlaceholder$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Op_EndPlaceholder$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_PutPlaceholder$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_PutPlaceholder$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Op_PutPlaceholder$stableprop[0]
+final val androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_StyleAdd$stableprop // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_StyleAdd$stableprop|#static{}androidx_compose_ui_text_platform_ParagraphBuilder_Op_StyleAdd$stableprop[0]
+final val com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaEncodedImageDecoder$stableprop // com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaEncodedImageDecoder$stableprop|#static{}com_compose_sdl_renderer_skia_SkiaEncodedImageDecoder$stableprop[0]
+final val com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaImageCache$stableprop // com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaImageCache$stableprop|#static{}com_compose_sdl_renderer_skia_SkiaImageCache$stableprop[0]
+final val com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaLeafDrawer$stableprop // com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaLeafDrawer$stableprop|#static{}com_compose_sdl_renderer_skia_SkiaLeafDrawer$stableprop[0]
+final val com.compose.sdl.text/com_compose_sdl_text_BundledFonts$stableprop // com.compose.sdl.text/com_compose_sdl_text_BundledFonts$stableprop|#static{}com_compose_sdl_text_BundledFonts$stableprop[0]
+
+final var com.compose.sdl.renderer.skia/skiaLeafDrawer // com.compose.sdl.renderer.skia/skiaLeafDrawer|{}skiaLeafDrawer[0]
+    final fun <get-skiaLeafDrawer>(): com.compose.sdl.renderer.skia/SkiaLeafDrawer? // com.compose.sdl.renderer.skia/skiaLeafDrawer.<get-skiaLeafDrawer>|<get-skiaLeafDrawer>(){}[0]
+    final fun <set-skiaLeafDrawer>(com.compose.sdl.renderer.skia/SkiaLeafDrawer?) // com.compose.sdl.renderer.skia/skiaLeafDrawer.<set-skiaLeafDrawer>|<set-skiaLeafDrawer>(com.compose.sdl.renderer.skia.SkiaLeafDrawer?){}[0]
+
+final fun (androidx.compose.ui.geometry/Rect).androidx.compose.ui.graphics/toSkiaRect(): org.jetbrains.skia/Rect // androidx.compose.ui.graphics/toSkiaRect|toSkiaRect@androidx.compose.ui.geometry.Rect(){}[0]
+final fun (androidx.compose.ui.geometry/RoundRect).androidx.compose.ui.graphics/toSkiaRRect(): org.jetbrains.skia/RRect // androidx.compose.ui.graphics/toSkiaRRect|toSkiaRRect@androidx.compose.ui.geometry.RoundRect(){}[0]
+final fun (androidx.compose.ui.graphics/ColorFilter).androidx.compose.ui.graphics/asSkiaColorFilter(): org.jetbrains.skia/ColorFilter // androidx.compose.ui.graphics/asSkiaColorFilter|asSkiaColorFilter@androidx.compose.ui.graphics.ColorFilter(){}[0]
+final fun (androidx.compose.ui.graphics/ImageBitmap).androidx.compose.ui.graphics/asSkiaBitmap(): org.jetbrains.skia/Bitmap // androidx.compose.ui.graphics/asSkiaBitmap|asSkiaBitmap@androidx.compose.ui.graphics.ImageBitmap(){}[0]
+final fun (androidx.compose.ui.graphics/Path).androidx.compose.ui.graphics/asSkiaPath(): org.jetbrains.skia/Path // androidx.compose.ui.graphics/asSkiaPath|asSkiaPath@androidx.compose.ui.graphics.Path(){}[0]
+final fun (androidx.compose.ui.graphics/Path).androidx.compose.ui.graphics/materializeSkiaPath(): org.jetbrains.skia/Path // androidx.compose.ui.graphics/materializeSkiaPath|materializeSkiaPath@androidx.compose.ui.graphics.Path(){}[0]
+final fun (androidx.compose.ui.graphics/PathEffect).androidx.compose.ui.graphics/asSkiaPathEffect(): org.jetbrains.skia/PathEffect // androidx.compose.ui.graphics/asSkiaPathEffect|asSkiaPathEffect@androidx.compose.ui.graphics.PathEffect(){}[0]
+final fun (androidx.compose.ui.graphics/PathMeasure).androidx.compose.ui.graphics/asSkiaPathMeasure(): org.jetbrains.skia/PathMeasure // androidx.compose.ui.graphics/asSkiaPathMeasure|asSkiaPathMeasure@androidx.compose.ui.graphics.PathMeasure(){}[0]
+final fun (org.jetbrains.skia/Bitmap).androidx.compose.ui.graphics/asComposeImageBitmap(): androidx.compose.ui.graphics/ImageBitmap // androidx.compose.ui.graphics/asComposeImageBitmap|asComposeImageBitmap@org.jetbrains.skia.Bitmap(){}[0]
+final fun (org.jetbrains.skia/Canvas).androidx.compose.ui.graphics/asComposeCanvas(): androidx.compose.ui.graphics/Canvas // androidx.compose.ui.graphics/asComposeCanvas|asComposeCanvas@org.jetbrains.skia.Canvas(){}[0]
+final fun (org.jetbrains.skia/ColorFilter).androidx.compose.ui.graphics/asComposeColorFilter(): androidx.compose.ui.graphics/ColorFilter // androidx.compose.ui.graphics/asComposeColorFilter|asComposeColorFilter@org.jetbrains.skia.ColorFilter(){}[0]
+final fun (org.jetbrains.skia/Image).androidx.compose.ui.graphics/toComposeImageBitmap(): androidx.compose.ui.graphics/ImageBitmap // androidx.compose.ui.graphics/toComposeImageBitmap|toComposeImageBitmap@org.jetbrains.skia.Image(){}[0]
+final fun (org.jetbrains.skia/ImageFilter).androidx.compose.ui.graphics/asComposeRenderEffect(): androidx.compose.ui.graphics/RenderEffect // androidx.compose.ui.graphics/asComposeRenderEffect|asComposeRenderEffect@org.jetbrains.skia.ImageFilter(){}[0]
+final fun (org.jetbrains.skia/Paint).androidx.compose.ui.graphics/asComposePaint(): androidx.compose.ui.graphics/Paint // androidx.compose.ui.graphics/asComposePaint|asComposePaint@org.jetbrains.skia.Paint(){}[0]
+final fun (org.jetbrains.skia/Path).androidx.compose.ui.graphics/asComposePath(): androidx.compose.ui.graphics/Path // androidx.compose.ui.graphics/asComposePath|asComposePath@org.jetbrains.skia.Path(){}[0]
+final fun (org.jetbrains.skia/PathEffect).androidx.compose.ui.graphics/asComposePathEffect(): androidx.compose.ui.graphics/PathEffect // androidx.compose.ui.graphics/asComposePathEffect|asComposePathEffect@org.jetbrains.skia.PathEffect(){}[0]
+final fun (org.jetbrains.skia/PathMeasure).androidx.compose.ui.graphics/asComposePathEffect(): androidx.compose.ui.graphics/PathMeasure // androidx.compose.ui.graphics/asComposePathEffect|asComposePathEffect@org.jetbrains.skia.PathMeasure(){}[0]
+final fun (org.jetbrains.skia/Rect).androidx.compose.ui.graphics/toComposeRect(): androidx.compose.ui.geometry/Rect // androidx.compose.ui.graphics/toComposeRect|toComposeRect@org.jetbrains.skia.Rect(){}[0]
+final fun (org.jetbrains.skia/Shader).androidx.compose.ui.graphics/asComposeShader(): androidx.compose.ui.graphics/Shader // androidx.compose.ui.graphics/asComposeShader|asComposeShader@org.jetbrains.skia.Shader(){}[0]
+final fun androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaCanvasHolder$stableprop_getter(): kotlin/Int // androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaCanvasHolder$stableprop_getter|androidx_compose_ui_graphics_SkiaCanvasHolder$stableprop_getter(){}[0]
+final fun androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaGraphicsContext$stableprop_getter(): kotlin/Int // androidx.compose.ui.graphics/androidx_compose_ui_graphics_SkiaGraphicsContext$stableprop_getter|androidx_compose_ui_graphics_SkiaGraphicsContext$stableprop_getter(){}[0]
+final fun androidx.compose.ui.platform/clearSkikoComposeImplementation() // androidx.compose.ui.platform/clearSkikoComposeImplementation|clearSkikoComposeImplementation(){}[0]
+final fun androidx.compose.ui.platform/registerSkikoComposeImplementation() // androidx.compose.ui.platform/registerSkikoComposeImplementation|registerSkikoComposeImplementation(){}[0]
+final fun androidx.compose.ui.text.platform/Font(kotlin/String, kotlin/ByteArray, androidx.compose.ui.text.font/FontWeight = ..., androidx.compose.ui.text.font/FontStyle = ...): androidx.compose.ui.text.font/Font // androidx.compose.ui.text.platform/Font|Font(kotlin.String;kotlin.ByteArray;androidx.compose.ui.text.font.FontWeight;androidx.compose.ui.text.font.FontStyle){}[0]
+final fun androidx.compose.ui.text.platform/Font(kotlin/String, kotlin/ByteArray, androidx.compose.ui.text.font/FontWeight = ..., androidx.compose.ui.text.font/FontStyle = ..., androidx.compose.ui.text.font/FontVariation.Settings = ...): androidx.compose.ui.text.font/Font // androidx.compose.ui.text.platform/Font|Font(kotlin.String;kotlin.ByteArray;androidx.compose.ui.text.font.FontWeight;androidx.compose.ui.text.font.FontStyle;androidx.compose.ui.text.font.FontVariation.Settings){}[0]
+final fun androidx.compose.ui.text.platform/Font(kotlin/String, kotlin/Function0<kotlin/ByteArray>, androidx.compose.ui.text.font/FontWeight = ..., androidx.compose.ui.text.font/FontStyle = ...): androidx.compose.ui.text.font/Font // androidx.compose.ui.text.platform/Font|Font(kotlin.String;kotlin.Function0<kotlin.ByteArray>;androidx.compose.ui.text.font.FontWeight;androidx.compose.ui.text.font.FontStyle){}[0]
+final fun androidx.compose.ui.text.platform/Font(kotlin/String, kotlin/Function0<kotlin/ByteArray>, androidx.compose.ui.text.font/FontWeight = ..., androidx.compose.ui.text.font/FontStyle = ..., androidx.compose.ui.text.font/FontVariation.Settings = ...): androidx.compose.ui.text.font/Font // androidx.compose.ui.text.platform/Font|Font(kotlin.String;kotlin.Function0<kotlin.ByteArray>;androidx.compose.ui.text.font.FontWeight;androidx.compose.ui.text.font.FontStyle;androidx.compose.ui.text.font.FontVariation.Settings){}[0]
+final fun androidx.compose.ui.text.platform/Typeface(org.jetbrains.skia/Typeface, kotlin/String? = ...): androidx.compose.ui.text.font/Typeface // androidx.compose.ui.text.platform/Typeface|Typeface(org.jetbrains.skia.Typeface;kotlin.String?){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Immutable$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Immutable$stableprop_getter|androidx_compose_ui_text_platform_ComputedStyle_Immutable$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Mutable$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ComputedStyle_Mutable$stableprop_getter|androidx_compose_ui_text_platform_ComputedStyle_Mutable$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoadResult$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoadResult$stableprop_getter|androidx_compose_ui_text_platform_FontLoadResult$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoader$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_FontLoader$stableprop_getter|androidx_compose_ui_text_platform_FontLoader$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_EndPlaceholder$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_EndPlaceholder$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Cut_EndPlaceholder$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_PutPlaceholder$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_PutPlaceholder$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Cut_PutPlaceholder$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleAdd$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleAdd$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleAdd$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleRemove$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleRemove$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Cut_StyleRemove$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_EndPlaceholder$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_EndPlaceholder$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Op_EndPlaceholder$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_PutPlaceholder$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_PutPlaceholder$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Op_PutPlaceholder$stableprop_getter(){}[0]
+final fun androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_StyleAdd$stableprop_getter(): kotlin/Int // androidx.compose.ui.text.platform/androidx_compose_ui_text_platform_ParagraphBuilder_Op_StyleAdd$stableprop_getter|androidx_compose_ui_text_platform_ParagraphBuilder_Op_StyleAdd$stableprop_getter(){}[0]
+final fun com.compose.sdl.graphics/createGraphicsContext(): androidx.compose.ui.graphics/GraphicsContext // com.compose.sdl.graphics/createGraphicsContext|createGraphicsContext(){}[0]
+final fun com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaEncodedImageDecoder$stableprop_getter(): kotlin/Int // com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaEncodedImageDecoder$stableprop_getter|com_compose_sdl_renderer_skia_SkiaEncodedImageDecoder$stableprop_getter(){}[0]
+final fun com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaImageCache$stableprop_getter(): kotlin/Int // com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaImageCache$stableprop_getter|com_compose_sdl_renderer_skia_SkiaImageCache$stableprop_getter(){}[0]
+final fun com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaLeafDrawer$stableprop_getter(): kotlin/Int // com.compose.sdl.renderer.skia/com_compose_sdl_renderer_skia_SkiaLeafDrawer$stableprop_getter|com_compose_sdl_renderer_skia_SkiaLeafDrawer$stableprop_getter(){}[0]
+final fun com.compose.sdl.renderer.skia/readBackBgra(org.jetbrains.skia/Surface?, kotlin/Int, kotlin/Int): kotlin/Triple<kotlin/Int, kotlin/Int, kotlin/ByteArray>? // com.compose.sdl.renderer.skia/readBackBgra|readBackBgra(org.jetbrains.skia.Surface?;kotlin.Int;kotlin.Int){}[0]
+final fun com.compose.sdl.text/com_compose_sdl_text_BundledFonts$stableprop_getter(): kotlin/Int // com.compose.sdl.text/com_compose_sdl_text_BundledFonts$stableprop_getter|com_compose_sdl_text_BundledFonts$stableprop_getter(){}[0]
+final fun com.compose.sdl.text/fontFromBytes(kotlin/String, kotlin/ByteArray, androidx.compose.ui.text.font/FontWeight = ..., androidx.compose.ui.text.font/FontStyle = ..., androidx.compose.ui.text.font/FontVariation.Settings = ...): androidx.compose.ui.text.font/Font // com.compose.sdl.text/fontFromBytes|fontFromBytes(kotlin.String;kotlin.ByteArray;androidx.compose.ui.text.font.FontWeight;androidx.compose.ui.text.font.FontStyle;androidx.compose.ui.text.font.FontVariation.Settings){}[0]

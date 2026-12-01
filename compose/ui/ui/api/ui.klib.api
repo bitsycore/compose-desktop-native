@@ -10,10 +10,6 @@ open annotation class androidx.compose.ui.graphics.vector/VectorComposable : kot
     constructor <init>() // androidx.compose.ui.graphics.vector/VectorComposable.<init>|<init>(){}[0]
 }
 
-open annotation class androidx.compose.ui.input.pointer.util/ExperimentalVelocityTrackerApi : kotlin/Annotation { // androidx.compose.ui.input.pointer.util/ExperimentalVelocityTrackerApi|null[0]
-    constructor <init>() // androidx.compose.ui.input.pointer.util/ExperimentalVelocityTrackerApi.<init>|<init>(){}[0]
-}
-
 open annotation class androidx.compose.ui.layout/MeasureScopeMarker : kotlin/Annotation { // androidx.compose.ui.layout/MeasureScopeMarker|null[0]
     constructor <init>() // androidx.compose.ui.layout/MeasureScopeMarker.<init>|<init>(){}[0]
 }
@@ -962,9 +958,11 @@ abstract interface androidx.compose.ui.node/RootForTest { // androidx.compose.ui
     abstract fun sendKeyEvent(androidx.compose.ui.input.key/KeyEvent): kotlin/Boolean // androidx.compose.ui.node/RootForTest.sendKeyEvent|sendKeyEvent(androidx.compose.ui.input.key.KeyEvent){}[0]
     open fun forceAccessibilityForTesting(kotlin/Boolean) // androidx.compose.ui.node/RootForTest.forceAccessibilityForTesting|forceAccessibilityForTesting(kotlin.Boolean){}[0]
     open fun measureAndLayoutForTest() // androidx.compose.ui.node/RootForTest.measureAndLayoutForTest|measureAndLayoutForTest(){}[0]
+    open fun runAndClearPendingCallbacks() // androidx.compose.ui.node/RootForTest.runAndClearPendingCallbacks|runAndClearPendingCallbacks(){}[0]
     open fun sendIndirectPointerEvent(androidx.compose.ui.input.indirect/IndirectPointerEvent): kotlin/Boolean // androidx.compose.ui.node/RootForTest.sendIndirectPointerEvent|sendIndirectPointerEvent(androidx.compose.ui.input.indirect.IndirectPointerEvent){}[0]
     open fun setAccessibilityEventBatchIntervalMillis(kotlin/Long) // androidx.compose.ui.node/RootForTest.setAccessibilityEventBatchIntervalMillis|setAccessibilityEventBatchIntervalMillis(kotlin.Long){}[0]
     open fun setUncaughtExceptionHandler(androidx.compose.ui.node/RootForTest.UncaughtExceptionHandler?) // androidx.compose.ui.node/RootForTest.setUncaughtExceptionHandler|setUncaughtExceptionHandler(androidx.compose.ui.node.RootForTest.UncaughtExceptionHandler?){}[0]
+    open fun updateSemanticsForTest() // androidx.compose.ui.node/RootForTest.updateSemanticsForTest|updateSemanticsForTest(){}[0]
 
     abstract interface UncaughtExceptionHandler { // androidx.compose.ui.node/RootForTest.UncaughtExceptionHandler|null[0]
         abstract fun onUncaughtException(kotlin/Throwable) // androidx.compose.ui.node/RootForTest.UncaughtExceptionHandler.onUncaughtException|onUncaughtException(kotlin.Throwable){}[0]
@@ -1137,6 +1135,8 @@ abstract interface androidx.compose.ui.platform/PlatformTextInputMethodRequest {
         abstract fun <get-unclippedTextOffsetInRoot>(): kotlin/Function0<androidx.compose.ui.geometry/Offset?> // androidx.compose.ui.platform/PlatformTextInputMethodRequest.unclippedTextOffsetInRoot.<get-unclippedTextOffsetInRoot>|<get-unclippedTextOffsetInRoot>(){}[0]
     abstract val value // androidx.compose.ui.platform/PlatformTextInputMethodRequest.value|{}value[0]
         abstract fun <get-value>(): kotlin/Function0<androidx.compose.ui.text.input/TextFieldValue> // androidx.compose.ui.platform/PlatformTextInputMethodRequest.value.<get-value>|<get-value>(){}[0]
+    open val editorToken // androidx.compose.ui.platform/PlatformTextInputMethodRequest.editorToken|{}editorToken[0]
+        open fun <get-editorToken>(): kotlin/Any? // androidx.compose.ui.platform/PlatformTextInputMethodRequest.editorToken.<get-editorToken>|<get-editorToken>(){}[0]
 }
 
 abstract interface androidx.compose.ui.platform/PlatformTextInputModifierNode : androidx.compose.ui.node/DelegatableNode // androidx.compose.ui.platform/PlatformTextInputModifierNode|null[0]
@@ -1183,6 +1183,13 @@ abstract interface androidx.compose.ui.platform/SoftwareKeyboardController { // 
 
 abstract interface androidx.compose.ui.platform/SoundEffect { // androidx.compose.ui.platform/SoundEffect|null[0]
     abstract fun playClickSound() // androidx.compose.ui.platform/SoundEffect.playClickSound|playClickSound(){}[0]
+}
+
+abstract interface androidx.compose.ui.platform/TaskDispatchers { // androidx.compose.ui.platform/TaskDispatchers|null[0]
+    abstract val Default // androidx.compose.ui.platform/TaskDispatchers.Default|{}Default[0]
+        abstract fun <get-Default>(): kotlinx.coroutines/CoroutineDispatcher // androidx.compose.ui.platform/TaskDispatchers.Default.<get-Default>|<get-Default>(){}[0]
+    abstract val IO // androidx.compose.ui.platform/TaskDispatchers.IO|{}IO[0]
+        abstract fun <get-IO>(): kotlinx.coroutines/CoroutineDispatcher // androidx.compose.ui.platform/TaskDispatchers.IO.<get-IO>|<get-IO>(){}[0]
 }
 
 abstract interface androidx.compose.ui.platform/TextToolbar { // androidx.compose.ui.platform/TextToolbar|null[0]
@@ -1330,9 +1337,63 @@ abstract interface androidx.compose.ui/UiMediaScope { // androidx.compose.ui/UiM
     abstract val windowHeight // androidx.compose.ui/UiMediaScope.windowHeight|{}windowHeight[0]
         abstract fun <get-windowHeight>(): androidx.compose.ui.unit/Dp // androidx.compose.ui/UiMediaScope.windowHeight.<get-windowHeight>|<get-windowHeight>(){}[0]
     abstract val windowPosture // androidx.compose.ui/UiMediaScope.windowPosture|{}windowPosture[0]
-        abstract fun <get-windowPosture>(): androidx.compose.ui/UiMediaScope.Posture // androidx.compose.ui/UiMediaScope.windowPosture.<get-windowPosture>|<get-windowPosture>(){}[0]
+        abstract fun <get-windowPosture>(): androidx.compose.ui/UiMediaScope.WindowPosture // androidx.compose.ui/UiMediaScope.windowPosture.<get-windowPosture>|<get-windowPosture>(){}[0]
     abstract val windowWidth // androidx.compose.ui/UiMediaScope.windowWidth|{}windowWidth[0]
         abstract fun <get-windowWidth>(): androidx.compose.ui.unit/Dp // androidx.compose.ui/UiMediaScope.windowWidth.<get-windowWidth>|<get-windowWidth>(){}[0]
+
+    final class WindowFold { // androidx.compose.ui/UiMediaScope.WindowFold|null[0]
+        constructor <init>(androidx.compose.ui/UiMediaScope.FoldState, androidx.compose.ui/UiMediaScope.FoldOrientation) // androidx.compose.ui/UiMediaScope.WindowFold.<init>|<init>(androidx.compose.ui.UiMediaScope.FoldState;androidx.compose.ui.UiMediaScope.FoldOrientation){}[0]
+
+        final val orientation // androidx.compose.ui/UiMediaScope.WindowFold.orientation|{}orientation[0]
+            final fun <get-orientation>(): androidx.compose.ui/UiMediaScope.FoldOrientation // androidx.compose.ui/UiMediaScope.WindowFold.orientation.<get-orientation>|<get-orientation>(){}[0]
+        final val state // androidx.compose.ui/UiMediaScope.WindowFold.state|{}state[0]
+            final fun <get-state>(): androidx.compose.ui/UiMediaScope.FoldState // androidx.compose.ui/UiMediaScope.WindowFold.state.<get-state>|<get-state>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui/UiMediaScope.WindowFold.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // androidx.compose.ui/UiMediaScope.WindowFold.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // androidx.compose.ui/UiMediaScope.WindowFold.toString|toString(){}[0]
+    }
+
+    final class WindowPosture { // androidx.compose.ui/UiMediaScope.WindowPosture|null[0]
+        constructor <init>(kotlin.collections/List<androidx.compose.ui/UiMediaScope.WindowFold>) // androidx.compose.ui/UiMediaScope.WindowPosture.<init>|<init>(kotlin.collections.List<androidx.compose.ui.UiMediaScope.WindowFold>){}[0]
+
+        final val folds // androidx.compose.ui/UiMediaScope.WindowPosture.folds|{}folds[0]
+            final fun <get-folds>(): kotlin.collections/List<androidx.compose.ui/UiMediaScope.WindowFold> // androidx.compose.ui/UiMediaScope.WindowPosture.folds.<get-folds>|<get-folds>(){}[0]
+        final val isFlat // androidx.compose.ui/UiMediaScope.WindowPosture.isFlat|{}isFlat[0]
+            final fun <get-isFlat>(): kotlin/Boolean // androidx.compose.ui/UiMediaScope.WindowPosture.isFlat.<get-isFlat>|<get-isFlat>(){}[0]
+        final val isTabletop // androidx.compose.ui/UiMediaScope.WindowPosture.isTabletop|{}isTabletop[0]
+            final fun <get-isTabletop>(): kotlin/Boolean // androidx.compose.ui/UiMediaScope.WindowPosture.isTabletop.<get-isTabletop>|<get-isTabletop>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui/UiMediaScope.WindowPosture.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // androidx.compose.ui/UiMediaScope.WindowPosture.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // androidx.compose.ui/UiMediaScope.WindowPosture.toString|toString(){}[0]
+    }
+
+    final value class FoldOrientation { // androidx.compose.ui/UiMediaScope.FoldOrientation|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui/UiMediaScope.FoldOrientation.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // androidx.compose.ui/UiMediaScope.FoldOrientation.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // androidx.compose.ui/UiMediaScope.FoldOrientation.toString|toString(){}[0]
+
+        final object Companion { // androidx.compose.ui/UiMediaScope.FoldOrientation.Companion|null[0]
+            final val Horizontal // androidx.compose.ui/UiMediaScope.FoldOrientation.Companion.Horizontal|{}Horizontal[0]
+                final fun <get-Horizontal>(): androidx.compose.ui/UiMediaScope.FoldOrientation // androidx.compose.ui/UiMediaScope.FoldOrientation.Companion.Horizontal.<get-Horizontal>|<get-Horizontal>(){}[0]
+            final val Vertical // androidx.compose.ui/UiMediaScope.FoldOrientation.Companion.Vertical|{}Vertical[0]
+                final fun <get-Vertical>(): androidx.compose.ui/UiMediaScope.FoldOrientation // androidx.compose.ui/UiMediaScope.FoldOrientation.Companion.Vertical.<get-Vertical>|<get-Vertical>(){}[0]
+        }
+    }
+
+    final value class FoldState { // androidx.compose.ui/UiMediaScope.FoldState|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui/UiMediaScope.FoldState.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // androidx.compose.ui/UiMediaScope.FoldState.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // androidx.compose.ui/UiMediaScope.FoldState.toString|toString(){}[0]
+
+        final object Companion { // androidx.compose.ui/UiMediaScope.FoldState.Companion|null[0]
+            final val Flat // androidx.compose.ui/UiMediaScope.FoldState.Companion.Flat|{}Flat[0]
+                final fun <get-Flat>(): androidx.compose.ui/UiMediaScope.FoldState // androidx.compose.ui/UiMediaScope.FoldState.Companion.Flat.<get-Flat>|<get-Flat>(){}[0]
+            final val HalfOpened // androidx.compose.ui/UiMediaScope.FoldState.Companion.HalfOpened|{}HalfOpened[0]
+                final fun <get-HalfOpened>(): androidx.compose.ui/UiMediaScope.FoldState // androidx.compose.ui/UiMediaScope.FoldState.Companion.HalfOpened.<get-HalfOpened>|<get-HalfOpened>(){}[0]
+        }
+    }
 
     final value class KeyboardKind { // androidx.compose.ui/UiMediaScope.KeyboardKind|null[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui/UiMediaScope.KeyboardKind.equals|equals(kotlin.Any?){}[0]
@@ -1363,21 +1424,6 @@ abstract interface androidx.compose.ui/UiMediaScope { // androidx.compose.ui/UiM
                 final fun <get-Fine>(): androidx.compose.ui/UiMediaScope.PointerPrecision // androidx.compose.ui/UiMediaScope.PointerPrecision.Companion.Fine.<get-Fine>|<get-Fine>(){}[0]
             final val None // androidx.compose.ui/UiMediaScope.PointerPrecision.Companion.None|{}None[0]
                 final fun <get-None>(): androidx.compose.ui/UiMediaScope.PointerPrecision // androidx.compose.ui/UiMediaScope.PointerPrecision.Companion.None.<get-None>|<get-None>(){}[0]
-        }
-    }
-
-    final value class Posture { // androidx.compose.ui/UiMediaScope.Posture|null[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui/UiMediaScope.Posture.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // androidx.compose.ui/UiMediaScope.Posture.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // androidx.compose.ui/UiMediaScope.Posture.toString|toString(){}[0]
-
-        final object Companion { // androidx.compose.ui/UiMediaScope.Posture.Companion|null[0]
-            final val Book // androidx.compose.ui/UiMediaScope.Posture.Companion.Book|{}Book[0]
-                final fun <get-Book>(): androidx.compose.ui/UiMediaScope.Posture // androidx.compose.ui/UiMediaScope.Posture.Companion.Book.<get-Book>|<get-Book>(){}[0]
-            final val Flat // androidx.compose.ui/UiMediaScope.Posture.Companion.Flat|{}Flat[0]
-                final fun <get-Flat>(): androidx.compose.ui/UiMediaScope.Posture // androidx.compose.ui/UiMediaScope.Posture.Companion.Flat.<get-Flat>|<get-Flat>(){}[0]
-            final val Tabletop // androidx.compose.ui/UiMediaScope.Posture.Companion.Tabletop|{}Tabletop[0]
-                final fun <get-Tabletop>(): androidx.compose.ui/UiMediaScope.Posture // androidx.compose.ui/UiMediaScope.Posture.Companion.Tabletop.<get-Tabletop>|<get-Tabletop>(){}[0]
         }
     }
 
@@ -1517,6 +1563,21 @@ sealed interface androidx.compose.ui.draganddrop/DragAndDropSourceModifierNode :
 
 sealed interface androidx.compose.ui.draganddrop/DragAndDropTargetModifierNode : androidx.compose.ui.node/LayoutAwareModifierNode // androidx.compose.ui.draganddrop/DragAndDropTargetModifierNode|null[0]
 
+sealed interface androidx.compose.ui.draw/BlurScope : androidx.compose.ui.unit/Density { // androidx.compose.ui.draw/BlurScope|null[0]
+    abstract val size // androidx.compose.ui.draw/BlurScope.size|{}size[0]
+        abstract fun <get-size>(): androidx.compose.ui.unit/DpSize // androidx.compose.ui.draw/BlurScope.size.<get-size>|<get-size>(){}[0]
+
+    abstract var alpha // androidx.compose.ui.draw/BlurScope.alpha|{}alpha[0]
+        abstract fun <get-alpha>(): kotlin/Float // androidx.compose.ui.draw/BlurScope.alpha.<get-alpha>|<get-alpha>(){}[0]
+        abstract fun <set-alpha>(kotlin/Float) // androidx.compose.ui.draw/BlurScope.alpha.<set-alpha>|<set-alpha>(kotlin.Float){}[0]
+    abstract var blurRadiusSpec // androidx.compose.ui.draw/BlurScope.blurRadiusSpec|{}blurRadiusSpec[0]
+        abstract fun <get-blurRadiusSpec>(): androidx.compose.ui.graphics.blur/BlurRadiusSpec // androidx.compose.ui.draw/BlurScope.blurRadiusSpec.<get-blurRadiusSpec>|<get-blurRadiusSpec>(){}[0]
+        abstract fun <set-blurRadiusSpec>(androidx.compose.ui.graphics.blur/BlurRadiusSpec) // androidx.compose.ui.draw/BlurScope.blurRadiusSpec.<set-blurRadiusSpec>|<set-blurRadiusSpec>(androidx.compose.ui.graphics.blur.BlurRadiusSpec){}[0]
+    abstract var edgeTreatment // androidx.compose.ui.draw/BlurScope.edgeTreatment|{}edgeTreatment[0]
+        abstract fun <get-edgeTreatment>(): androidx.compose.ui.draw/BlurredEdgeTreatment // androidx.compose.ui.draw/BlurScope.edgeTreatment.<get-edgeTreatment>|<get-edgeTreatment>(){}[0]
+        abstract fun <set-edgeTreatment>(androidx.compose.ui.draw/BlurredEdgeTreatment) // androidx.compose.ui.draw/BlurScope.edgeTreatment.<set-edgeTreatment>|<set-edgeTreatment>(androidx.compose.ui.draw.BlurredEdgeTreatment){}[0]
+}
+
 sealed interface androidx.compose.ui.draw/CacheDrawModifierNode : androidx.compose.ui.node/DrawModifierNode { // androidx.compose.ui.draw/CacheDrawModifierNode|null[0]
     abstract fun invalidateDrawCache() // androidx.compose.ui.draw/CacheDrawModifierNode.invalidateDrawCache|invalidateDrawCache(){}[0]
 }
@@ -1539,15 +1600,6 @@ sealed interface androidx.compose.ui.focus/FocusTargetModifierNode : androidx.co
 
     abstract fun requestFocus(): kotlin/Boolean // androidx.compose.ui.focus/FocusTargetModifierNode.requestFocus|requestFocus(){}[0]
     abstract fun requestFocus(androidx.compose.ui.focus/FocusDirection = ...): kotlin/Boolean // androidx.compose.ui.focus/FocusTargetModifierNode.requestFocus|requestFocus(androidx.compose.ui.focus.FocusDirection){}[0]
-}
-
-sealed interface androidx.compose.ui.graphics/MeshGradientScope { // androidx.compose.ui.graphics/MeshGradientScope|null[0]
-    abstract val columns // androidx.compose.ui.graphics/MeshGradientScope.columns|{}columns[0]
-        abstract fun <get-columns>(): kotlin/Int // androidx.compose.ui.graphics/MeshGradientScope.columns.<get-columns>|<get-columns>(){}[0]
-    abstract val rows // androidx.compose.ui.graphics/MeshGradientScope.rows|{}rows[0]
-        abstract fun <get-rows>(): kotlin/Int // androidx.compose.ui.graphics/MeshGradientScope.rows.<get-rows>|<get-rows>(){}[0]
-
-    abstract fun setVertex(kotlin/Int, kotlin/Int, androidx.compose.ui.geometry/Offset, androidx.compose.ui.graphics/Color, androidx.compose.ui.geometry/Offset = ..., androidx.compose.ui.geometry/Offset = ..., androidx.compose.ui.geometry/Offset = ..., androidx.compose.ui.geometry/Offset = ...) // androidx.compose.ui.graphics/MeshGradientScope.setVertex|setVertex(kotlin.Int;kotlin.Int;androidx.compose.ui.geometry.Offset;androidx.compose.ui.graphics.Color;androidx.compose.ui.geometry.Offset;androidx.compose.ui.geometry.Offset;androidx.compose.ui.geometry.Offset;androidx.compose.ui.geometry.Offset){}[0]
 }
 
 sealed interface androidx.compose.ui.input.indirect/IndirectPointerEvent { // androidx.compose.ui.input.indirect/IndirectPointerEvent|null[0]
@@ -1747,20 +1799,6 @@ abstract class androidx.compose.ui.platform/InspectorValueInfo : androidx.compos
         open fun <get-nameFallback>(): kotlin/String? // androidx.compose.ui.platform/InspectorValueInfo.nameFallback.<get-nameFallback>|<get-nameFallback>(){}[0]
     open val valueOverride // androidx.compose.ui.platform/InspectorValueInfo.valueOverride|{}valueOverride[0]
         open fun <get-valueOverride>(): kotlin/Any? // androidx.compose.ui.platform/InspectorValueInfo.valueOverride.<get-valueOverride>|<get-valueOverride>(){}[0]
-}
-
-abstract class androidx.compose.ui.platform/PlatformWindowInsetsProviderNode : androidx.compose.ui.node/DelegatingNode, androidx.compose.ui.node/TraversableNode { // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode|null[0]
-    constructor <init>(androidx.compose.ui.platform/PlatformWindowInsets = ...) // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.<init>|<init>(androidx.compose.ui.platform.PlatformWindowInsets){}[0]
-
-    open val traverseKey // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.traverseKey|{}traverseKey[0]
-        open fun <get-traverseKey>(): kotlin/Any // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.traverseKey.<get-traverseKey>|<get-traverseKey>(){}[0]
-
-    final var windowInsets // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.windowInsets|{}windowInsets[0]
-        final fun <get-windowInsets>(): androidx.compose.ui.platform/PlatformWindowInsets // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.windowInsets.<get-windowInsets>|<get-windowInsets>(){}[0]
-
-    abstract fun calculatePlatformInsets(androidx.compose.ui.platform/PlatformWindowInsets): androidx.compose.ui.platform/PlatformWindowInsets // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.calculatePlatformInsets|calculatePlatformInsets(androidx.compose.ui.platform.PlatformWindowInsets){}[0]
-    open fun onAttach() // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.onAttach|onAttach(){}[0]
-    open fun windowInsetsInvalidated() // androidx.compose.ui.platform/PlatformWindowInsetsProviderNode.windowInsetsInvalidated|windowInsetsInvalidated(){}[0]
 }
 
 final class <#A: kotlin/Any?> androidx.compose.ui.modifier/ProvidableModifierLocal : androidx.compose.ui.modifier/ModifierLocal<#A> { // androidx.compose.ui.modifier/ProvidableModifierLocal|null[0]
@@ -2045,20 +2083,11 @@ final class androidx.compose.ui.graphics.vector/VectorPath : androidx.compose.ui
     final fun hashCode(): kotlin/Int // androidx.compose.ui.graphics.vector/VectorPath.hashCode|hashCode(){}[0]
 }
 
-final class androidx.compose.ui.graphics/MeshGradientPainter : androidx.compose.ui.graphics.painter/Painter { // androidx.compose.ui.graphics/MeshGradientPainter|null[0]
-    constructor <init>(kotlin/Int, kotlin/Int, kotlin/Boolean = ..., kotlin/Function1<androidx.compose.ui.graphics/MeshGradientScope, kotlin/Unit>) // androidx.compose.ui.graphics/MeshGradientPainter.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Function1<androidx.compose.ui.graphics.MeshGradientScope,kotlin.Unit>){}[0]
-
-    final val intrinsicSize // androidx.compose.ui.graphics/MeshGradientPainter.intrinsicSize|{}intrinsicSize[0]
-        final fun <get-intrinsicSize>(): androidx.compose.ui.geometry/Size // androidx.compose.ui.graphics/MeshGradientPainter.intrinsicSize.<get-intrinsicSize>|<get-intrinsicSize>(){}[0]
-
-    final fun equals(kotlin/Any?): kotlin/Boolean // androidx.compose.ui.graphics/MeshGradientPainter.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // androidx.compose.ui.graphics/MeshGradientPainter.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // androidx.compose.ui.graphics/MeshGradientPainter.toString|toString(){}[0]
-}
-
 final class androidx.compose.ui.input.indirect/IndirectPointerInputChange { // androidx.compose.ui.input.indirect/IndirectPointerInputChange|null[0]
     constructor <init>(androidx.compose.ui.input.pointer/PointerId, kotlin/Long, androidx.compose.ui.geometry/Offset, kotlin/Boolean, kotlin/Float, kotlin/Long, androidx.compose.ui.geometry/Offset, kotlin/Boolean) // androidx.compose.ui.input.indirect/IndirectPointerInputChange.<init>|<init>(androidx.compose.ui.input.pointer.PointerId;kotlin.Long;androidx.compose.ui.geometry.Offset;kotlin.Boolean;kotlin.Float;kotlin.Long;androidx.compose.ui.geometry.Offset;kotlin.Boolean){}[0]
 
+    final val historical // androidx.compose.ui.input.indirect/IndirectPointerInputChange.historical|{}historical[0]
+        final fun <get-historical>(): kotlin.collections/List<androidx.compose.ui.input.pointer/HistoricalChange> // androidx.compose.ui.input.indirect/IndirectPointerInputChange.historical.<get-historical>|<get-historical>(){}[0]
     final val id // androidx.compose.ui.input.indirect/IndirectPointerInputChange.id|{}id[0]
         final fun <get-id>(): androidx.compose.ui.input.pointer/PointerId // androidx.compose.ui.input.indirect/IndirectPointerInputChange.id.<get-id>|<get-id>(){}[0]
     final val position // androidx.compose.ui.input.indirect/IndirectPointerInputChange.position|{}position[0]
@@ -2080,6 +2109,7 @@ final class androidx.compose.ui.input.indirect/IndirectPointerInputChange { // a
         final fun <get-isConsumed>(): kotlin/Boolean // androidx.compose.ui.input.indirect/IndirectPointerInputChange.isConsumed.<get-isConsumed>|<get-isConsumed>(){}[0]
 
     final fun consume() // androidx.compose.ui.input.indirect/IndirectPointerInputChange.consume|consume(){}[0]
+    final fun copy(androidx.compose.ui.input.pointer/PointerId = ..., kotlin/Long = ..., androidx.compose.ui.geometry/Offset = ..., kotlin/Boolean = ..., kotlin/Float = ..., kotlin/Long = ..., androidx.compose.ui.geometry/Offset = ..., kotlin/Boolean = ..., kotlin.collections/List<androidx.compose.ui.input.pointer/HistoricalChange> = ...): androidx.compose.ui.input.indirect/IndirectPointerInputChange // androidx.compose.ui.input.indirect/IndirectPointerInputChange.copy|copy(androidx.compose.ui.input.pointer.PointerId;kotlin.Long;androidx.compose.ui.geometry.Offset;kotlin.Boolean;kotlin.Float;kotlin.Long;androidx.compose.ui.geometry.Offset;kotlin.Boolean;kotlin.collections.List<androidx.compose.ui.input.pointer.HistoricalChange>){}[0]
     final fun toString(): kotlin/String // androidx.compose.ui.input.indirect/IndirectPointerInputChange.toString|toString(){}[0]
 }
 
@@ -2455,6 +2485,10 @@ final class androidx.compose.ui.platform/InspectorInfo { // androidx.compose.ui.
         final fun <set-value>(kotlin/Any?) // androidx.compose.ui.platform/InspectorInfo.value.<set-value>|<set-value>(kotlin.Any?){}[0]
 }
 
+final class androidx.compose.ui.platform/SynchronizedObject : kotlinx.atomicfu.locks/SynchronizedObject { // androidx.compose.ui.platform/SynchronizedObject|null[0]
+    constructor <init>() // androidx.compose.ui.platform/SynchronizedObject.<init>|<init>(){}[0]
+}
+
 final class androidx.compose.ui.platform/ValueElement { // androidx.compose.ui.platform/ValueElement|null[0]
     constructor <init>(kotlin/String, kotlin/Any?) // androidx.compose.ui.platform/ValueElement.<init>|<init>(kotlin.String;kotlin.Any?){}[0]
 
@@ -2639,6 +2673,7 @@ final class androidx.compose.ui.semantics/SemanticsNode { // androidx.compose.ui
     final val touchBoundsInRoot // androidx.compose.ui.semantics/SemanticsNode.touchBoundsInRoot|{}touchBoundsInRoot[0]
         final fun <get-touchBoundsInRoot>(): androidx.compose.ui.geometry/Rect // androidx.compose.ui.semantics/SemanticsNode.touchBoundsInRoot.<get-touchBoundsInRoot>|<get-touchBoundsInRoot>(){}[0]
 
+    final fun computeEffectiveAlpha(): kotlin/Float // androidx.compose.ui.semantics/SemanticsNode.computeEffectiveAlpha|computeEffectiveAlpha(){}[0]
     final fun getAlignmentLinePosition(androidx.compose.ui.layout/AlignmentLine): kotlin/Int // androidx.compose.ui.semantics/SemanticsNode.getAlignmentLinePosition|getAlignmentLinePosition(androidx.compose.ui.layout.AlignmentLine){}[0]
 }
 
@@ -2830,6 +2865,7 @@ final class com.compose.sdl.node/ComposeRootHost { // com.compose.sdl.node/Compo
     final val windowInfo // com.compose.sdl.node/ComposeRootHost.windowInfo|{}windowInfo[0]
         final fun <get-windowInfo>(): androidx.compose.ui.platform/WindowInfo // com.compose.sdl.node/ComposeRootHost.windowInfo.<get-windowInfo>|<get-windowInfo>(){}[0]
 
+    final fun ProvideOwnerLocals(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // com.compose.sdl.node/ComposeRootHost.ProvideOwnerLocals|ProvideOwnerLocals(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
     final fun ProvidePointerIconService(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // com.compose.sdl.node/ComposeRootHost.ProvidePointerIconService|ProvidePointerIconService(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
     final fun attach() // com.compose.sdl.node/ComposeRootHost.attach|attach(){}[0]
     final fun dispatchKeyEvent(androidx.compose.ui.input.key/KeyEvent): kotlin/Boolean // com.compose.sdl.node/ComposeRootHost.dispatchKeyEvent|dispatchKeyEvent(androidx.compose.ui.input.key.KeyEvent){}[0]
@@ -4506,6 +4542,8 @@ final object androidx.compose.ui.semantics/SemanticsActions { // androidx.compos
 }
 
 final object androidx.compose.ui.semantics/SemanticsProperties { // androidx.compose.ui.semantics/SemanticsProperties|null[0]
+    final val BackgroundColor // androidx.compose.ui.semantics/SemanticsProperties.BackgroundColor|{}BackgroundColor[0]
+        final fun <get-BackgroundColor>(): androidx.compose.ui.semantics/SemanticsPropertyKey<androidx.compose.ui.graphics/ColorProducer> // androidx.compose.ui.semantics/SemanticsProperties.BackgroundColor.<get-BackgroundColor>|<get-BackgroundColor>(){}[0]
     final val CollectionInfo // androidx.compose.ui.semantics/SemanticsProperties.CollectionInfo|{}CollectionInfo[0]
         final fun <get-CollectionInfo>(): androidx.compose.ui.semantics/SemanticsPropertyKey<androidx.compose.ui.semantics/CollectionInfo> // androidx.compose.ui.semantics/SemanticsProperties.CollectionInfo.<get-CollectionInfo>|<get-CollectionInfo>(){}[0]
     final val CollectionItemInfo // androidx.compose.ui.semantics/SemanticsProperties.CollectionItemInfo|{}CollectionItemInfo[0]
@@ -4530,6 +4568,8 @@ final object androidx.compose.ui.semantics/SemanticsProperties { // androidx.com
         final fun <get-Heading>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/Unit> // androidx.compose.ui.semantics/SemanticsProperties.Heading.<get-Heading>|<get-Heading>(){}[0]
     final val HideFromAccessibility // androidx.compose.ui.semantics/SemanticsProperties.HideFromAccessibility|{}HideFromAccessibility[0]
         final fun <get-HideFromAccessibility>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/Unit> // androidx.compose.ui.semantics/SemanticsProperties.HideFromAccessibility.<get-HideFromAccessibility>|<get-HideFromAccessibility>(){}[0]
+    final val HintText // androidx.compose.ui.semantics/SemanticsProperties.HintText|{}HintText[0]
+        final fun <get-HintText>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/String> // androidx.compose.ui.semantics/SemanticsProperties.HintText.<get-HintText>|<get-HintText>(){}[0]
     final val HorizontalScrollAxisRange // androidx.compose.ui.semantics/SemanticsProperties.HorizontalScrollAxisRange|{}HorizontalScrollAxisRange[0]
         final fun <get-HorizontalScrollAxisRange>(): androidx.compose.ui.semantics/SemanticsPropertyKey<androidx.compose.ui.semantics/ScrollAxisRange> // androidx.compose.ui.semantics/SemanticsProperties.HorizontalScrollAxisRange.<get-HorizontalScrollAxisRange>|<get-HorizontalScrollAxisRange>(){}[0]
     final val ImeAction // androidx.compose.ui.semantics/SemanticsProperties.ImeAction|{}ImeAction[0]
@@ -4548,6 +4588,8 @@ final object androidx.compose.ui.semantics/SemanticsProperties { // androidx.com
         final fun <get-IsDialog>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/Unit> // androidx.compose.ui.semantics/SemanticsProperties.IsDialog.<get-IsDialog>|<get-IsDialog>(){}[0]
     final val IsEditable // androidx.compose.ui.semantics/SemanticsProperties.IsEditable|{}IsEditable[0]
         final fun <get-IsEditable>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/Boolean> // androidx.compose.ui.semantics/SemanticsProperties.IsEditable.<get-IsEditable>|<get-IsEditable>(){}[0]
+    final val IsPasswordObfuscated // androidx.compose.ui.semantics/SemanticsProperties.IsPasswordObfuscated|{}IsPasswordObfuscated[0]
+        final fun <get-IsPasswordObfuscated>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/Boolean> // androidx.compose.ui.semantics/SemanticsProperties.IsPasswordObfuscated.<get-IsPasswordObfuscated>|<get-IsPasswordObfuscated>(){}[0]
     final val IsPopup // androidx.compose.ui.semantics/SemanticsProperties.IsPopup|{}IsPopup[0]
         final fun <get-IsPopup>(): androidx.compose.ui.semantics/SemanticsPropertyKey<kotlin/Unit> // androidx.compose.ui.semantics/SemanticsProperties.IsPopup.<get-IsPopup>|<get-IsPopup>(){}[0]
     final val IsSensitiveData // androidx.compose.ui.semantics/SemanticsProperties.IsSensitiveData|{}IsSensitiveData[0]
@@ -4624,27 +4666,39 @@ final object androidx.compose.ui/ComposeUiFlags { // androidx.compose.ui/Compose
     final var isBypassUnfocusableComposeViewEnabled // androidx.compose.ui/ComposeUiFlags.isBypassUnfocusableComposeViewEnabled|{}isBypassUnfocusableComposeViewEnabled[0]
         final fun <get-isBypassUnfocusableComposeViewEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isBypassUnfocusableComposeViewEnabled.<get-isBypassUnfocusableComposeViewEnabled>|<get-isBypassUnfocusableComposeViewEnabled>(){}[0]
         final fun <set-isBypassUnfocusableComposeViewEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isBypassUnfocusableComposeViewEnabled.<set-isBypassUnfocusableComposeViewEnabled>|<set-isBypassUnfocusableComposeViewEnabled>(kotlin.Boolean){}[0]
-    final var isClearNestedScrollCoroutineScopeFixEnabled // androidx.compose.ui/ComposeUiFlags.isClearNestedScrollCoroutineScopeFixEnabled|{}isClearNestedScrollCoroutineScopeFixEnabled[0]
-        final fun <get-isClearNestedScrollCoroutineScopeFixEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isClearNestedScrollCoroutineScopeFixEnabled.<get-isClearNestedScrollCoroutineScopeFixEnabled>|<get-isClearNestedScrollCoroutineScopeFixEnabled>(){}[0]
-        final fun <set-isClearNestedScrollCoroutineScopeFixEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isClearNestedScrollCoroutineScopeFixEnabled.<set-isClearNestedScrollCoroutineScopeFixEnabled>|<set-isClearNestedScrollCoroutineScopeFixEnabled>(kotlin.Boolean){}[0]
     final var isFocusRestorationEnabled // androidx.compose.ui/ComposeUiFlags.isFocusRestorationEnabled|{}isFocusRestorationEnabled[0]
         final fun <get-isFocusRestorationEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isFocusRestorationEnabled.<get-isFocusRestorationEnabled>|<get-isFocusRestorationEnabled>(){}[0]
         final fun <set-isFocusRestorationEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isFocusRestorationEnabled.<set-isFocusRestorationEnabled>|<set-isFocusRestorationEnabled>(kotlin.Boolean){}[0]
+    final var isHardwareNavigationHandlingEnabled // androidx.compose.ui/ComposeUiFlags.isHardwareNavigationHandlingEnabled|{}isHardwareNavigationHandlingEnabled[0]
+        final fun <get-isHardwareNavigationHandlingEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isHardwareNavigationHandlingEnabled.<get-isHardwareNavigationHandlingEnabled>|<get-isHardwareNavigationHandlingEnabled>(){}[0]
+        final fun <set-isHardwareNavigationHandlingEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isHardwareNavigationHandlingEnabled.<set-isHardwareNavigationHandlingEnabled>|<set-isHardwareNavigationHandlingEnabled>(kotlin.Boolean){}[0]
     final var isInitialFocusOnFocusableAvailable // androidx.compose.ui/ComposeUiFlags.isInitialFocusOnFocusableAvailable|{}isInitialFocusOnFocusableAvailable[0]
         final fun <get-isInitialFocusOnFocusableAvailable>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isInitialFocusOnFocusableAvailable.<get-isInitialFocusOnFocusableAvailable>|<get-isInitialFocusOnFocusableAvailable>(){}[0]
         final fun <set-isInitialFocusOnFocusableAvailable>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isInitialFocusOnFocusableAvailable.<set-isInitialFocusOnFocusableAvailable>|<set-isInitialFocusOnFocusableAvailable>(kotlin.Boolean){}[0]
     final var isMediaQueryIntegrationEnabled // androidx.compose.ui/ComposeUiFlags.isMediaQueryIntegrationEnabled|{}isMediaQueryIntegrationEnabled[0]
         final fun <get-isMediaQueryIntegrationEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isMediaQueryIntegrationEnabled.<get-isMediaQueryIntegrationEnabled>|<get-isMediaQueryIntegrationEnabled>(){}[0]
         final fun <set-isMediaQueryIntegrationEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isMediaQueryIntegrationEnabled.<set-isMediaQueryIntegrationEnabled>|<set-isMediaQueryIntegrationEnabled>(kotlin.Boolean){}[0]
+    final var isMinimalistLocalsEnabled // androidx.compose.ui/ComposeUiFlags.isMinimalistLocalsEnabled|{}isMinimalistLocalsEnabled[0]
+        final fun <get-isMinimalistLocalsEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isMinimalistLocalsEnabled.<get-isMinimalistLocalsEnabled>|<get-isMinimalistLocalsEnabled>(){}[0]
+        final fun <set-isMinimalistLocalsEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isMinimalistLocalsEnabled.<set-isMinimalistLocalsEnabled>|<set-isMinimalistLocalsEnabled>(kotlin.Boolean){}[0]
     final var isSkipNonImportantSemanticsNodesHitTestEnabled // androidx.compose.ui/ComposeUiFlags.isSkipNonImportantSemanticsNodesHitTestEnabled|{}isSkipNonImportantSemanticsNodesHitTestEnabled[0]
         final fun <get-isSkipNonImportantSemanticsNodesHitTestEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isSkipNonImportantSemanticsNodesHitTestEnabled.<get-isSkipNonImportantSemanticsNodesHitTestEnabled>|<get-isSkipNonImportantSemanticsNodesHitTestEnabled>(){}[0]
         final fun <set-isSkipNonImportantSemanticsNodesHitTestEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isSkipNonImportantSemanticsNodesHitTestEnabled.<set-isSkipNonImportantSemanticsNodesHitTestEnabled>|<set-isSkipNonImportantSemanticsNodesHitTestEnabled>(kotlin.Boolean){}[0]
+    final var isTrackpadPanHoverFixEnabled // androidx.compose.ui/ComposeUiFlags.isTrackpadPanHoverFixEnabled|{}isTrackpadPanHoverFixEnabled[0]
+        final fun <get-isTrackpadPanHoverFixEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isTrackpadPanHoverFixEnabled.<get-isTrackpadPanHoverFixEnabled>|<get-isTrackpadPanHoverFixEnabled>(){}[0]
+        final fun <set-isTrackpadPanHoverFixEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isTrackpadPanHoverFixEnabled.<set-isTrackpadPanHoverFixEnabled>|<set-isTrackpadPanHoverFixEnabled>(kotlin.Boolean){}[0]
     final var isTrackpadPinchReinterpretationEnabled // androidx.compose.ui/ComposeUiFlags.isTrackpadPinchReinterpretationEnabled|{}isTrackpadPinchReinterpretationEnabled[0]
         final fun <get-isTrackpadPinchReinterpretationEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isTrackpadPinchReinterpretationEnabled.<get-isTrackpadPinchReinterpretationEnabled>|<get-isTrackpadPinchReinterpretationEnabled>(){}[0]
         final fun <set-isTrackpadPinchReinterpretationEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isTrackpadPinchReinterpretationEnabled.<set-isTrackpadPinchReinterpretationEnabled>|<set-isTrackpadPinchReinterpretationEnabled>(kotlin.Boolean){}[0]
     final var isTriggerMoveEventsWhenLocationHasNotChangedEnabled // androidx.compose.ui/ComposeUiFlags.isTriggerMoveEventsWhenLocationHasNotChangedEnabled|{}isTriggerMoveEventsWhenLocationHasNotChangedEnabled[0]
         final fun <get-isTriggerMoveEventsWhenLocationHasNotChangedEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isTriggerMoveEventsWhenLocationHasNotChangedEnabled.<get-isTriggerMoveEventsWhenLocationHasNotChangedEnabled>|<get-isTriggerMoveEventsWhenLocationHasNotChangedEnabled>(){}[0]
         final fun <set-isTriggerMoveEventsWhenLocationHasNotChangedEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isTriggerMoveEventsWhenLocationHasNotChangedEnabled.<set-isTriggerMoveEventsWhenLocationHasNotChangedEnabled>|<set-isTriggerMoveEventsWhenLocationHasNotChangedEnabled>(kotlin.Boolean){}[0]
+    final var isVectorDrawCacheSharingEnabled // androidx.compose.ui/ComposeUiFlags.isVectorDrawCacheSharingEnabled|{}isVectorDrawCacheSharingEnabled[0]
+        final fun <get-isVectorDrawCacheSharingEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isVectorDrawCacheSharingEnabled.<get-isVectorDrawCacheSharingEnabled>|<get-isVectorDrawCacheSharingEnabled>(){}[0]
+        final fun <set-isVectorDrawCacheSharingEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isVectorDrawCacheSharingEnabled.<set-isVectorDrawCacheSharingEnabled>|<set-isVectorDrawCacheSharingEnabled>(kotlin.Boolean){}[0]
+    final var isVelocityTrackerMinSampleSizeFixEnabled // androidx.compose.ui/ComposeUiFlags.isVelocityTrackerMinSampleSizeFixEnabled|{}isVelocityTrackerMinSampleSizeFixEnabled[0]
+        final fun <get-isVelocityTrackerMinSampleSizeFixEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isVelocityTrackerMinSampleSizeFixEnabled.<get-isVelocityTrackerMinSampleSizeFixEnabled>|<get-isVelocityTrackerMinSampleSizeFixEnabled>(){}[0]
+        final fun <set-isVelocityTrackerMinSampleSizeFixEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isVelocityTrackerMinSampleSizeFixEnabled.<set-isVelocityTrackerMinSampleSizeFixEnabled>|<set-isVelocityTrackerMinSampleSizeFixEnabled>(kotlin.Boolean){}[0]
     final var isViewFocusFixEnabled // androidx.compose.ui/ComposeUiFlags.isViewFocusFixEnabled|{}isViewFocusFixEnabled[0]
         final fun <get-isViewFocusFixEnabled>(): kotlin/Boolean // androidx.compose.ui/ComposeUiFlags.isViewFocusFixEnabled.<get-isViewFocusFixEnabled>|<get-isViewFocusFixEnabled>(){}[0]
         final fun <set-isViewFocusFixEnabled>(kotlin/Boolean) // androidx.compose.ui/ComposeUiFlags.isViewFocusFixEnabled.<set-isViewFocusFixEnabled>|<set-isViewFocusFixEnabled>(kotlin.Boolean){}[0]
@@ -4660,12 +4714,6 @@ final object com.compose.sdl.text.input/ImeBridge { // com.compose.sdl.text.inpu
     final fun commit(kotlin/String): kotlin/Boolean // com.compose.sdl.text.input/ImeBridge.commit|commit(kotlin.String){}[0]
     final fun compose(kotlin/String): kotlin/Boolean // com.compose.sdl.text.input/ImeBridge.compose|compose(kotlin.String){}[0]
     final fun setRequest(androidx.compose.ui.platform/PlatformTextInputMethodRequest?) // com.compose.sdl.text.input/ImeBridge.setRequest|setRequest(androidx.compose.ui.platform.PlatformTextInputMethodRequest?){}[0]
-}
-
-final object com.compose.sdl/TextLayoutConfig { // com.compose.sdl/TextLayoutConfig|null[0]
-    final var tabWidth // com.compose.sdl/TextLayoutConfig.tabWidth|{}tabWidth[0]
-        final fun <get-tabWidth>(): kotlin/Int // com.compose.sdl/TextLayoutConfig.tabWidth.<get-tabWidth>|<get-tabWidth>(){}[0]
-        final fun <set-tabWidth>(kotlin/Int) // com.compose.sdl/TextLayoutConfig.tabWidth.<set-tabWidth>|<set-tabWidth>(kotlin.Int){}[0]
 }
 
 final const val androidx.compose.ui.graphics.vector/DefaultGroupName // androidx.compose.ui.graphics.vector/DefaultGroupName|{}DefaultGroupName[0]
@@ -4750,7 +4798,6 @@ final val androidx.compose.ui.graphics.vector/androidx_compose_ui_graphics_vecto
 final val androidx.compose.ui.graphics.vector/androidx_compose_ui_graphics_vector_VectorProperty_TrimPathStart$stableprop // androidx.compose.ui.graphics.vector/androidx_compose_ui_graphics_vector_VectorProperty_TrimPathStart$stableprop|#static{}androidx_compose_ui_graphics_vector_VectorProperty_TrimPathStart$stableprop[0]
 final val androidx.compose.ui.graphics/DefaultShadowColor // androidx.compose.ui.graphics/DefaultShadowColor|{}DefaultShadowColor[0]
     final fun <get-DefaultShadowColor>(): androidx.compose.ui.graphics/Color // androidx.compose.ui.graphics/DefaultShadowColor.<get-DefaultShadowColor>|<get-DefaultShadowColor>(){}[0]
-final val androidx.compose.ui.graphics/androidx_compose_ui_graphics_MeshGradientPainter$stableprop // androidx.compose.ui.graphics/androidx_compose_ui_graphics_MeshGradientPainter$stableprop|#static{}androidx_compose_ui_graphics_MeshGradientPainter$stableprop[0]
 final val androidx.compose.ui.input.indirect/androidx_compose_ui_input_indirect_IndirectPointerInputChange$stableprop // androidx.compose.ui.input.indirect/androidx_compose_ui_input_indirect_IndirectPointerInputChange$stableprop|#static{}androidx_compose_ui_input_indirect_IndirectPointerInputChange$stableprop[0]
 final val androidx.compose.ui.input.key/isAltPressed // androidx.compose.ui.input.key/isAltPressed|@androidx.compose.ui.input.key.KeyEvent{}isAltPressed[0]
     final fun (androidx.compose.ui.input.key/KeyEvent).<get-isAltPressed>(): kotlin/Boolean // androidx.compose.ui.input.key/isAltPressed.<get-isAltPressed>|<get-isAltPressed>@androidx.compose.ui.input.key.KeyEvent(){}[0]
@@ -4907,6 +4954,8 @@ final val androidx.compose.ui.platform/LocalSoftwareKeyboardController // androi
     final fun <get-LocalSoftwareKeyboardController>(): androidx.compose.runtime/ProvidableCompositionLocal<androidx.compose.ui.platform/SoftwareKeyboardController?> // androidx.compose.ui.platform/LocalSoftwareKeyboardController.<get-LocalSoftwareKeyboardController>|<get-LocalSoftwareKeyboardController>(){}[0]
 final val androidx.compose.ui.platform/LocalSoundEffect // androidx.compose.ui.platform/LocalSoundEffect|{}LocalSoundEffect[0]
     final fun <get-LocalSoundEffect>(): androidx.compose.runtime/ProvidableCompositionLocal<androidx.compose.ui.platform/SoundEffect> // androidx.compose.ui.platform/LocalSoundEffect.<get-LocalSoundEffect>|<get-LocalSoundEffect>(){}[0]
+final val androidx.compose.ui.platform/LocalTaskDispatchers // androidx.compose.ui.platform/LocalTaskDispatchers|{}LocalTaskDispatchers[0]
+    final fun <get-LocalTaskDispatchers>(): androidx.compose.runtime/ProvidableCompositionLocal<androidx.compose.ui.platform/TaskDispatchers> // androidx.compose.ui.platform/LocalTaskDispatchers.<get-LocalTaskDispatchers>|<get-LocalTaskDispatchers>(){}[0]
 final val androidx.compose.ui.platform/LocalTextInputService // androidx.compose.ui.platform/LocalTextInputService|{}LocalTextInputService[0]
     final fun <get-LocalTextInputService>(): androidx.compose.runtime/ProvidableCompositionLocal<androidx.compose.ui.text.input/TextInputService?> // androidx.compose.ui.platform/LocalTextInputService.<get-LocalTextInputService>|<get-LocalTextInputService>(){}[0]
 final val androidx.compose.ui.platform/LocalTextToolbar // androidx.compose.ui.platform/LocalTextToolbar|{}LocalTextToolbar[0]
@@ -4926,7 +4975,6 @@ final val androidx.compose.ui.platform/androidx_compose_ui_platform_FrameRecompo
 final val androidx.compose.ui.platform/androidx_compose_ui_platform_InspectableModifier$stableprop // androidx.compose.ui.platform/androidx_compose_ui_platform_InspectableModifier$stableprop|#static{}androidx_compose_ui_platform_InspectableModifier$stableprop[0]
 final val androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorInfo$stableprop // androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorInfo$stableprop|#static{}androidx_compose_ui_platform_InspectorInfo$stableprop[0]
 final val androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorValueInfo$stableprop // androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorValueInfo$stableprop|#static{}androidx_compose_ui_platform_InspectorValueInfo$stableprop[0]
-final val androidx.compose.ui.platform/androidx_compose_ui_platform_PlatformWindowInsetsProviderNode$stableprop // androidx.compose.ui.platform/androidx_compose_ui_platform_PlatformWindowInsetsProviderNode$stableprop|#static{}androidx_compose_ui_platform_PlatformWindowInsetsProviderNode$stableprop[0]
 final val androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElement$stableprop // androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElement$stableprop|#static{}androidx_compose_ui_platform_ValueElement$stableprop[0]
 final val androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElementSequence$stableprop // androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElementSequence$stableprop|#static{}androidx_compose_ui_platform_ValueElementSequence$stableprop[0]
 final val androidx.compose.ui.platform/safeContent // androidx.compose.ui.platform/safeContent|@androidx.compose.ui.platform.PlatformWindowInsets{}safeContent[0]
@@ -4969,6 +5017,8 @@ final val androidx.compose.ui/androidx_compose_ui_BiasAlignment_Vertical$stablep
 final val androidx.compose.ui/androidx_compose_ui_CombinedModifier$stableprop // androidx.compose.ui/androidx_compose_ui_CombinedModifier$stableprop|#static{}androidx_compose_ui_CombinedModifier$stableprop[0]
 final val androidx.compose.ui/androidx_compose_ui_ComposeUiFlags$stableprop // androidx.compose.ui/androidx_compose_ui_ComposeUiFlags$stableprop|#static{}androidx_compose_ui_ComposeUiFlags$stableprop[0]
 final val androidx.compose.ui/androidx_compose_ui_Modifier_Node$stableprop // androidx.compose.ui/androidx_compose_ui_Modifier_Node$stableprop|#static{}androidx_compose_ui_Modifier_Node$stableprop[0]
+final val androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowFold$stableprop // androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowFold$stableprop|#static{}androidx_compose_ui_UiMediaScope_WindowFold$stableprop[0]
+final val androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowPosture$stableprop // androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowPosture$stableprop|#static{}androidx_compose_ui_UiMediaScope_WindowPosture$stableprop[0]
 final val com.compose.sdl.layout/intOffset // com.compose.sdl.layout/intOffset|@androidx.compose.ui.layout.LayoutCoordinates{}intOffset[0]
     final fun (androidx.compose.ui.layout/LayoutCoordinates).<get-intOffset>(): androidx.compose.ui.unit/IntOffset // com.compose.sdl.layout/intOffset.<get-intOffset>|<get-intOffset>@androidx.compose.ui.layout.LayoutCoordinates(){}[0]
 final val com.compose.sdl.layout/x // com.compose.sdl.layout/x|@androidx.compose.ui.layout.LayoutCoordinates{}x[0]
@@ -5007,11 +5057,13 @@ final val com.compose.sdl/com_compose_sdl_GpuMode_Metal$stableprop // com.compos
 final val com.compose.sdl/com_compose_sdl_GpuMode_OpenGL$stableprop // com.compose.sdl/com_compose_sdl_GpuMode_OpenGL$stableprop|#static{}com_compose_sdl_GpuMode_OpenGL$stableprop[0]
 final val com.compose.sdl/com_compose_sdl_RawSdlHandles$stableprop // com.compose.sdl/com_compose_sdl_RawSdlHandles$stableprop|#static{}com_compose_sdl_RawSdlHandles$stableprop[0]
 final val com.compose.sdl/com_compose_sdl_Sdl3Backend$stableprop // com.compose.sdl/com_compose_sdl_Sdl3Backend$stableprop|#static{}com_compose_sdl_Sdl3Backend$stableprop[0]
-final val com.compose.sdl/com_compose_sdl_TextLayoutConfig$stableprop // com.compose.sdl/com_compose_sdl_TextLayoutConfig$stableprop|#static{}com_compose_sdl_TextLayoutConfig$stableprop[0]
 
 final var androidx.compose.ui.platform/isDebugInspectorInfoEnabled // androidx.compose.ui.platform/isDebugInspectorInfoEnabled|{}isDebugInspectorInfoEnabled[0]
     final fun <get-isDebugInspectorInfoEnabled>(): kotlin/Boolean // androidx.compose.ui.platform/isDebugInspectorInfoEnabled.<get-isDebugInspectorInfoEnabled>|<get-isDebugInspectorInfoEnabled>(){}[0]
     final fun <set-isDebugInspectorInfoEnabled>(kotlin/Boolean) // androidx.compose.ui.platform/isDebugInspectorInfoEnabled.<set-isDebugInspectorInfoEnabled>|<set-isDebugInspectorInfoEnabled>(kotlin.Boolean){}[0]
+final var androidx.compose.ui.semantics/backgroundColor // androidx.compose.ui.semantics/backgroundColor|@androidx.compose.ui.semantics.SemanticsPropertyReceiver{}backgroundColor[0]
+    final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<get-backgroundColor>(): androidx.compose.ui.graphics/ColorProducer // androidx.compose.ui.semantics/backgroundColor.<get-backgroundColor>|<get-backgroundColor>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
+    final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<set-backgroundColor>(androidx.compose.ui.graphics/ColorProducer) // androidx.compose.ui.semantics/backgroundColor.<set-backgroundColor>|<set-backgroundColor>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(androidx.compose.ui.graphics.ColorProducer){}[0]
 final var androidx.compose.ui.semantics/collectionInfo // androidx.compose.ui.semantics/collectionInfo|@androidx.compose.ui.semantics.SemanticsPropertyReceiver{}collectionInfo[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<get-collectionInfo>(): androidx.compose.ui.semantics/CollectionInfo // androidx.compose.ui.semantics/collectionInfo.<get-collectionInfo>|<get-collectionInfo>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<set-collectionInfo>(androidx.compose.ui.semantics/CollectionInfo) // androidx.compose.ui.semantics/collectionInfo.<set-collectionInfo>|<set-collectionInfo>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(androidx.compose.ui.semantics.CollectionInfo){}[0]
@@ -5039,6 +5091,9 @@ final var androidx.compose.ui.semantics/fillableData // androidx.compose.ui.sema
 final var androidx.compose.ui.semantics/focused // androidx.compose.ui.semantics/focused|@androidx.compose.ui.semantics.SemanticsPropertyReceiver{}focused[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<get-focused>(): kotlin/Boolean // androidx.compose.ui.semantics/focused.<get-focused>|<get-focused>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<set-focused>(kotlin/Boolean) // androidx.compose.ui.semantics/focused.<set-focused>|<set-focused>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.Boolean){}[0]
+final var androidx.compose.ui.semantics/hintText // androidx.compose.ui.semantics/hintText|@androidx.compose.ui.semantics.SemanticsPropertyReceiver{}hintText[0]
+    final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<get-hintText>(): kotlin/String // androidx.compose.ui.semantics/hintText.<get-hintText>|<get-hintText>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
+    final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<set-hintText>(kotlin/String) // androidx.compose.ui.semantics/hintText.<set-hintText>|<set-hintText>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.String){}[0]
 final var androidx.compose.ui.semantics/horizontalScrollAxisRange // androidx.compose.ui.semantics/horizontalScrollAxisRange|@androidx.compose.ui.semantics.SemanticsPropertyReceiver{}horizontalScrollAxisRange[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<get-horizontalScrollAxisRange>(): androidx.compose.ui.semantics/ScrollAxisRange // androidx.compose.ui.semantics/horizontalScrollAxisRange.<get-horizontalScrollAxisRange>|<get-horizontalScrollAxisRange>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<set-horizontalScrollAxisRange>(androidx.compose.ui.semantics/ScrollAxisRange) // androidx.compose.ui.semantics/horizontalScrollAxisRange.<set-horizontalScrollAxisRange>|<set-horizontalScrollAxisRange>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(androidx.compose.ui.semantics.ScrollAxisRange){}[0]
@@ -5114,18 +5169,15 @@ final var androidx.compose.ui.semantics/traversalIndex // androidx.compose.ui.se
 final var androidx.compose.ui.semantics/verticalScrollAxisRange // androidx.compose.ui.semantics/verticalScrollAxisRange|@androidx.compose.ui.semantics.SemanticsPropertyReceiver{}verticalScrollAxisRange[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<get-verticalScrollAxisRange>(): androidx.compose.ui.semantics/ScrollAxisRange // androidx.compose.ui.semantics/verticalScrollAxisRange.<get-verticalScrollAxisRange>|<get-verticalScrollAxisRange>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
     final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).<set-verticalScrollAxisRange>(androidx.compose.ui.semantics/ScrollAxisRange) // androidx.compose.ui.semantics/verticalScrollAxisRange.<set-verticalScrollAxisRange>|<set-verticalScrollAxisRange>@androidx.compose.ui.semantics.SemanticsPropertyReceiver(androidx.compose.ui.semantics.ScrollAxisRange){}[0]
-final var androidx.compose.ui/areWindowInsetsRulersEnabled // androidx.compose.ui/areWindowInsetsRulersEnabled|@androidx.compose.ui.ComposeUiFlags{}areWindowInsetsRulersEnabled[0]
-    final fun (androidx.compose.ui/ComposeUiFlags).<get-areWindowInsetsRulersEnabled>(): kotlin/Boolean // androidx.compose.ui/areWindowInsetsRulersEnabled.<get-areWindowInsetsRulersEnabled>|<get-areWindowInsetsRulersEnabled>@androidx.compose.ui.ComposeUiFlags(){}[0]
-    final fun (androidx.compose.ui/ComposeUiFlags).<set-areWindowInsetsRulersEnabled>(kotlin/Boolean) // androidx.compose.ui/areWindowInsetsRulersEnabled.<set-areWindowInsetsRulersEnabled>|<set-areWindowInsetsRulersEnabled>@androidx.compose.ui.ComposeUiFlags(kotlin.Boolean){}[0]
 final var androidx.compose.ui/isClearFocusOnMouseDownEnabled // androidx.compose.ui/isClearFocusOnMouseDownEnabled|@androidx.compose.ui.ComposeUiFlags{}isClearFocusOnMouseDownEnabled[0]
     final fun (androidx.compose.ui/ComposeUiFlags).<get-isClearFocusOnMouseDownEnabled>(): kotlin/Boolean // androidx.compose.ui/isClearFocusOnMouseDownEnabled.<get-isClearFocusOnMouseDownEnabled>|<get-isClearFocusOnMouseDownEnabled>@androidx.compose.ui.ComposeUiFlags(){}[0]
     final fun (androidx.compose.ui/ComposeUiFlags).<set-isClearFocusOnMouseDownEnabled>(kotlin/Boolean) // androidx.compose.ui/isClearFocusOnMouseDownEnabled.<set-isClearFocusOnMouseDownEnabled>|<set-isClearFocusOnMouseDownEnabled>@androidx.compose.ui.ComposeUiFlags(kotlin.Boolean){}[0]
 final var androidx.compose.ui/isDialogAnimationEnabled // androidx.compose.ui/isDialogAnimationEnabled|@androidx.compose.ui.ComposeUiFlags{}isDialogAnimationEnabled[0]
     final fun (androidx.compose.ui/ComposeUiFlags).<get-isDialogAnimationEnabled>(): kotlin/Boolean // androidx.compose.ui/isDialogAnimationEnabled.<get-isDialogAnimationEnabled>|<get-isDialogAnimationEnabled>@androidx.compose.ui.ComposeUiFlags(){}[0]
     final fun (androidx.compose.ui/ComposeUiFlags).<set-isDialogAnimationEnabled>(kotlin/Boolean) // androidx.compose.ui/isDialogAnimationEnabled.<set-isDialogAnimationEnabled>|<set-isDialogAnimationEnabled>@androidx.compose.ui.ComposeUiFlags(kotlin.Boolean){}[0]
-final var androidx.compose.ui/useLegacyRenderNodeLayers // androidx.compose.ui/useLegacyRenderNodeLayers|@androidx.compose.ui.ComposeUiFlags{}useLegacyRenderNodeLayers[0]
-    final fun (androidx.compose.ui/ComposeUiFlags).<get-useLegacyRenderNodeLayers>(): kotlin/Boolean // androidx.compose.ui/useLegacyRenderNodeLayers.<get-useLegacyRenderNodeLayers>|<get-useLegacyRenderNodeLayers>@androidx.compose.ui.ComposeUiFlags(){}[0]
-    final fun (androidx.compose.ui/ComposeUiFlags).<set-useLegacyRenderNodeLayers>(kotlin/Boolean) // androidx.compose.ui/useLegacyRenderNodeLayers.<set-useLegacyRenderNodeLayers>|<set-useLegacyRenderNodeLayers>@androidx.compose.ui.ComposeUiFlags(kotlin.Boolean){}[0]
+final var androidx.compose.ui/useSnapshotCache // androidx.compose.ui/useSnapshotCache|@androidx.compose.ui.ComposeUiFlags{}useSnapshotCache[0]
+    final fun (androidx.compose.ui/ComposeUiFlags).<get-useSnapshotCache>(): kotlin/Boolean // androidx.compose.ui/useSnapshotCache.<get-useSnapshotCache>|<get-useSnapshotCache>@androidx.compose.ui.ComposeUiFlags(){}[0]
+    final fun (androidx.compose.ui/ComposeUiFlags).<set-useSnapshotCache>(kotlin/Boolean) // androidx.compose.ui/useSnapshotCache.<set-useSnapshotCache>|<set-useSnapshotCache>@androidx.compose.ui.ComposeUiFlags(kotlin.Boolean){}[0]
 
 final fun (androidx.compose.runtime/Composer).androidx.compose.ui/materialize(androidx.compose.ui/Modifier): androidx.compose.ui/Modifier // androidx.compose.ui/materialize|materialize@androidx.compose.runtime.Composer(androidx.compose.ui.Modifier){}[0]
 final fun (androidx.compose.runtime/Composer).androidx.compose.ui/materializeWithCompositionLocalInjection(androidx.compose.ui/Modifier): androidx.compose.ui/Modifier // androidx.compose.ui/materializeWithCompositionLocalInjection|materializeWithCompositionLocalInjection@androidx.compose.runtime.Composer(androidx.compose.ui.Modifier){}[0]
@@ -5176,6 +5228,8 @@ final fun (androidx.compose.ui.layout/Placeable.PlacementScope).androidx.compose
 final fun (androidx.compose.ui.layout/RectRulers.Companion).androidx.compose.ui.layout/innermostOf(kotlin/Array<out androidx.compose.ui.layout/RectRulers>...): androidx.compose.ui.layout/RectRulers // androidx.compose.ui.layout/innermostOf|innermostOf@androidx.compose.ui.layout.RectRulers.Companion(kotlin.Array<out|androidx.compose.ui.layout.RectRulers>...){}[0]
 final fun (androidx.compose.ui.layout/RectRulers.Companion).androidx.compose.ui.layout/outermostOf(kotlin/Array<out androidx.compose.ui.layout/RectRulers>...): androidx.compose.ui.layout/RectRulers // androidx.compose.ui.layout/outermostOf|outermostOf@androidx.compose.ui.layout.RectRulers.Companion(kotlin.Array<out|androidx.compose.ui.layout.RectRulers>...){}[0]
 final fun (androidx.compose.ui.layout/ScaleFactor).androidx.compose.ui.layout/times(androidx.compose.ui.geometry/Size): androidx.compose.ui.geometry/Size // androidx.compose.ui.layout/times|times@androidx.compose.ui.layout.ScaleFactor(androidx.compose.ui.geometry.Size){}[0]
+final fun (androidx.compose.ui.layout/WindowInsetsRulers.Companion).androidx.compose.ui.layout/disable() // androidx.compose.ui.layout/disable|disable@androidx.compose.ui.layout.WindowInsetsRulers.Companion(){}[0]
+final fun (androidx.compose.ui.node/DelegatableNode).androidx.compose.ui.focus/requestFocusForChildInLocalBounds(kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int): kotlin/Boolean // androidx.compose.ui.focus/requestFocusForChildInLocalBounds|requestFocusForChildInLocalBounds@androidx.compose.ui.node.DelegatableNode(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
 final fun (androidx.compose.ui.node/DelegatableNode).androidx.compose.ui.focus/requestFocusForChildInRootBounds(kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int): kotlin/Boolean // androidx.compose.ui.focus/requestFocusForChildInRootBounds|requestFocusForChildInRootBounds@androidx.compose.ui.node.DelegatableNode(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
 final fun (androidx.compose.ui.node/DelegatableNode).androidx.compose.ui.layout/registerOnGlobalLayoutListener(kotlin/Long, kotlin/Long, kotlin/Function1<androidx.compose.ui.spatial/RelativeLayoutBounds, kotlin/Unit>): androidx.compose.ui.node/DelegatableNode.RegistrationHandle // androidx.compose.ui.layout/registerOnGlobalLayoutListener|registerOnGlobalLayoutListener@androidx.compose.ui.node.DelegatableNode(kotlin.Long;kotlin.Long;kotlin.Function1<androidx.compose.ui.spatial.RelativeLayoutBounds,kotlin.Unit>){}[0]
 final fun (androidx.compose.ui.node/DelegatableNode).androidx.compose.ui.layout/registerOnLayoutRectChanged(kotlin/Long, kotlin/Long, kotlin/Function1<androidx.compose.ui.spatial/RelativeLayoutBounds, kotlin/Unit>): androidx.compose.ui.node/DelegatableNode.RegistrationHandle // androidx.compose.ui.layout/registerOnLayoutRectChanged|registerOnLayoutRectChanged@androidx.compose.ui.node.DelegatableNode(kotlin.Long;kotlin.Long;kotlin.Function1<androidx.compose.ui.spatial.RelativeLayoutBounds,kotlin.Unit>){}[0]
@@ -5230,6 +5284,7 @@ final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.com
 final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/pageRight(kotlin/String? = ..., kotlin/Function0<kotlin/Boolean>?) // androidx.compose.ui.semantics/pageRight|pageRight@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.String?;kotlin.Function0<kotlin.Boolean>?){}[0]
 final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/pageUp(kotlin/String? = ..., kotlin/Function0<kotlin/Boolean>?) // androidx.compose.ui.semantics/pageUp|pageUp@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.String?;kotlin.Function0<kotlin.Boolean>?){}[0]
 final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/password() // androidx.compose.ui.semantics/password|password@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
+final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/password(kotlin/Boolean = ...) // androidx.compose.ui.semantics/password|password@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.Boolean){}[0]
 final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/pasteText(kotlin/String? = ..., kotlin/Function0<kotlin/Boolean>?) // androidx.compose.ui.semantics/pasteText|pasteText@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.String?;kotlin.Function0<kotlin.Boolean>?){}[0]
 final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/performImeAction(kotlin/String? = ..., kotlin/Function0<kotlin/Boolean>?) // androidx.compose.ui.semantics/performImeAction|performImeAction@androidx.compose.ui.semantics.SemanticsPropertyReceiver(kotlin.String?;kotlin.Function0<kotlin.Boolean>?){}[0]
 final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.compose.ui.semantics/popup() // androidx.compose.ui.semantics/popup|popup@androidx.compose.ui.semantics.SemanticsPropertyReceiver(){}[0]
@@ -5247,8 +5302,10 @@ final fun (androidx.compose.ui.semantics/SemanticsPropertyReceiver).androidx.com
 final fun (androidx.compose.ui.unit/Density).androidx.compose.ui.platform/PlatformInsets(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ...): androidx.compose.ui.platform/PlatformInsets // androidx.compose.ui.platform/PlatformInsets|PlatformInsets@androidx.compose.ui.unit.Density(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.autofill/contentType(androidx.compose.ui.autofill/ContentType): androidx.compose.ui/Modifier // androidx.compose.ui.autofill/contentType|contentType@androidx.compose.ui.Modifier(androidx.compose.ui.autofill.ContentType){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/alpha(kotlin/Float): androidx.compose.ui/Modifier // androidx.compose.ui.draw/alpha|alpha@androidx.compose.ui.Modifier(kotlin.Float){}[0]
+final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/blur(androidx.compose.ui.graphics.blur/BlurRadiusSpec, androidx.compose.ui.draw/BlurredEdgeTreatment = ..., kotlin/Float = ...): androidx.compose.ui/Modifier // androidx.compose.ui.draw/blur|blur@androidx.compose.ui.Modifier(androidx.compose.ui.graphics.blur.BlurRadiusSpec;androidx.compose.ui.draw.BlurredEdgeTreatment;kotlin.Float){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/blur(androidx.compose.ui.unit/Dp, androidx.compose.ui.draw/BlurredEdgeTreatment = ...): androidx.compose.ui/Modifier // androidx.compose.ui.draw/blur|blur@androidx.compose.ui.Modifier(androidx.compose.ui.unit.Dp;androidx.compose.ui.draw.BlurredEdgeTreatment){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/blur(androidx.compose.ui.unit/Dp, androidx.compose.ui.unit/Dp, androidx.compose.ui.draw/BlurredEdgeTreatment = ...): androidx.compose.ui/Modifier // androidx.compose.ui.draw/blur|blur@androidx.compose.ui.Modifier(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.draw.BlurredEdgeTreatment){}[0]
+final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/blur(kotlin/Function1<androidx.compose.ui.draw/BlurScope, kotlin/Unit>): androidx.compose.ui/Modifier // androidx.compose.ui.draw/blur|blur@androidx.compose.ui.Modifier(kotlin.Function1<androidx.compose.ui.draw.BlurScope,kotlin.Unit>){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/clip(androidx.compose.ui.graphics/Shape): androidx.compose.ui/Modifier // androidx.compose.ui.draw/clip|clip@androidx.compose.ui.Modifier(androidx.compose.ui.graphics.Shape){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/clipToBounds(): androidx.compose.ui/Modifier // androidx.compose.ui.draw/clipToBounds|clipToBounds@androidx.compose.ui.Modifier(){}[0]
 final fun (androidx.compose.ui/Modifier).androidx.compose.ui.draw/drawBehind(kotlin/Function1<androidx.compose.ui.graphics.drawscope/DrawScope, kotlin/Unit>): androidx.compose.ui/Modifier // androidx.compose.ui.draw/drawBehind|drawBehind@androidx.compose.ui.Modifier(kotlin.Function1<androidx.compose.ui.graphics.drawscope.DrawScope,kotlin.Unit>){}[0]
@@ -5390,7 +5447,6 @@ final fun androidx.compose.ui.graphics.vector/rememberVectorPainter(androidx.com
 final fun androidx.compose.ui.graphics.vector/rememberVectorPainter(androidx.compose.ui.unit/Dp, androidx.compose.ui.unit/Dp, kotlin/Float, kotlin/Float, kotlin/String?, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/BlendMode?, kotlin/Function4<kotlin/Float, kotlin/Float, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.ui.graphics.vector/VectorPainter // androidx.compose.ui.graphics.vector/rememberVectorPainter|rememberVectorPainter(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.Float;kotlin.String?;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.BlendMode?;kotlin.Function4<kotlin.Float,kotlin.Float,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun androidx.compose.ui.graphics/GraphicsLayerScope(): androidx.compose.ui.graphics/GraphicsLayerScope // androidx.compose.ui.graphics/GraphicsLayerScope|GraphicsLayerScope(){}[0]
 final fun androidx.compose.ui.graphics/TransformOrigin(kotlin/Float, kotlin/Float): androidx.compose.ui.graphics/TransformOrigin // androidx.compose.ui.graphics/TransformOrigin|TransformOrigin(kotlin.Float;kotlin.Float){}[0]
-final fun androidx.compose.ui.graphics/androidx_compose_ui_graphics_MeshGradientPainter$stableprop_getter(): kotlin/Int // androidx.compose.ui.graphics/androidx_compose_ui_graphics_MeshGradientPainter$stableprop_getter|androidx_compose_ui_graphics_MeshGradientPainter$stableprop_getter(){}[0]
 final fun androidx.compose.ui.graphics/rememberGraphicsLayer(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui.graphics.layer/GraphicsLayer // androidx.compose.ui.graphics/rememberGraphicsLayer|rememberGraphicsLayer(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun androidx.compose.ui.input.indirect/androidx_compose_ui_input_indirect_IndirectPointerInputChange$stableprop_getter(): kotlin/Int // androidx.compose.ui.input.indirect/androidx_compose_ui_input_indirect_IndirectPointerInputChange$stableprop_getter|androidx_compose_ui_input_indirect_IndirectPointerInputChange$stableprop_getter(){}[0]
 final fun androidx.compose.ui.input.key/KeyEvent(androidx.compose.ui.input.key/Key, androidx.compose.ui.input.key/KeyEventType, kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Any? = ...): androidx.compose.ui.input.key/KeyEvent // androidx.compose.ui.input.key/KeyEvent|KeyEvent(androidx.compose.ui.input.key.Key;androidx.compose.ui.input.key.KeyEventType;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Any?){}[0]
@@ -5462,7 +5518,6 @@ final fun androidx.compose.ui.platform/androidx_compose_ui_platform_FrameRecompo
 final fun androidx.compose.ui.platform/androidx_compose_ui_platform_InspectableModifier$stableprop_getter(): kotlin/Int // androidx.compose.ui.platform/androidx_compose_ui_platform_InspectableModifier$stableprop_getter|androidx_compose_ui_platform_InspectableModifier$stableprop_getter(){}[0]
 final fun androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorInfo$stableprop_getter(): kotlin/Int // androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorInfo$stableprop_getter|androidx_compose_ui_platform_InspectorInfo$stableprop_getter(){}[0]
 final fun androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorValueInfo$stableprop_getter(): kotlin/Int // androidx.compose.ui.platform/androidx_compose_ui_platform_InspectorValueInfo$stableprop_getter|androidx_compose_ui_platform_InspectorValueInfo$stableprop_getter(){}[0]
-final fun androidx.compose.ui.platform/androidx_compose_ui_platform_PlatformWindowInsetsProviderNode$stableprop_getter(): kotlin/Int // androidx.compose.ui.platform/androidx_compose_ui_platform_PlatformWindowInsetsProviderNode$stableprop_getter|androidx_compose_ui_platform_PlatformWindowInsetsProviderNode$stableprop_getter(){}[0]
 final fun androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElement$stableprop_getter(): kotlin/Int // androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElement$stableprop_getter|androidx_compose_ui_platform_ValueElement$stableprop_getter(){}[0]
 final fun androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElementSequence$stableprop_getter(): kotlin/Int // androidx.compose.ui.platform/androidx_compose_ui_platform_ValueElementSequence$stableprop_getter|androidx_compose_ui_platform_ValueElementSequence$stableprop_getter(){}[0]
 final fun androidx.compose.ui.platform/findComposeDefaultViewModelStoreOwner(androidx.compose.runtime/Composer?, kotlin/Int): androidx.lifecycle/ViewModelStoreOwner? // androidx.compose.ui.platform/findComposeDefaultViewModelStoreOwner|findComposeDefaultViewModelStoreOwner(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
@@ -5514,6 +5569,8 @@ final fun androidx.compose.ui/androidx_compose_ui_BiasAlignment_Vertical$stablep
 final fun androidx.compose.ui/androidx_compose_ui_CombinedModifier$stableprop_getter(): kotlin/Int // androidx.compose.ui/androidx_compose_ui_CombinedModifier$stableprop_getter|androidx_compose_ui_CombinedModifier$stableprop_getter(){}[0]
 final fun androidx.compose.ui/androidx_compose_ui_ComposeUiFlags$stableprop_getter(): kotlin/Int // androidx.compose.ui/androidx_compose_ui_ComposeUiFlags$stableprop_getter|androidx_compose_ui_ComposeUiFlags$stableprop_getter(){}[0]
 final fun androidx.compose.ui/androidx_compose_ui_Modifier_Node$stableprop_getter(): kotlin/Int // androidx.compose.ui/androidx_compose_ui_Modifier_Node$stableprop_getter|androidx_compose_ui_Modifier_Node$stableprop_getter(){}[0]
+final fun androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowFold$stableprop_getter(): kotlin/Int // androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowFold$stableprop_getter|androidx_compose_ui_UiMediaScope_WindowFold$stableprop_getter(){}[0]
+final fun androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowPosture$stableprop_getter(): kotlin/Int // androidx.compose.ui/androidx_compose_ui_UiMediaScope_WindowPosture$stableprop_getter|androidx_compose_ui_UiMediaScope_WindowPosture$stableprop_getter(){}[0]
 final fun androidx.compose.ui/isUiSystemInDarkTheme(androidx.compose.runtime/Composer?, kotlin/Int): kotlin/Boolean // androidx.compose.ui/isUiSystemInDarkTheme|isUiSystemInDarkTheme(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.compose.sdl.node/com_compose_sdl_node_ComposeRootHost$stableprop_getter(): kotlin/Int // com.compose.sdl.node/com_compose_sdl_node_ComposeRootHost$stableprop_getter|com_compose_sdl_node_ComposeRootHost$stableprop_getter(){}[0]
 final fun com.compose.sdl.text.input/com_compose_sdl_text_input_ImeBridge$stableprop_getter(): kotlin/Int // com.compose.sdl.text.input/com_compose_sdl_text_input_ImeBridge$stableprop_getter|com_compose_sdl_text_input_ImeBridge$stableprop_getter(){}[0]
@@ -5546,9 +5603,9 @@ final fun com.compose.sdl/com_compose_sdl_GpuMode_Metal$stableprop_getter(): kot
 final fun com.compose.sdl/com_compose_sdl_GpuMode_OpenGL$stableprop_getter(): kotlin/Int // com.compose.sdl/com_compose_sdl_GpuMode_OpenGL$stableprop_getter|com_compose_sdl_GpuMode_OpenGL$stableprop_getter(){}[0]
 final fun com.compose.sdl/com_compose_sdl_RawSdlHandles$stableprop_getter(): kotlin/Int // com.compose.sdl/com_compose_sdl_RawSdlHandles$stableprop_getter|com_compose_sdl_RawSdlHandles$stableprop_getter(){}[0]
 final fun com.compose.sdl/com_compose_sdl_Sdl3Backend$stableprop_getter(): kotlin/Int // com.compose.sdl/com_compose_sdl_Sdl3Backend$stableprop_getter|com_compose_sdl_Sdl3Backend$stableprop_getter(){}[0]
-final fun com.compose.sdl/com_compose_sdl_TextLayoutConfig$stableprop_getter(): kotlin/Int // com.compose.sdl/com_compose_sdl_TextLayoutConfig$stableprop_getter|com_compose_sdl_TextLayoutConfig$stableprop_getter(){}[0]
 final fun com.compose.sdl/createRenderBackend(com.compose.sdl/Sdl3Backend, com.compose.sdl/GpuMode): com.compose.sdl/RenderBackend? // com.compose.sdl/createRenderBackend|createRenderBackend(com.compose.sdl.Sdl3Backend;com.compose.sdl.GpuMode){}[0]
 final fun com.compose.sdl/ensureImageDecoder() // com.compose.sdl/ensureImageDecoder|ensureImageDecoder(){}[0]
+final fun com.compose.sdl/ensureSkikoImplementation() // com.compose.sdl/ensureSkikoImplementation|ensureSkikoImplementation(){}[0]
 final fun com.compose.sdl/fileManagerName(): kotlin/String // com.compose.sdl/fileManagerName|fileManagerName(){}[0]
 final fun com.compose.sdl/hasComposeResource(kotlin/String): kotlin/Boolean // com.compose.sdl/hasComposeResource|hasComposeResource(kotlin.String){}[0]
 final fun com.compose.sdl/injectKey(kotlin/Int, kotlin/Boolean) // com.compose.sdl/injectKey|injectKey(kotlin.Int;kotlin.Boolean){}[0]
@@ -5571,6 +5628,7 @@ final inline fun (androidx.compose.ui.layout/ScaleFactor).androidx.compose.ui.la
 final inline fun (androidx.compose.ui/Modifier).androidx.compose.ui.platform/inspectable(noinline kotlin/Function1<androidx.compose.ui.platform/InspectorInfo, kotlin/Unit>, kotlin/Function1<androidx.compose.ui/Modifier, androidx.compose.ui/Modifier>): androidx.compose.ui/Modifier // androidx.compose.ui.platform/inspectable|inspectable@androidx.compose.ui.Modifier(kotlin.Function1<androidx.compose.ui.platform.InspectorInfo,kotlin.Unit>;kotlin.Function1<androidx.compose.ui.Modifier,androidx.compose.ui.Modifier>){}[0]
 final inline fun <#A: kotlin/Any?> (androidx.compose.runtime/CompositionLocalAccessorScope).androidx.compose.ui/mediaQuery(kotlin/Function1<androidx.compose.ui/UiMediaScope, #A>): #A // androidx.compose.ui/mediaQuery|mediaQuery@androidx.compose.runtime.CompositionLocalAccessorScope(kotlin.Function1<androidx.compose.ui.UiMediaScope,0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> (androidx.compose.ui.node/CompositionLocalConsumerModifierNode).androidx.compose.ui/mediaQuery(kotlin/Function1<androidx.compose.ui/UiMediaScope, #A>): #A // androidx.compose.ui/mediaQuery|mediaQuery@androidx.compose.ui.node.CompositionLocalConsumerModifierNode(kotlin.Function1<androidx.compose.ui.UiMediaScope,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> androidx.compose.ui.platform/synchronized(androidx.compose.ui.platform/SynchronizedObject, kotlin/Function0<#A>): #A // androidx.compose.ui.platform/synchronized|synchronized(androidx.compose.ui.platform.SynchronizedObject;kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> androidx.compose.ui/mediaQuery(kotlin/Function1<androidx.compose.ui/UiMediaScope, #A>, androidx.compose.runtime/Composer?, kotlin/Int): #A // androidx.compose.ui/mediaQuery|mediaQuery(kotlin.Function1<androidx.compose.ui.UiMediaScope,0:0>;androidx.compose.runtime.Composer?;kotlin.Int){0§<kotlin.Any?>}[0]
 final inline fun androidx.compose.ui.graphics.vector/PathData(kotlin/Function1<androidx.compose.ui.graphics.vector/PathBuilder, kotlin/Unit>): kotlin.collections/List<androidx.compose.ui.graphics.vector/PathNode> // androidx.compose.ui.graphics.vector/PathData|PathData(kotlin.Function1<androidx.compose.ui.graphics.vector.PathBuilder,kotlin.Unit>){}[0]
 final inline fun androidx.compose.ui.layout/Layout(androidx.compose.ui/Modifier?, androidx.compose.ui.layout/MeasurePolicy, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // androidx.compose.ui.layout/Layout|Layout(androidx.compose.ui.Modifier?;androidx.compose.ui.layout.MeasurePolicy;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]

@@ -8,7 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -16,27 +16,21 @@ import androidx.compose.ui.unit.dp
 // MARK: IconFontIcon - codepoint-based Icon rendered via a text glyph
 // ==================
 
-/** Renders a single Unicode codepoint from a named IconFont (Material Symbols /
-   any glyph font registered via IconFont.registerIcon) at the given size.
+/** Renders a single Unicode codepoint from an icon [fontFamily] (Material Symbols or
+   any glyph font, loaded through upstream's `Font(identity, data, variationSettings)`)
+   at the given size.
 
-   Lived in `androidx.compose.material.Icon` until :material was retired. Moved
-   here (project-specific package) because it's a project-only extension -
-   upstream Compose Icon takes only Painter / ImageVector, never a codepoint,
-   and the icon-font pipeline is a project stand-in for icon-font Compose
-   Multiplatform never shipped.
-
-   The four Material Symbols variable-font axes (fill / weight / grade /
-   opticalSize) come in via `fontVariationSettings`; use `MaterialIconAxes(…)`
-   to build the list. Skia honours the axes. */
+   A project-only extension: upstream Compose Icon takes only Painter / ImageVector,
+   never a codepoint. Variable-font axes (Material Symbols fill / weight / grade /
+   opticalSize) are part of the family's Font variationSettings. */
 @Composable
 fun IconFontIcon(
 	codepoint: Int,
-	fontFamily: String,
+	fontFamily: FontFamily,
 	contentDescription: String?,
 	modifier: Modifier = Modifier,
 	tint: Color = IconDefaults.LocalContentColor,
 	size: Dp = IconDefaults.DefaultIconSize,
-	fontVariationSettings: List<FontVariation.Setting>? = null,
 ) {
 	// CENTER the glyph in the icon box. The glyph's natural text box is TALLER than
 	// `size` - its height is the font's ascent+descent, and Material Symbols' em box
@@ -58,7 +52,6 @@ fun IconFontIcon(
 			// Dp → sp through the density, so the glyph keeps matching the dp box when
 			// LocalDensity carries a fontScale.
 			fontSize = with(LocalDensity.current) { size.toSp() },
-			fontVariationSettings = fontVariationSettings,
 		)
 	}
 }

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.compose.sdl.icons.IconFontIcon
+import com.compose.sdl.icons.material.symbols.fontFamily
 import com.compose.sdl.icons.MaterialSymbols
 import com.compose.sdl.icons.material.symbols.MaterialSymbolsOutlined
 import androidx.compose.foundation.HorizontalScrollbar
@@ -138,16 +139,17 @@ internal fun FoundationExtraScreen() {
 		}
 
 		Section("IconFontIcon / IconText", "The project glyph primitives Material Symbols builds on") {
-			Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+			val vFamily = remember { MaterialSymbolsOutlined.fontFamily() }
+			if (vFamily != null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
 				IconFontIcon(
 					codepoint = MaterialSymbols.Home,
-					fontFamily = MaterialSymbolsOutlined.Family,
+					fontFamily = vFamily,
 					contentDescription = "home",
 					tint = MaterialTheme.colorScheme.primary,
 				)
 				IconText(
 					text = "",  // Home codepoint, drawn straight through IconText
-					fontFamily = MaterialSymbolsOutlined.Family,
+					fontFamily = vFamily,
 					color = MaterialTheme.colorScheme.tertiary,
 					fontSize = 24.sp,
 				)

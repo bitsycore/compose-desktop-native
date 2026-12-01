@@ -35,6 +35,7 @@ val kAreaGroups = mapOf(
     ":compose:ui:ui" to "com.bitsycore.compose.ui",
     ":compose:ui:ui-graphics" to "com.bitsycore.compose.ui",
     ":compose:ui:ui-text" to "com.bitsycore.compose.ui",
+    ":compose:ui:ui-skiko" to "com.bitsycore.compose.ui",
     ":compose:ui:ui-unit" to "com.bitsycore.compose.ui",
     ":compose:ui:ui-geometry" to "com.bitsycore.compose.ui",
     ":compose:ui:ui-util" to "com.bitsycore.compose.ui",
@@ -46,6 +47,7 @@ val kAreaGroups = mapOf(
     ":compose:animation:animation-core" to "com.bitsycore.compose.animation",
     ":compose:animation:animation-graphics" to "com.bitsycore.compose.animation",
     ":compose:material3:material3" to "com.bitsycore.compose.material3",
+    ":compose:material3:material3-ripple" to "com.bitsycore.compose.material3",
     ":compose:material3:adaptive:adaptive" to "com.bitsycore.compose.material3.adaptive",
     ":compose:material3:adaptive:adaptive-layout" to "com.bitsycore.compose.material3.adaptive",
     ":compose:material3:adaptive:adaptive-navigation" to "com.bitsycore.compose.material3.adaptive",
@@ -97,12 +99,12 @@ val kAppModules = setOf(":demo", ":apidemo")
 val kPublishedLibs = setOf(
     ":sdl:sdl-core",
     ":compose:ui:ui", ":compose:ui:ui-util", ":compose:ui:ui-geometry",
-    ":compose:ui:ui-graphics", ":compose:ui:ui-text",
+    ":compose:ui:ui-graphics", ":compose:ui:ui-text", ":compose:ui:ui-skiko",
     ":compose:ui:ui-unit", ":compose:ui:ui-backhandler", ":compose:ui:ui-tooling-preview",
     ":compose:animation:animation-core", ":compose:animation:animation",
     ":compose:animation:animation-graphics",
     ":compose:foundation:foundation", ":compose:foundation:foundation-layout",
-    ":compose:material3:material3", ":compose:material:material-ripple",
+    ":compose:material3:material3", ":compose:material3:material3-ripple", ":compose:material:material-ripple",
     ":compose:material3:adaptive:adaptive", ":compose:material3:adaptive:adaptive-layout", ":compose:material3:adaptive:adaptive-navigation", ":compose:material3:adaptive:adaptive-navigation3",
     // :utils:material-symbols is deliberately NOT published - an in-repo utility
     // until it is a polished, general-purpose API.
@@ -220,6 +222,7 @@ allprojects {
                 // them under the granular-metadata visibility rule.
                 substitute(module("org.jetbrains.compose.ui:ui-graphics")).using(project(":compose:ui:ui-graphics"))
                 substitute(module("org.jetbrains.compose.ui:ui-text")).using(project(":compose:ui:ui-text"))
+                substitute(module("org.jetbrains.compose.ui:ui-skiko")).using(project(":compose:ui:ui-skiko"))
                 substitute(module("org.jetbrains.compose.ui:ui-unit")).using(project(":compose:ui:ui-unit"))
                 substitute(module("org.jetbrains.compose.ui:ui-geometry")).using(project(":compose:ui:ui-geometry"))
                 substitute(module("org.jetbrains.compose.ui:ui-util")).using(project(":compose:ui:ui-util"))
@@ -229,6 +232,7 @@ allprojects {
                 substitute(module("org.jetbrains.compose.animation:animation")).using(project(":compose:animation:animation"))
                 substitute(module("org.jetbrains.compose.animation:animation-core")).using(project(":compose:animation:animation-core"))
                 substitute(module("org.jetbrains.compose.material3:material3")).using(project(":compose:material3:material3"))
+                substitute(module("org.jetbrains.compose.material3:material3-ripple")).using(project(":compose:material3:material3-ripple"))
                 // material3-adaptive: upstream publishes ios + macosArm64 only - no
                 // linux, no mingw (issues/4). Vendored as :compose:material3:adaptive:*.
                 substitute(module("org.jetbrains.compose.material3.adaptive:adaptive")).using(project(":compose:material3:adaptive:adaptive"))

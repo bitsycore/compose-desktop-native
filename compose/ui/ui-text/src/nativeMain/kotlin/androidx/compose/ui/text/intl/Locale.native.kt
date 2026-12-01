@@ -18,9 +18,7 @@ import androidx.compose.runtime.Immutable
  * com.compose.sdl.text.systemPreferredLocaleTags), which is what keys Material
  * 3 string translation selection; it falls back to en-US before SDL init.
  *
- * If/when proper RTL detection is needed, plug a `Locale.isRtl()` actual
- * (which is a separate expect on skikoMain - we leave that one
- * deferred since we don't render RTL text yet either).
+ * `Locale.isRtl()` lives next to the platform delegate (PlatformLocale.native.kt).
  */
 @Immutable
 actual class Locale actual constructor(languageTag: String) {

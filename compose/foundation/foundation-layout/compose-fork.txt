@@ -10,8 +10,6 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/foundation/layout/Column.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/Column.kt
 #     | commonMain/kotlin/androidx/compose/foundation/layout/ComposeFoundationLayoutFlags.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/ComposeFoundationLayoutFlags.kt
 #     | commonMain/kotlin/androidx/compose/foundation/layout/ContextualFlowLayout.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/ContextualFlowLayout.kt
-#     | commonMain/kotlin/androidx/compose/foundation/layout/ExperimentalFlexBoxApi.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/ExperimentalFlexBoxApi.kt
-#     | commonMain/kotlin/androidx/compose/foundation/layout/ExperimentalGridApi.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/ExperimentalGridApi.kt
 #     | commonMain/kotlin/androidx/compose/foundation/layout/ExperimentalLayoutApi.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/ExperimentalLayoutApi.kt
 #     | commonMain/kotlin/androidx/compose/foundation/layout/FlexBox.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/FlexBox.kt
 #     | commonMain/kotlin/androidx/compose/foundation/layout/FlowLayout.kt -> src/vendor/common/kotlin/androidx/compose/foundation/layout/FlowLayout.kt
@@ -46,6 +44,10 @@ skikoMain/kotlin/ -> src/vendor/native/kotlin/
 #     | androidMain/kotlin/androidx/compose/foundation/layout/WindowInsets.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/layout/WindowInsets.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/layout/WindowInsetsConnection.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/layout/WindowInsetsConnection.android.kt
 #     | androidMain/kotlin/androidx/compose/foundation/layout/WindowInsetsPadding.android.kt -> src/vendor/android/kotlin/androidx/compose/foundation/layout/WindowInsetsPadding.android.kt
+#   commonStubsMain (3)
+#     | commonStubsMain/kotlin/androidx/compose/foundation/layout/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/layout/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/layout/WindowInsets.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/layout/WindowInsets.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/foundation/layout/WindowInsetsPadding.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/foundation/layout/WindowInsetsPadding.commonStubs.kt
 #   jvmAndAndroidMain (1)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/foundation/layout/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/foundation/layout/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

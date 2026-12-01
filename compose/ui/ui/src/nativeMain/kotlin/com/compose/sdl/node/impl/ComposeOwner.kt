@@ -191,6 +191,12 @@ internal class ComposeOwner(
 	override val sharedDrawScope: LayoutNodeDrawScope = LayoutNodeDrawScope()
 	override val snapshotObserver: OwnerSnapshotObserver = OwnerSnapshotObserver { it() }
 	override val rectManager: RectManager = RectManager()
+	// Mirrors upstream's skiko default (PlatformContext.skiko.kt DefaultTaskDispatchers).
+	override val taskDispatchers: androidx.compose.ui.platform.TaskDispatchers =
+		object : androidx.compose.ui.platform.TaskDispatchers {
+			override val Default = kotlinx.coroutines.Dispatchers.Default
+			override val IO = kotlinx.coroutines.Dispatchers.Default
+		}
 
 	override fun createLayer(
 		drawBlock: (canvas: Canvas, parentLayer: GraphicsLayer?) -> Unit,

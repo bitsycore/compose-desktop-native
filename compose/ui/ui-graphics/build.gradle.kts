@@ -1,8 +1,8 @@
 // :ui-graphics - androidx.compose.ui.graphics.* split out of :ui (upstream layout).
-// Canvas / Paint / Path / Brush / Color / ImageBitmap / Shader / GraphicsLayer +
-// the Skia actuals (SkiaBackedCanvas, SkiaImageCache, …). SDL-free - image bytes
-// come through the composeResourceReader seam, so it depends only on skiko +
-// the low ui primitives, NOT on :sdl-core.
+// Canvas / Paint / Path / Brush / Color / ImageBitmap / Shader / GraphicsLayer.
+// Since 1.13 the Skia implementation (SkiaBackedCanvas, GraphicsContext, image
+// cache, …) is in :ui-skiko, as upstream; the remaining skikoRenderer sets hold
+// upstream's few Skia-typed ui-graphics helpers. SDL-free, NOT on :sdl-core.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)

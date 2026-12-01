@@ -7,6 +7,7 @@ commonMain/kotlin/ -> src/vendor/common/kotlin/
 #     | commonMain/kotlin/androidx/compose/animation/AnimatedVisibility.kt -> src/vendor/common/kotlin/androidx/compose/animation/AnimatedVisibility.kt
 #     | commonMain/kotlin/androidx/compose/animation/AnimationModifier.kt -> src/vendor/common/kotlin/androidx/compose/animation/AnimationModifier.kt
 #     | commonMain/kotlin/androidx/compose/animation/BoundsAnimation.kt -> src/vendor/common/kotlin/androidx/compose/animation/BoundsAnimation.kt
+#     | commonMain/kotlin/androidx/compose/animation/CapturedAnimatedVisibility.kt -> src/vendor/common/kotlin/androidx/compose/animation/CapturedAnimatedVisibility.kt
 #     | commonMain/kotlin/androidx/compose/animation/ColorVectorConverter.kt -> src/vendor/common/kotlin/androidx/compose/animation/ColorVectorConverter.kt
 #     | commonMain/kotlin/androidx/compose/animation/CompositionLocals.kt -> src/vendor/common/kotlin/androidx/compose/animation/CompositionLocals.kt
 #     | commonMain/kotlin/androidx/compose/animation/Crossfade.kt -> src/vendor/common/kotlin/androidx/compose/animation/Crossfade.kt
@@ -41,6 +42,10 @@ nonJvmMain/kotlin/ -> src/vendor/native/kotlin/
 #   androidMain (2)
 #     | androidMain/kotlin/androidx/compose/animation/AndroidActualDefaultDecayAnimationSpec.android.kt -> src/vendor/android/kotlin/androidx/compose/animation/AndroidActualDefaultDecayAnimationSpec.android.kt
 #     | androidMain/kotlin/androidx/compose/animation/SplineBasedFloatDecayAnimationSpec.android.kt -> src/vendor/android/kotlin/androidx/compose/animation/SplineBasedFloatDecayAnimationSpec.android.kt
+#   commonStubsMain (3)
+#     | commonStubsMain/kotlin/androidx/compose/animation/DefaultDecayAnimationSpec.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/animation/DefaultDecayAnimationSpec.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/animation/NotImplemented.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/animation/NotImplemented.commonStubs.kt
+#     | commonStubsMain/kotlin/androidx/compose/animation/SplineBasedDecayAnimationSpec.commonStubs.kt -> src/vendor/commonStubs/kotlin/androidx/compose/animation/SplineBasedDecayAnimationSpec.commonStubs.kt
 #   jvmAndAndroidMain (1)
 #     | jvmAndAndroidMain/kotlin/androidx/compose/animation/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt -> src/vendor/jvmAndAndroid/kotlin/androidx/compose/animation/internal/JvmDefaultWithCompatibility.jvmAndAndroid.kt
 # <<< ---- DIAGNOSTIC GAPS ---- >>>>

@@ -117,7 +117,8 @@ internal fun M3MiscScreen() {
 			var vRange by remember { mutableStateOf(0.2f..0.7f) }
 			RangeSlider(value = vRange, onValueChange = { vRange = it })
 			Box(modifier = Modifier.height(160.dp)) {
-				VerticalSlider(state = rememberSliderState(value = 0.4f))
+				val vVertical = rememberSliderState(value = 0.4f)
+				VerticalSlider(state = vVertical, onValueChange = { vVertical.value = it })
 			}
 		}
 
@@ -139,7 +140,7 @@ internal fun M3MiscScreen() {
 			// height (the screen's outer scroll column measures children with
 			// infinite max height, which scrollables reject).
 			Box(modifier = Modifier.width(120.dp).height(ScrollFieldDefaults.ScrollFieldHeight)) {
-				ScrollField(state = rememberScrollFieldState(itemCount = 10, index = 3))
+				ScrollField(state = rememberScrollFieldState(itemCount = 10, index = 3), contentDescription = "Value")
 			}
 		}
 

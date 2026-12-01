@@ -300,72 +300,76 @@ internal class WindowInstance(
 		}
 
 		vComposition.setContent {
-			CompositionLocalProvider(
-				// Read through the snapshot-backed property: a state swap re-provides it.
-				LocalWindowState provides windowState,
-				LocalComposeNativeWindow provides facade,
-				LocalPopupHost provides vPopupHost,
-				// Upstream vendored CompositionLocals.kt declares each of these as
-				// `staticCompositionLocalOf<T> { noLocalProvidedFor("…") }` - reading
-				// one without a Provider throws. Seed them all from the ComposeOwner.
-				androidx.compose.ui.platform.LocalDensity provides host.density,
-				androidx.compose.ui.platform.LocalLayoutDirection provides host.layoutDirection,
-				androidx.compose.ui.platform.LocalFocusManager provides host.focusManager,
-				androidx.compose.ui.platform.LocalGraphicsContext provides host.graphicsContext,
-				androidx.compose.ui.platform.LocalViewConfiguration provides host.viewConfiguration,
-				androidx.compose.ui.platform.LocalInputModeManager provides host.inputModeManager,
-				androidx.compose.ui.platform.LocalHapticFeedback provides host.hapticFeedback,
-				androidx.compose.ui.platform.LocalTextToolbar provides host.textToolbar,
-				androidx.compose.ui.platform.LocalWindowInfo provides host.windowInfo,
-				androidx.compose.ui.platform.LocalSoftwareKeyboardController provides host.softwareKeyboardController,
-				androidx.compose.ui.platform.LocalClipboard provides
-					androidx.compose.ui.platform.platformClipboard(),
-				androidx.compose.ui.platform.LocalFontFamilyResolver provides
-					com.compose.sdl.text.font.projectFontFamilyResolver,
-				androidx.compose.ui.platform.LocalUriHandler provides vUriHandler,
-				// Desktop windows have no system bars / notch / IME insets - the
-				// interface's all-zero defaults are exactly right.
-				androidx.compose.ui.platform.LocalPlatformWindowInsets provides
-					object : androidx.compose.ui.platform.PlatformWindowInsets {},
-				// The window's architecture-components owner backs all three arch
-				// locals, exactly like upstream desktop's window PlatformContext:
-				// - LocalLifecycleOwner: RESUMED for the window's whole life;
-				//   lifecycle-aware content (NavDisplay, rememberLifecycleOwner, …)
-				//   errors without it.
-				// - LocalViewModelStoreOwner: window-scoped ViewModels (google
-				//   lifecycle-viewmodel-compose's local is a plain composition
-				//   local; the JB HostDefault route doesn't exist in the google
-				//   artifacts this port ships).
-				// - LocalSavedStateRegistryOwner: SavedStateHandle / rememberSaveable
-				//   registry parent (nav3's ViewModelStoreNavEntryDecorator requires it).
-				androidx.lifecycle.compose.LocalLifecycleOwner provides architectureOwner,
-				androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner provides architectureOwner,
-				androidx.savedstate.compose.LocalSavedStateRegistryOwner provides architectureOwner,
-				// Runtime-level host defaults - this window's navigation-event
-				// owner (SearchBar / sheets back plumbing). The viewmodel store
-				// is provided through the plain LocalViewModelStoreOwner above
-				// instead: the google lifecycle artifacts this port ships have no
-				// HostDefault key for it (that mechanism is JB-variant-only).
-				androidx.compose.runtime.LocalHostDefaultProvider provides
-					remember {
-						object : androidx.compose.runtime.HostDefaultProvider {
-							@Suppress("UNCHECKED_CAST")
-							override fun <T> getHostDefault(key: androidx.compose.runtime.HostDefaultKey<T>): T = when (key) {
-								androidx.navigationevent.compose.NavigationEventDispatcherOwnerHostDefaultKey -> navigationEventOwner
-								else -> null
-							} as T
+			// Upstream's common locals first (LocalOwner and what derives from it); the
+			// window-specific locals below override them where the port differs.
+			host.ProvideOwnerLocals {
+				CompositionLocalProvider(
+					// Read through the snapshot-backed property: a state swap re-provides it.
+					LocalWindowState provides windowState,
+					LocalComposeNativeWindow provides facade,
+					LocalPopupHost provides vPopupHost,
+					// Upstream vendored CompositionLocals.kt declares each of these as
+					// `staticCompositionLocalOf<T> { noLocalProvidedFor("…") }` - reading
+					// one without a Provider throws. Seed them all from the ComposeOwner.
+					androidx.compose.ui.platform.LocalDensity provides host.density,
+					androidx.compose.ui.platform.LocalLayoutDirection provides host.layoutDirection,
+					androidx.compose.ui.platform.LocalFocusManager provides host.focusManager,
+					androidx.compose.ui.platform.LocalGraphicsContext provides host.graphicsContext,
+					androidx.compose.ui.platform.LocalViewConfiguration provides host.viewConfiguration,
+					androidx.compose.ui.platform.LocalInputModeManager provides host.inputModeManager,
+					androidx.compose.ui.platform.LocalHapticFeedback provides host.hapticFeedback,
+					androidx.compose.ui.platform.LocalTextToolbar provides host.textToolbar,
+					androidx.compose.ui.platform.LocalWindowInfo provides host.windowInfo,
+					androidx.compose.ui.platform.LocalSoftwareKeyboardController provides host.softwareKeyboardController,
+					androidx.compose.ui.platform.LocalClipboard provides
+						androidx.compose.ui.platform.platformClipboard(),
+					androidx.compose.ui.platform.LocalFontFamilyResolver provides
+						com.compose.sdl.text.font.projectFontFamilyResolver,
+					androidx.compose.ui.platform.LocalUriHandler provides vUriHandler,
+					// Desktop windows have no system bars / notch / IME insets - the
+					// interface's all-zero defaults are exactly right.
+					androidx.compose.ui.platform.LocalPlatformWindowInsets provides
+						object : androidx.compose.ui.platform.PlatformWindowInsets {},
+					// The window's architecture-components owner backs all three arch
+					// locals, exactly like upstream desktop's window PlatformContext:
+					// - LocalLifecycleOwner: RESUMED for the window's whole life;
+					//   lifecycle-aware content (NavDisplay, rememberLifecycleOwner, …)
+					//   errors without it.
+					// - LocalViewModelStoreOwner: window-scoped ViewModels (google
+					//   lifecycle-viewmodel-compose's local is a plain composition
+					//   local; the JB HostDefault route doesn't exist in the google
+					//   artifacts this port ships).
+					// - LocalSavedStateRegistryOwner: SavedStateHandle / rememberSaveable
+					//   registry parent (nav3's ViewModelStoreNavEntryDecorator requires it).
+					androidx.lifecycle.compose.LocalLifecycleOwner provides architectureOwner,
+					androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner provides architectureOwner,
+					androidx.savedstate.compose.LocalSavedStateRegistryOwner provides architectureOwner,
+					// Runtime-level host defaults - this window's navigation-event
+					// owner (SearchBar / sheets back plumbing). The viewmodel store
+					// is provided through the plain LocalViewModelStoreOwner above
+					// instead: the google lifecycle artifacts this port ships have no
+					// HostDefault key for it (that mechanism is JB-variant-only).
+					androidx.compose.runtime.LocalHostDefaultProvider provides
+						remember {
+							object : androidx.compose.runtime.HostDefaultProvider {
+								@Suppress("UNCHECKED_CAST")
+								override fun <T> getHostDefault(key: androidx.compose.runtime.HostDefaultKey<T>): T = when (key) {
+									androidx.navigationevent.compose.NavigationEventDispatcherOwnerHostDefaultKey -> navigationEventOwner
+									else -> null
+								} as T
+							}
+						},
+				) {
+					// Seed the :ui-internal LocalPointerIconService so Modifier.pointerHoverIcon
+					// drives the SDL cursor (the local + service type can't cross the module boundary).
+					host.ProvidePointerIconService {
+						Box(modifier = Modifier.fillMaxSize()) {
+							// Read through the holder so Window() recompositions with a
+							// new content lambda propagate into this composition.
+							val vContent = contentHolder()
+							with(vWindowScope) { vContent() }
+							PopupLayer(vPopupHost)
 						}
-					},
-			) {
-				// Seed the :ui-internal LocalPointerIconService so Modifier.pointerHoverIcon
-				// drives the SDL cursor (the local + service type can't cross the module boundary).
-				host.ProvidePointerIconService {
-					Box(modifier = Modifier.fillMaxSize()) {
-						// Read through the holder so Window() recompositions with a
-						// new content lambda propagate into this composition.
-						val vContent = contentHolder()
-						with(vWindowScope) { vContent() }
-						PopupLayer(vPopupHost)
 					}
 				}
 			}

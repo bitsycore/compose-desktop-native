@@ -27,6 +27,8 @@ kotlin {
 				api("org.jetbrains.compose.ui:ui:${libs.versions.compose.get()}")
 				api("org.jetbrains.compose.ui:ui-graphics:${libs.versions.compose.get()}")
 				api("org.jetbrains.compose.ui:ui-text:${libs.versions.compose.get()}")
+				// asComposeImageBitmap / skiaCanvas moved here from ui-graphics in 1.13.
+				api("org.jetbrains.compose.ui:ui-skiko:${libs.versions.compose.get()}")
 				api("org.jetbrains.compose.ui:ui-unit:${libs.versions.compose.get()}")
 				api("org.jetbrains.compose.ui:ui-geometry:${libs.versions.compose.get()}")
 				api("org.jetbrains.compose.ui:ui-util:${libs.versions.compose.get()}")

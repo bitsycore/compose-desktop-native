@@ -3,7 +3,6 @@ package com.compose.sdl.renderer.skia
 import androidx.compose.ui.geometry.Size
 import com.compose.sdl.res.ImageLoader
 import com.compose.sdl.res.ResourceKind
-import com.compose.sdl.text.TextRendererCapabilities
 import com.compose.sdl.*
 import androidx.compose.ui.graphics.asComposeCanvas
 import org.jetbrains.skia.Canvas
@@ -34,10 +33,6 @@ internal class SkiaRenderBackend(
     private var mCurrentCanvas: Canvas? = null
 
     init {
-        // skiko's paragraph engine always supports variable-font axes (Material
-        // Symbols FILL/wght/GRAD/opsz) - silence the icon capability warning.
-        TextRendererCapabilities.supportsFontVariations = true
-
         // Install the resource-bytes reader the Skia font/image actuals read
         // through, so ui-graphics/ui-text carry no dependency on the sdl3 cinterop.
         com.compose.sdl.res.composeResourceReader = ::loadComposeResourceBytes
@@ -49,6 +44,9 @@ internal class SkiaRenderBackend(
         // tolerates. Without this the first painterResource on a Skia build
         // dies with "Image decode failed" (issue #1).
         com.compose.sdl.ensureImageDecoder()
+        // Idempotent; also covers render backends created outside nativeComposeApp
+        // (upstream registers it per ComposeContainer too).
+        com.compose.sdl.ensureSkikoImplementation()
     }
 
     // B6.1: the Skia leg draws through upstream SkiaBackedCanvas; its port draw

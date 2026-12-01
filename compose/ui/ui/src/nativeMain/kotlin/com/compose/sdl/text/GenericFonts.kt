@@ -1,25 +1,31 @@
 package com.compose.sdl.text
 
-import com.compose.sdl.icons.IconFont
+import androidx.compose.ui.text.font.FontFamily
 import com.compose.sdl.loadComposeResourceBytes
 
 // ==================
-// MARK: Generic font families (FontFamily.Monospace / Serif / Cursive)
+// MARK: Bundled default fonts (FontFamily.Default / SansSerif / Monospace)
 // ==================
 
-/**
- * Registers the bundled fonts that back the generic FontFamily.* values, under the
- * "generic:<name>" keys that FontFamily.projectFontName() returns. Today only
- * Monospace has a bundled font (font/NotoSansMono.ttf, put in data.kres by the bridge
- * plugin's default-font bundling). When a generic isn't bundled the lookup misses and the
- * renderer resolves it to the OS font for that generic (SkiaFonts.resolveGeneric).
- *
- * Idempotent; called from ComposeWindow.installGlobals (data.kres is loadable by then).
- */
 private var mRegistered = false
 
+/**
+ * Registers the default fonts the bridge plugin bundles into data.kres with [BundledFonts]:
+ * `font/NotoSans.ttf` + `font/NotoSans-Italic.ttf` back SansSerif (so `FontFamily.Default`),
+ * `font/NotoSansMono.ttf` backs Monospace. A missing file leaves that family on the
+ * system font, as upstream.
+ *
+ * Idempotent; called from WindowInstance before the first composition (data.kres is
+ * loadable by then).
+ */
 fun registerGenericFonts() {
 	if (mRegistered) return
 	mRegistered = true
-	loadComposeResourceBytes("font/NotoSansMono.ttf")?.let { IconFont.register("generic:monospace", it) }
+	for ((vPath, vFamily) in listOf(
+		"font/NotoSans.ttf" to FontFamily.SansSerif,
+		"font/NotoSans-Italic.ttf" to FontFamily.SansSerif,
+		"font/NotoSansMono.ttf" to FontFamily.Monospace,
+	)) {
+		loadComposeResourceBytes(vPath)?.let { BundledFonts.register(vFamily, it) }
+	}
 }

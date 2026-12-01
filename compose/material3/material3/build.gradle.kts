@@ -34,6 +34,8 @@ kotlin {
 				api(project(":compose:foundation:foundation"))
 				api(project(":compose:animation:animation-core"))
 				api(project(":compose:material:material-ripple"))
+				// androidx.compose.material3.ripple.* (new upstream module in CMP 1.13.0).
+				implementation(project(":compose:material3:material3-ripple"))
 				// androidx.collection is used by material3 internals (MutableIntObjectMap, …).
 				// Already on the classpath via :ui's runtime; declare here for clarity.
 				implementation(libs.androidx.collection)

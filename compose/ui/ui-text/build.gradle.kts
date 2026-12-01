@@ -1,7 +1,7 @@
 // :ui-text - androidx.compose.ui.text.* split out of :ui (upstream layout).
-// AnnotatedString / TextStyle / Paragraph / FontFamily + the B6.3 skiko text
-// engine (SkiaParagraph / SkiaParagraphOps / SkiaFonts, IconFont). SDL-free -
-// depends on :ui-graphics (Canvas), skiko, and the low ui primitives.
+// AnnotatedString / TextStyle / Paragraph / FontFamily and the PlatformText seam.
+// Skiko-free since Compose Multiplatform 1.13.0: the paragraph engine and font
+// cache live in :ui-skiko (SkikoText), registered at app start. SDL-free too.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -31,34 +31,15 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.core)
             }
         }
+        // Upstream's nonAndroidMain declares `expect`s (PlatformFont, WeakReference, ...)
+        // that its nativeMain implements, so it needs its own level above nativeMain.
+        val nonAndroidMain = create("nonAndroidMain") {
+            dependsOn(commonMain.get())
+            kotlin.srcDir("src/vendor/nonAndroid/kotlin")
+        }
         nativeMain {
+            dependsOn(nonAndroidMain)
             kotlin.srcDir("src/vendor/native/kotlin")
-        }
-
-        val skikoRendererMain = create("skikoRendererMain") {
-            dependsOn(nativeMain.get())
-            kotlin.srcDir("src/vendor/skikoRenderer/kotlin")
-            dependencies {
-                implementation(libs.skiko)
-            }
-        }
-        val skikoRendererMacosMain = create("skikoRendererMacosMain") { dependsOn(skikoRendererMain) }
-        val skikoRendererLinuxMain = create("skikoRendererLinuxMain") { dependsOn(skikoRendererMain) }
-        get("macosArm64Main").dependsOn(skikoRendererMacosMain)
-        get("linuxX64Main").dependsOn(skikoRendererLinuxMain)
-        get("linuxArm64Main").dependsOn(skikoRendererLinuxMain)
-
-        if (vHostSupportsMingw) {
-            val skikoRendererMingwSharedMain = create("skikoRendererMingwSharedMain") {
-                dependsOn(nativeMain.get())
-                kotlin.srcDir("src/skikoRendererMain/kotlin")
-                kotlin.srcDir("src/vendor/skikoRenderer/kotlin")
-                dependencies {
-                    implementation("com.bitsycore.skiko:skiko:${providers.gradleProperty("skikoMingwVersion").getOrElse(libs.versions.skikoMingw.get())}")
-                }
-            }
-            val skikoRendererMingwMain = create("skikoRendererMingwMain") { dependsOn(skikoRendererMingwSharedMain) }
-            get("mingwX64Main").dependsOn(skikoRendererMingwMain)
         }
     }
 

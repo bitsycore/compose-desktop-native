@@ -84,7 +84,7 @@ internal fun WidgetsScreen() {
         Section("VerticalSlider", "The vertical orientation - drag the thumb up/down.") {
             val vState = rememberSliderState(value = 0.4f)
             Box(modifier = Modifier.height(160.dp)) {
-                VerticalSlider(state = vState)
+                VerticalSlider(state = vState, onValueChange = { vState.value = it })
             }
             Text("Value: ${(vState.value * 100).toInt()}%", fontSize = 14.sp)
         }

@@ -87,6 +87,47 @@ internal fun runParagraphTest() {
     }
 }
 
+/** --linemetricstest: per-line geometry of a 3-line paragraph at two sizes. The line boxes
+   must tile the paragraph (top(0)=0, bottom(i)=top(i+1), bottom(last)=height) and the caret
+   must span its line. Guards the skiko fork's extern-C `Paragraph.lineMetrics` decode, which
+   once returned constant ascent/descent and broke carets + selection on Windows. */
+internal fun runLineMetricsTest() {
+    nativeComposeWindow(
+        title = "linemetricstest",
+        width = 400,
+        height = 200,
+        onFrame = { _, frameIndex ->
+            if (frameIndex == 10) {
+                var vPass = true
+                for (vSize in listOf(14, 48)) {
+                    val vP = androidx.compose.ui.text.Paragraph(
+                        text = "First line\nSecond line\nThird line",
+                        style = androidx.compose.ui.text.TextStyle(fontSize = vSize.sp),
+                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = 2000),
+                        density = androidx.compose.ui.unit.Density(1f),
+                        fontFamilyResolver = androidx.compose.ui.text.font.createFontFamilyResolver(),
+                    )
+                    val vTops = (0 until vP.lineCount).map { vP.getLineTop(it) }
+                    val vBottoms = (0 until vP.lineCount).map { vP.getLineBottom(it) }
+                    val vCaret = vP.getCursorRect(vP.getLineStart(1) + 2)
+                    println("linemetricstest: size=$vSize lines=${vP.lineCount} h=${vP.height} tops=$vTops bottoms=$vBottoms caret=${vCaret.top}..${vCaret.bottom}")
+                    fun near(inA: Float, inB: Float) = kotlin.math.abs(inA - inB) <= 1.5f
+                    val vOk = vP.lineCount == 3 &&
+                        near(vTops[0], 0f) &&
+                        near(vBottoms[0], vTops[1]) && near(vBottoms[1], vTops[2]) &&
+                        near(vBottoms[2], vP.height) &&
+                        near(vCaret.top, vTops[1]) && near(vCaret.bottom, vBottoms[1])
+                    if (!vOk) vPass = false
+                }
+                println(if (vPass) "linemetricstest: PASS (line boxes tile, caret spans its line)" else "linemetricstest: FAIL")
+                false
+            } else true
+        },
+    ) {
+        Box(modifier = Modifier.fillMaxSize()) {}
+    }
+}
+
 /** Prints paragraph metrics (single-line cell, lineHeight-styled single + triple line,
    first baseline) for a font-size sweep at density 1 - the native half of the
    metrics-alignment probe. Mirror of MainJvm's `--metrics`; both must print the same

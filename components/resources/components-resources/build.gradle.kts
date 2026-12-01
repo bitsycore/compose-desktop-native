@@ -2,8 +2,8 @@
 // (org.jetbrains.compose.components:components-resources), vendored because the
 // Maven artifact ships no mingwX64/linux klibs. Public API is byte-for-byte
 // upstream (painterResource / stringResource / Font / qualifiers / Res codegen
-// compatibility); the platform actuals are this port's: data.kres reading,
-// image decode via :ui's Skia decoder, SDL locale/theme environment. Apps' JVM
+// compatibility); the platform layer is this port's (data.kres reading, SDL
+// locale/theme environment), the Font / Image / SVG actuals are upstream's skiko ones. Apps' JVM
 // targets keep using the official Maven artifact - this module is native-only.
 
 plugins {
@@ -32,13 +32,36 @@ kotlin {
 				implementation(libs.kotlinx.coroutines.core)
 			}
 		}
+		// Upstream's blockingMain declares `expect`s (runResourceBlocking) that its
+		// nativeMain implements, so it needs its own level above nativeMain.
+		val blockingMain = create("blockingMain") {
+			dependsOn(commonMain.get())
+			kotlin.srcDir("src/vendor/blocking/kotlin")
+		}
 		nativeMain {
+			dependsOn(blockingMain)
 			kotlin.srcDir("src/vendor/native/kotlin")
-			// src/nativeMain/kotlin also holds the Font / Image resource actuals -
-			// pure project code that delegates to the project font registry
-			// (IconFont / NamedFont) and the :ui-graphics Skia decoder
-			// (decodeEncodedImageBitmap). Skiko-free, so a single native set covers
-			// every target.
+		}
+
+		// Upstream's skikoMain Font / Image / SVG actuals use org.jetbrains.skia and
+		// :ui-skiko's skiko-side API, so they compile on TWO PARALLEL branches over the
+		// same directory - official skiko for macOS/Linux, the bitsycore fork for
+		// mingwX64 - like :ui-skiko and coil (a shared nativeMain can't see either skiko).
+		fun skikoBranch(inName: String, inSkiko: Any) = create(inName) {
+			dependsOn(nativeMain.get())
+			kotlin.srcDir("src/vendor/skiko/kotlin")
+			dependencies { implementation(inSkiko) }
+		}
+		val vOfficial = skikoBranch("resourcesSkikoMain", libs.skiko)
+		get("macosArm64Main").dependsOn(vOfficial)
+		get("linuxX64Main").dependsOn(vOfficial)
+		get("linuxArm64Main").dependsOn(vOfficial)
+		if (vHostSupportsMingw) {
+			val vFork = skikoBranch(
+				"resourcesSkikoMingwMain",
+				"com.bitsycore.skiko:skiko:${providers.gradleProperty("skikoMingwVersion").getOrElse(libs.versions.skikoMingw.get())}",
+			)
+			get("mingwX64Main").dependsOn(vFork)
 		}
 	}
 

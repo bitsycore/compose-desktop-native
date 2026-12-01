@@ -211,9 +211,8 @@ internal fun HoverIconBtn(
     }
 }
 
-/** Tab-size picker (2 / 4 / 8), shown left of the format button. Sets the global
-editor tab width via TextLayoutConfig - how wide a typed '\t' renders AND how
-deep the formatter indents. Snapshot-backed, so the change is live. */
+/** Tab-size picker (2 / 4 / 8), shown left of the format button. Stores the
+editor tab-width preference (editorTabWidth). */
 @Composable
 internal fun TabSizeSelector() {
     val c = LocalAppColors.current

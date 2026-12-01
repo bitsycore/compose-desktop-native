@@ -54,9 +54,8 @@ inFontPx (already density-scaled). Used by the body gutter so its line
 numbers stay aligned with the wrapped body text. */
 expect fun wrappedRowCount(inText: String, inFontPx: Int, inMaxWidthPx: Int, inFamilyName: String?): Int
 
-/** Editor tab width in spaces - how wide a typed '\t' renders. On the native
-stack this drives the project text pipeline (TextLayoutConfig); the jvm
-parity app only stores the preference. */
+/** Editor tab width preference in spaces. Upstream's text pipeline has no
+tab-width knob, so both stacks only store it. */
 expect var editorTabWidth: Int
 
 // ============

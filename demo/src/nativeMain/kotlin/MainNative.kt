@@ -132,6 +132,11 @@ fun main(args: Array<String>) {
         runParagraphTest()
         return
     }
+    // Line tops / bottoms / caret rect consistency (guards the fork lineMetrics decode).
+    if (args.any { it == "--linemetricstest" }) {
+        runLineMetricsTest()
+        return
+    }
     // Prints Paragraph cell/line metrics for a size sweep - compare against the JVM
     // leg's `--metrics` output to align the native text metrics with upstream (P3.1).
     if (args.any { it == "--metricsprobe" }) {
