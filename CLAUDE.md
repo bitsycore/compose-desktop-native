@@ -11,12 +11,13 @@ context - read it first, then look at the files it points to.
   CPU-raster fallback) driving upstream's vendored GraphicsLayer + Canvas engine.
   Retained per-node display lists: transform / alpha / clip changes REPLAY without
   re-recording (only a content change or resize re-records; dirty-region rendering
-  is a non-goal). Text is a reduced-local port over Skia `skparagraph`. Read these
-  before touching renderer / graphics-actual / layer-engine code:
-  `SkiaRenderBackend.kt`, `RenderBackend.kt`, `GpuMode.kt`, `ComposeRootHost.kt`
-  (root host + snapshot-observation sweep - omitting `clearInvalidObservations()`
-  once leaked the whole graph), `ComposeOwner.kt`, and `SkiaParagraph.native.kt` /
-  `SkiaParagraphEngine.kt`. Open renderer/fidelity work lives in [PLAN.md](PLAN.md).
+  is a non-goal). Text is UPSTREAM's skiko engine (`SkikoParagraph`, `FontCache`),
+  vendored into `:ui-skiko` since CMP 1.13. Read these before touching renderer /
+  graphics-actual / layer-engine code: `SkiaRenderBackend.kt`, `RenderBackend.kt`,
+  `GpuMode.kt`, `ComposeRootHost.kt` (root host + snapshot-observation sweep -
+  omitting `clearInvalidObservations()` once leaked the whole graph),
+  `ComposeOwner.kt`, and `:ui-skiko`'s manual vendors (`SkiaBackedCanvas.nonAndroid.kt`,
+  `PlatformFont.nonAndroid.kt`). Open renderer/fidelity work lives in [PLAN.md](PLAN.md).
 - [TOOLING.md](TOOLING.md) - build/vendor/verify scripts and workflows
   (build-sdl, sync + drift checks, parity, probe, profiler, coverage,
   verify-mac) + the version map and the ref-bump / release runbooks.
@@ -39,7 +40,7 @@ Rendering is **Skia everywhere** behind one `RenderBackend` - Metal / OpenGL
 - **Windows (mingwX64)** links the bitsycore skiko FORK - skiko+Skia compiled
   into `skiko-windows-x64.dll` with a flat extern-C surface, bound from K/N via
   an embedded GNU import lib, published to https://maven.bitsycore.com/releases as
-  `com.bitsycore.skiko:skiko:0.150.1-mingw.2` (override with
+  `com.bitsycore.skiko:skiko:0.156.1-mingw.1` (override with
   `-PskikoMingwVersion`). The runtime DLL is auto-provisioned next to the exe by
   the bridge plugin (`installWindowsSkiaDll`).
 
@@ -71,14 +72,22 @@ compose/
 │   │                                               composition, semantics, input, focus) + com.compose.sdl.* -
 │   │                                               the Skia RenderBackend + GPU bridges + the SDL↔Compose
 │   │                                               bridges (events / clipboard / cursors / window). Depends on
-│   │                                               :ui-graphics, :ui-text, :sdl-core. (ui-graphics + ui-text +
-│   │                                               the sdl3 cinterop were split OUT - upstream layout.)
-│   ├── ui-graphics/                 → :compose:ui:ui-graphics - androidx.compose.ui.graphics.* + the Skia actuals
-│   │                                               (SkiaBackedCanvas/Path/Paint, GraphicsLayer, SkiaImageCache,
-│   │                                               painter/image + resource seams). → skiko; SDL-free.
-│   ├── ui-text/                     → :compose:ui:ui-text   - androidx.compose.ui.text.* + the skiko text engine
-│   │                                               (SkiaParagraph → NativeParagraphOps → SkiaFonts, IconFont,
-│   │                                               NamedFont). → :ui-graphics, skiko; SDL-free.
+│   │                                               :ui-skiko, :ui-graphics, :ui-text, :sdl-core. (ui-graphics +
+│   │                                               ui-text + ui-skiko + the sdl3 cinterop are split OUT -
+│   │                                               upstream layout.)
+│   ├── ui-graphics/                 → :compose:ui:ui-graphics - androidx.compose.ui.graphics.* (Canvas / Paint / Path /
+│   │                                               GraphicsLayer API + PlatformGraphics registry) + upstream's
+│   │                                               few Skia-typed helpers. SDL-free.
+│   ├── ui-text/                     → :compose:ui:ui-text   - androidx.compose.ui.text.* (Paragraph / fonts API +
+│   │                                               PlatformText registry). Skia-FREE since 1.13. SDL-free.
+│   ├── ui-skiko/                    → :compose:ui:ui-skiko  - upstream's Skia implementation of ui-graphics + ui-text
+│   │                                               (new in CMP 1.13): SkiaBackedCanvas, GraphicsContext, the
+│   │                                               text engine (SkikoParagraph) + FontCache, Font(identity,
+│   │                                               data), registered via registerSkikoComposeImplementation().
+│   │                                               Port extras: BundledFonts (data.kres Noto → generic
+│   │                                               families), fontFromBytes, the image cache / leaf drawer.
+│   │                                               TWO parallel skiko branches (official / fork) - see
+│   │                                               "Common pitfalls" for what that hides from nativeMain.
 │   ├── ui-util/                     → :compose:ui:ui-util       - androidx.compose.ui.util.* (+ Experimental/InternalComposeUiApi)
 │   ├── ui-geometry/                 → :compose:ui:ui-geometry   - androidx.compose.ui.geometry.*
 │   ├── ui-unit/                     → :compose:ui:ui-unit       - androidx.compose.ui.unit.*
@@ -97,6 +106,8 @@ compose/
 │   └── foundation-layout/           → :compose:foundation:foundation-layout - androidx.compose.foundation.layout.*
 ├── material3/
 │   ├── material3/                   → :compose:material3:material3   - androidx.compose.material3.*
+│   ├── material3-ripple/            → :compose:material3:material3-ripple - androidx.compose.material3.ripple.*
+│   │                                  (new upstream module in 1.13; vendored verbatim)
 │   └── adaptive/                    → the material3-adaptive family, VENDORED VERBATIM.
 │       │                              org.jetbrains.compose.material3.adaptive:* publishes
 │       │                              ios + macosArm64 ONLY - no linux, no mingw (issue #4).
@@ -161,8 +172,9 @@ components/
                                                     no mingwX64/linux klibs. Platform layer is project
                                                     code: data.kres ResourceReader, pure-Kotlin
                                                     DomXmlParser (upstream's is Darwin NSXMLParser),
-                                                    image decode via the :ui EncodedImageDecoder hook
-                                                    (Skia), NamedFont registration, SDL locale/theme env.
+                                                    SDL locale/theme env. The Font / Image / SVG
+                                                    actuals are upstream's skikoMain ones, on two
+                                                    parallel skiko branches (official / fork).
                                                     Apps' JVM targets keep the Maven artifact - the
                                                     generated Res accessors work against BOTH.
 
@@ -331,12 +343,14 @@ sees the split modules. Full DAG: `:ui-util → collection`; `:ui-geometry → :
 `:ui-unit → :ui-geometry, :ui-util`; `:ui-backhandler → :ui-util, navigationevent`;
 `:sdl-core → sdl3 cinterop (NAKED - no Compose)`;
 `:ui-graphics → :ui-geometry, :ui-unit, :ui-util, skiko`;
-`:ui-text → :ui-graphics, :ui-unit, :ui-util, skiko`;
-`:ui → :ui-graphics, :ui-text, :sdl-core, :ui-util, :ui-geometry, :ui-unit, :ui-backhandler`; `:animation-core → :ui`;
+`:ui-text → :ui-graphics, :ui-unit, :ui-util` (no skiko since 1.13);
+`:ui-skiko → :ui-graphics, :ui-text, :ui-util, skiko`;
+`:ui → :ui-skiko, :ui-graphics, :ui-text, :sdl-core, :ui-util, :ui-geometry, :ui-unit, :ui-backhandler`; `:animation-core → :ui`;
 `:foundation-layout → :ui`; `:animation → :animation-core, :foundation-layout`;
 `:foundation → :animation, :foundation-layout, :animation-core, :ui`;
 `:material-ripple → :foundation, :animation-core`;
-`:material3 → :foundation, :material-ripple, :animation-core, :foundation-layout`.
+`:material3-ripple → :foundation, :animation, collection` (new in 1.13);
+`:material3 → :foundation, :material3-ripple, :material-ripple, :animation-core, :foundation-layout`.
 The adaptive family sits beside material3 rather than under it - it depends on
 `:ui` / `:foundation` / `:animation-core`, NOT on `:material3`:
 `:adaptive → :ui, :foundation, window-core`;
@@ -347,8 +361,9 @@ The adaptive family sits beside material3 rather than under it - it depends on
 navigationevent-compose`.
 
 `:ui` is the Compose core + the Skia RenderBackend + the SDL↔Compose bridges; it
-sits on `:ui-graphics` / `:ui-text` (the graphics/text primitives + their skiko
-`actual`s, SDL-free) and the naked `:sdl-core` (sdl3 cinterop). The pure lower
+sits on `:ui-graphics` / `:ui-text` (the graphics/text API, Skia-free registries),
+`:ui-skiko` (upstream's Skia implementation of both, registered at startup) and the
+naked `:sdl-core` (sdl3 cinterop). The pure lower
 artifacts (`:ui-util`, `:ui-geometry`, `:ui-unit`, `:ui-backhandler`) are below.
 Everything above `:ui` touches renderer internals only via its public surface.
 `:desktop-native-window` depends on `:ui` + `:foundation` (needs `LazyList`-style scaffolding to
@@ -450,11 +465,16 @@ Two categories of code live in each module:
 
 4. **Skiko-specific things go in a `skikoRendererMain` source set.** When
    upstream ships a `.skiko.kt` file that uses Skiko's Canvas / Paragraph / …,
-   the `.skiko.kt` variant is fine to vendor into `skikoRendererMain` - graphics
-   into `:ui-graphics` (`SkiaBackedCanvas.skiko.kt`, `SkiaImageCache.kt`, …),
-   text into `:ui-text` (`SkiaParagraphEngine.kt`), the render backend into
-   `:ui` (`SkiaRenderBackend.kt`). All native targets attach this source set;
-   mingwX64 layers its fork actuals on top under `skikoRendererMingwMain`.
+   the `.skiko.kt` variant is fine to vendor into a skiko source set - the
+   Skia implementation of graphics + text into `:ui-skiko` (upstream's own home
+   since 1.13), the render backend into `:ui` (`SkiaRenderBackend.kt`). Every
+   skiko source set exists TWICE over the same directories: official skiko for
+   macOS/Linux, the bitsycore fork for mingwX64.
+
+   **Never vendor upstream's `commonStubsMain`** (new in 1.13, in almost every
+   module): those are AndroidX throwing stubs ("Implemented only in JetBrains
+   fork") for builds without the JetBrains platform layer. The port HAS that
+   layer (the real `nonAndroidMain` / `skikoMain` / `nativeMain` actuals).
 
 5. **Multi-OS project code goes through SDL3, not hand-rolled per-target
    ifdefs.** SDL3 already handles the platform differences for filesystem
@@ -542,7 +562,7 @@ Passing raw `px.dp` will double-scale on Retina.
 
 # Windows (from Windows - mingw cross-build from macOS/Linux fails at cinterop).
 # Links the bitsycore skiko FORK from maven.bitsycore.com (com.bitsycore.skiko:skiko:
-# 0.150.1-mingw.2, override -PskikoMingwVersion); the bridge plugin drops
+# 0.156.1-mingw.1, override -PskikoMingwVersion); the bridge plugin drops
 # skiko-windows-x64.dll next to the exe (installWindowsSkiaDll).
 gradlew.bat :demo:runDebugExecutableMingwX64
 gradlew.bat :apidemo:runDebugExecutableMingwX64
@@ -580,10 +600,13 @@ executable, loaded via `SDL_GetBasePath()`). Contents:
   bundleNotoSansMono } }`, `-PbundleDefaultFont=false` skips all). Found by
   fixed path - no manifest. `bundleComposeNativeFonts` pins them to a google/fonts commit,
   SHA-256 verifies, and caches them in `~/.gradle/caches/compose-desktop-native/fonts/`.
-  The runtime ALWAYS prefers the bundled NotoSans; without it `SkiaFonts`
-  falls back to the OS sans-serif (never an empty typeface - issue #5), whose
-  bold / italic come from the OS family match (a static system font has no
-  wght axis). The italic face is never mixed across families. The
+  The runtime ALWAYS prefers the bundled fonts: `registerGenericFonts()` (:ui)
+  hands them to `BundledFonts` (:ui-skiko), and upstream's `FontCache` (a PORT
+  edit in `PlatformFont.nonAndroid.kt`) puts their alias ahead of its system
+  aliases for SansSerif / Monospace (so `FontFamily.Default` too). A variable
+  face is registered once per weight 100..900 (real bold, not synthetic). An
+  unbundled family resolves to upstream's system font (Segoe UI / Consolas,
+  .AppleSystemUIFont / Menlo, Noto Sans / DejaVu) - issue #5. The
   `font/` root is reserved for these port-level fonts (+ Material Symbols);
   app fonts go through Compose Resources (`Res.font.*`) like upstream.
 - Material Symbols fonts for the styles the app **actually uses**
@@ -645,25 +668,27 @@ drift / vendor-clean guardrails are in
   alpha bridge).
 - `compose/ui/ui/src/commonMain/…/node/NodeApplier.kt`.
 
-### Text (all in `:ui-text` now)
-- `compose/ui/ui-text/src/nativeMain/…/ui/text/SkiaParagraph.native.kt` - the
-  `Paragraph` actual (skiko-free; the 30 interface methods over plain data),
-  driving the skiko engine through the `NativeParagraphOps` seam.
-- `compose/ui/ui-text/src/skikoRendererMain/…/renderer/skia/SkiaParagraphEngine.kt`
-  - `SkiaParagraphOps` (builds/queries the real skiko `skparagraph`) + `SkiaFonts`
-  (data.kres bytes → skiko Typeface; the port's family/variable-axis model).
-- `compose/ui/ui-text/src/nativeMain/…/ui/text/ParagraphFactories.native.kt` -
-  actuals for the `Paragraph(…)` / `ParagraphIntrinsics(…)` factory family.
+### Text (upstream's engine, in `:ui-skiko`)
+- `compose/ui/ui-skiko/src/vendor/nonAndroid/…/ui/text/` - upstream's skiko text
+  engine verbatim (`SkikoParagraph`, `SkikoParagraphIntrinsics`, `SkiaFontLoader`, …).
+- `compose/ui/ui-skiko/src/nonAndroidMain/…/ui/text/platform/PlatformFont.nonAndroid.kt` -
+  manual vendor of upstream's `FontCache` + `Font(identity, data, …)`; PORT edits put the
+  bundled fonts ahead of the system aliases.
+- `compose/ui/ui-skiko/src/{commonMain,nonAndroidMain}/…/com/compose/sdl/text/` -
+  `BundledFonts` (bytes → per-weight typefaces) and `fontFromBytes` (upstream's
+  `Font(identity, data)` reachable from shared native code).
+- `compose/ui/ui/src/nativeMain/…/com/compose/sdl/text/GenericFonts.kt` -
+  `registerGenericFonts()`: data.kres Noto fonts → `BundledFonts`.
 
 ### Icons
 - `compose/foundation/foundation/src/nativeMain/…/icons/IconFontIcon.kt` -
-  codepoint-based icon composable over a registered `IconFont` family.
+  codepoint-based icon composable over an icon `FontFamily` (`IconText` is the
+  `BasicText` it draws with).
 - `utils/material-symbols/src/commonMain/…/material/symbols/MaterialSymbolsIcon.kt` -
   the `MaterialSymbolsOutlined` / `Rounded` / `Sharp` objects +
   `MaterialIconAxisDefaults`; per-stack actuals `MaterialSymbolsIcon.native.kt`
-  (IconFont + IconFontIcon) / `.jvm.kt` (Skiko direct).
-- `compose/ui/ui-text/src/skikoRendererMain/…/renderer/skia/SkiaFonts.kt` - default
-  font resolution (bundled NotoSans / NotoSans-Italic, else the OS family).
+  (upstream `Font(identity, data, variationSettings)` via `fontFromBytes` +
+  IconFontIcon; `MaterialSymbolsIcon.fontFamily(...)`) / `.jvm.kt` (Skiko direct).
 - `gradle-plugin/compose-desktop-native-bridge/…/DefaultFonts.kt` - the
   `compose.desktop.native { fonts {} }` bundling of the default fonts.
 
@@ -756,6 +781,16 @@ that should surface in tooling.
   `Modifier.alpha(x)` desugars to `graphicsLayer(alpha = x, clip = true)`.
   For a drag ghost that also translates, put `alpha` and `translationX` on
   the SAME `graphicsLayer(...)` so clip stays false.
+- **Skiko-side API is invisible from a shared `nativeMain`** - `:ui-skiko` (like
+  coil and components-resources) compiles its skiko sets TWICE (official skiko for
+  macOS/Linux, the fork for mingwX64), so no source set spanning all four targets
+  sees them. A `nativeMain` that calls upstream's `Font(identity, data)`,
+  `registerSkikoComposeImplementation()`, `SkiaGraphicsContext`, … compiles per
+  target but FAILS `compileNativeMainKotlinMetadata` (and shows red in the IDE).
+  Either put the code on the module's own two skiko branches, or go through an
+  expect/actual seam (`fontFromBytes`, `ensureSkikoImplementation`,
+  `ensureImageDecoder`). Skia-free state (e.g. `BundledFonts`) belongs in
+  `commonMain` so everything can reach it.
 - **Substituted Maven modules hide their transitives from common metadata** -
   when the bridge swaps an official coord for a project module on native
   configs, KGP's granular-metadata visibility check drops that Maven module's
@@ -790,9 +825,9 @@ concluding an artifact "doesn't exist" for our targets.
 
 Verified in-tree (api-exposed by `:ui` unless noted):
 
-- `org.jetbrains.compose.runtime:runtime` / `runtime-saveable` 1.11.1 -
+- `org.jetbrains.compose.runtime:runtime` / `runtime-saveable` 1.13.0 -
   THE Compose runtime (composition, snapshots, recomposer). Never vendored.
-- `androidx.compose.runtime:runtime-retain` 1.11.1 (google coordinates).
+- `androidx.compose.runtime:runtime-retain` 1.13.0 (google coordinates).
 - `androidx.lifecycle:*` **2.11.0** (google): `lifecycle-runtime-compose`,
   `lifecycle-viewmodel`, `lifecycle-viewmodel-compose`,
   `lifecycle-viewmodel-savedstate`, **`lifecycle-viewmodel-navigation3`** -
@@ -800,7 +835,7 @@ Verified in-tree (api-exposed by `:ui` unless noted):
   reimplementation; only the window-side owners had to be provided (see
   caveats).
 - `androidx.savedstate:savedstate` / `savedstate-compose` **1.5.0** (google).
-- `androidx.navigation3:navigation3-runtime` **1.1.4** - backstack / NavEntry
+- `androidx.navigation3:navigation3-runtime` **1.2.0** - backstack / NavEntry
   / decorators. Only navigation3-UI (NavDisplay) lacks a K/N desktop artifact
   → vendored as `:navigation3-ui`.
 - `androidx.navigationevent:navigationevent-compose` 1.1.2 - predictive-back

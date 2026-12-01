@@ -9,7 +9,8 @@ this file is deleted; a `1.12.x` branch is cut only if a hotfix is ever needed.
 
 | Item | State |
 |---|---|
-| Compose Multiplatform 1.13.0 | **Started** on `chore/compose-1.13.0`: refs + catalog bumped (WIP commit, does not build). Blocked on the `ui-skiko` restructure - see "The ui-skiko split" below. |
+| Compose Multiplatform 1.13.0 | **Builds + runs on Windows (mingwX64)**, uncommitted on `chore/compose-1.13.0`: ui-skiko split done, upstream text engine adopted, all demo probes pass, metadata + apiDump + drift/audit clean. macOS / Linux builds not yet verified (needs those hosts). See "Done on the branch". |
+| SDL3 3.4.22 | **Done** (pin bumped, static lib rebuilt + linked on Windows). |
 | skiko fork for 1.13 (`0.156.1-mingw.1`) | **Done**: published to maven.bitsycore.com and tagged `v0.156.1-mingw.1`. |
 | compose-fork tooling | Fixed on the branch (`ab194034`): every script now skips `.claude/` (session worktrees were being synced). Worth landing on `main` on its own. |
 | Build cleanup | Reviewed only; nothing changed. |
@@ -61,7 +62,7 @@ From the CMP 1.13.0 changelog ("Libraries" table) and the published
 | Gradle wrapper | 9.9.2 | **9.9.3** | patch |
 
 Everything not integrated by CMP is already on its latest stable: Kotlin
-2.4.21 (2.5.0 still RC; CMP 1.13 needs Kotlin/Native >= 2.4.0), SDL 3.4.20,
+2.4.21 (2.5.0 still RC; CMP 1.13 needs Kotlin/Native >= 2.4.0), SDL 3.4.22 (bumped from 3.4.20),
 Koin 4.2.2, Coil 3.6.3, Pulse 0.4.1, Ktor 3.6.2, all kotlinx libraries.
 
 ### The ui-skiko split (the main work)
@@ -81,48 +82,60 @@ restructured exactly the modules where this port's own Skia code lives:
   `ui-graphics` / `ui-text` no longer depend on skiko: their `commonStubsMain`
   holds stubs, and `ui-skiko` supplies the Skia implementations
   (an implementation registry - see upstream `ImplementationRegistryTest`).
-- Sync currently fails at the first casualty:
-  `ui-text/src/skikoMain/.../Paragraph.skiko.kt` no longer exists (pinned in
-  `compose/ui/ui-text/compose-fork.txt:111`). `sync.py` aborts on the first
-  missing file, so expect more in `ui-graphics` / `ui-text` after that one.
+### Done on the branch (uncommitted, 2026-12-01)
 
-**Proposed approach (needs your call):**
+Decisions: adopt upstream's text engine (retires the port's hand-written one,
+PLAN.md §6) and vendor verbatim wherever upstream can work.
 
-1. Add a **`:compose:ui:ui-skiko`** module (directory `compose/ui/ui-skiko`,
-   so the artifactId is `ui-skiko`), with its own `compose-fork.txt` pulling
-   upstream `ui-skiko`'s `nonAndroidMain` / `nativeMain` / `nonJvmMain` /
-   `nonAndroidExcludingWebMain`. Wire it like the others: settings include,
-   `kPublishedLibs` + group `com.bitsycore.compose.ui`, the bridge plugin's
-   substitution table, the root build's bridge if an in-repo commonMain
-   declares it, `publish.yml` `MODULES`, an API dump.
-2. Re-point the `ui-graphics` / `ui-text` manifests at the new upstream source
-   sets (`nonAndroidMain`, `commonStubsMain` where the port needs the stubs),
-   dropping the old `skikoMain` pins.
-3. Move this port's own Skia code where upstream moved it: the
-   `skikoRendererMain` / `skikoRendererMingwMain` trees of `ui-graphics`
-   (`SkiaBackedCanvas.skiko.kt`, `SkiaImageAsset.skiko.kt`, `SkiaImageCache`,
-   …) and `ui-text` (`SkiaParagraphEngine.kt`, `SkiaFonts`, …) into
-   `ui-skiko`, keeping the two parallel skiko branches (official for
-   macOS/Linux, the bitsycore fork for mingwX64). Check each manual vendor's
-   `VENDOR-BASE` against its new upstream location.
-4. `:compose:ui:ui` depends on `:compose:ui:ui-skiko` (api), mirroring upstream.
-5. Alternative if (1)-(4) is too much at once: keep the Skia code where it is
-   and vendor `ui-skiko`'s files into `ui-graphics` / `ui-text` - smaller now,
-   but it breaks "one module per upstream artifact" and bridge consumers that
-   declare `ui-skiko` would get nothing. Not recommended.
+- **`:compose:ui:ui-skiko`** - new module, upstream `nonAndroidMain` /
+  `nativeMain` / `nonJvmMain` / `nonAndroidExcludingWebMain` vendored verbatim on two
+  parallel skiko branches (official / fork). The port's Skia files moved here
+  (`GraphicsContextFactory`, `GpuReadback`, `SkiaImageCache`, `SkiaLeafDrawer`,
+  `SkiaOffscreen`). Manual vendors: `SkiaBackedCanvas.nonAndroid.kt` (port
+  Native* draw contracts) and `PlatformFont.nonAndroid.kt` (bundled fonts first).
+  Registered at startup through `ensureSkikoImplementation()` (:ui expect/actual).
+- **`commonStubsMain` is NOT vendored** - those are AndroidX "Implemented only in
+  JetBrains fork" throwing stubs. The port has the real platform layer (the
+  earlier proposal to vendor them where needed was wrong).
+- **Text**: the port engine (`SkiaParagraph.native.kt`, `SkiaParagraphEngine.kt`,
+  `SkiaFonts`, `NamedFont`, `IconFont`, `TextRendererCapabilities`, `TextLayoutConfig`)
+  is deleted; upstream's `SkikoParagraph` + `FontCache` run as-is. The fork's
+  `Paragraph.lineMetrics` decode is correct on 0.156.1-mingw.1 (new
+  `demo --linemetricstest` guards it).
+- **Fonts**: bundled data.kres Noto Sans / Italic / Mono → `BundledFonts` → upstream
+  `FontCache` (alias ahead of the system ones; variable faces per weight). Icons
+  and app fonts use upstream `Font(identity, data, variationSettings)` (via
+  `fontFromBytes` from shared native code); upstream keys its cache on
+  variationSettings now, so Material Symbols axes just work.
+- **components-resources**: upstream's skikoMain Font / Image / SVG actuals
+  vendored verbatim (two skiko branches); the port's `FontResources.native.kt` /
+  `ImageResources.native.kt` reimpls are gone.
+- **`:compose:material3:material3-ripple`** - new upstream module, vendored.
+- foundation: `androidx.graphics:graphics-shapes` dep; 4 macOS text-field actuals
+  vendored (`*.macos.kt` → native), the port's `CoreTextField.native.kt` deleted.
+- ui-text: upstream `nonAndroidMain` (+ own source set level), the macOS
+  `FontFamilyResolver`, a port `Locale.isRtl()`; `Synchronization.nonAndroid.kt`
+  manual vendor (`@PublishedApi` - Kotlin 2.4 vs upstream's 2.3).
+- `:ui`: `ProvideOwnerLocals` (1.13 `LocalOwner`), `Owner.taskDispatchers`,
+  upstream `Synchronization.kt` vendored again (1.13 added the `@PublishedApi`
+  the port copy existed for), `GraphicsLayerOwnerLayer` reconciled onto upstream's
+  `prepareTransformationMatrix` (port `LayerTransformationMatrix.kt` deleted).
+- Plumbing: settings, kPublishedLibs, bridge plugin table, `publish.yml`, API
+  dumps for every module, coil-compose-core declares `ui-skiko`.
+- Apps: M3 1.13 API breaks fixed (VerticalSlider, ScrollField, TonalToggleButton,
+  MultiAspectCarousel); apidemo opts into `ExperimentalMaterial3Api` (tooltips).
 
-### Manual vendors to reconcile (drift check, 2026-12-01)
+Verified on Windows: demo + apidemo link; probes paragraph / linemetrics /
+lineheight / click / key / multiwin / nav3 / adaptive / scroll / back / tray /
+hidden PASS; screenshots of text (default / bold / italic / mono / serif),
+Material Symbols (weight + fill axes), Images (PNG / JPG / SVG / XML) correct;
+`compileCommonMainKotlinMetadata` + every native metadata clean (except the
+pre-existing apidemo `CurlMtls.kt` bit-width error); `check-vendor-drift` OK;
+`audit-exclusions` 0 unclassified; JVM legs compile.
 
-`check-vendor-drift.py` flagged 20 manual vendors at base v1.12.1 vs pin
-v1.13.0. Upstream **changed** these - reconcile by hand:
-`compose/ui/ui/src/commonMain/.../platform/Synchronization.kt`,
-`compose/ui/ui-text/src/commonMain/.../text/platform/Synchronization.kt`,
-`compose/ui/ui/src/nativeMain/.../node/GraphicsLayerOwnerLayer.kt`, plus the
-ones the run reported as "clone diff unavailable" (re-run the script after the
-sync succeeds; several are in `ui-graphics` / `ui-text` and may simply have
-moved to `ui-skiko`). Upstream **unchanged** - only re-stamp the
-`VENDOR-BASE` ref: `DomXmlParser.kt`, foundation `Scrollbar.skiko.kt` and
-`v2/Scrollbar.skiko.kt`.
+Behaviour changes to know: the tab-width knob (`TextLayoutConfig`) is gone -
+upstream has none, apidemo's picker now only stores the preference on both
+stacks; unbundled generic families (Serif, Cursive) use upstream's system fonts.
 
 ### Upstream changes to watch during the re-sync
 
@@ -142,27 +155,25 @@ moved to `ui-skiko`). Upstream **unchanged** - only re-stamp the
 
 1. ~~Branch `chore/compose-1.13.0`~~ (done).
 2. ~~Edit `compose.properties` (both refs) and the catalog rows above~~ (done,
-   commit `2e4b822a`; Gradle 9.9.3 not done yet).
-3. Do "The ui-skiko split" above, then `scripts/compose-fork/sync.sh`, then
-   `python3 scripts/compose-fork/check-vendor-drift.py` - reconcile every
-   `VENDOR-BASE` file whose upstream base changed between v1.12.2 and v1.13.0,
-   re-stamp the rest. `python3 scripts/compose-fork/audit-exclusions.py`.
+   commit `2e4b822a`); ~~Gradle 9.9.3~~ (done).
+3. ~~ui-skiko split, sync, drift + audit~~ (done on Windows - see "Done on the
+   branch").
 4. Build and fix on macOS: `./gradlew :demo:linkDebugExecutableMacosArm64 :apidemo:linkDebugExecutableMacosArm64`
-   (run `python3 scripts/build-sdl/build-all.py` first on a new machine).
-5. `./gradlew compileCommonMainKotlinMetadata` (all modules) - the Windows
-   publish job compiles common metadata and is the usual surprise.
-6. `./gradlew apiDump`, review the API diffs, then restore `mingwX64` in each
-   dump's `// Targets:` header if dumping from macOS.
-7. Probes (macOS): `demo.kexe --windowstatetest --winattrtest --adaptivetest
-   --hiddentest --traytest --multiwintest --nav3test --backtest` (one flag per
-   run), plus the parity harness `scripts/parity/parity.py` (renderer/layout
-   changes are likely with a 6-minor skiko jump).
-8. Windows: build `gradlew.bat :demo:linkDebugExecutableMingwX64` against the
-   new fork once published.
-9. Docs: README "Versions" table and badge, CLAUDE.md "Known Compatible" and
-   skiko fork version, TOOLING.md version map.
+   (run `python3 scripts/build-sdl/build-all.py` first - SDL is now 3.4.22), and
+   the same on Linux. NOT done: no such host in the Windows session.
+5. ~~`compileCommonMainKotlinMetadata`~~ (clean on Windows).
+6. ~~`apiDump`~~ (done on Windows; all four targets in the headers).
+7. Probes on macOS (+ Linux): `demo.kexe --windowstatetest --winattrtest
+   --adaptivetest --hiddentest --traytest --multiwintest --nav3test --backtest
+   --linemetricstest --italictest` (one flag per run), plus the parity harness
+   `scripts/parity/parity.py` (the text engine changed - expect diffs to review).
+   Windows: all pass; `--windowstatetest`'s "un-minimize keeps Maximized" check
+   flaked 1 run in 5 (the OS reported the minimize late) - window code untouched.
+8. ~~Windows build against the new fork~~ (done).
+9. ~~Docs~~ (README versions + badge, CLAUDE.md, TOOLING.md fork version).
 10. Release as **v1.13.0-1**. Release notes should mention the material3
-    stable, the adaptive decision, and the skiko jump.
+    stable, the adaptive decision, the skiko jump, upstream's text engine (and
+    `TextLayoutConfig` / `NamedFont` / `IconFont` removal), SDL 3.4.22.
 
 ## Part 2 - Build cleanup for the next major
 

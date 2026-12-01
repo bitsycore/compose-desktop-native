@@ -666,6 +666,15 @@ umbrella-repo modules the tool can't compare + version skew, not invented surfac
 
 ## 6. Vendor the upstream skiko text engine (next major refactor - approved 2026-08-04)
 
+> **DONE with the CMP 1.13.0 bump (branch `chore/compose-1.13.0`, 2026-12-01).**
+> Upstream moved its engine into the new `ui-skiko` module and made `Paragraph`
+> implementable cross-module (`PlatformParagraph`), which removed the sealed wall
+> below. The engine is vendored verbatim in `:compose:ui:ui-skiko`; the port engine,
+> `SkiaFonts`, `NamedFont`, `IconFont` are deleted. See UPDATE-PLAN-1.13.0.md "Done
+> on the branch". Every other reference in this file to `SkiaParagraph.native.kt` /
+> `SkiaParagraphEngine.kt` / `SkiaFonts.kt` is HISTORICAL; the §2 text items they
+> track need re-auditing against the upstream engine (most are fixed by it).
+
 **Goal:** honour "VENDOR ALL WE CAN". Delete the hand-rolled reduced text engine
 (`SkiaParagraph.native.kt` + `NativeParagraphOps` seam + `SkiaParagraphEngine.kt` +
 `FontRasterizationSettings.native.kt` port) and vendor upstream's skiko text subsystem VERBATIM.

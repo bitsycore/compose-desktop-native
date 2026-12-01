@@ -1,5 +1,5 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.12.2-blue.svg?style=flat)](https://github.com/JetBrains/compose-multiplatform)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.13.0-blue.svg?style=flat)](https://github.com/JetBrains/compose-multiplatform)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 
 # Compose Desktop Native
@@ -147,10 +147,10 @@ needs Navigation 2, which has no desktop-native klibs); use
 
 | | Version |
 |---|---|
-| Compose Multiplatform | 1.12.2 (material3 1.12.0-alpha03, material3-adaptive 1.3.0) |
+| Compose Multiplatform | 1.13.0 (material3 1.13.0, material3-adaptive 1.4.0-alpha01) |
 | Kotlin | 2.4.21 |
-| SDL3 | 3.4.20 |
-| Skiko | 0.150.2 (Windows fork: 0.150.2-mingw.1) |
+| SDL3 | 3.4.22 |
+| Skiko | 0.156.1 (Windows fork: 0.156.1-mingw.1) |
 | Koin / Coil / Pulse | 4.2.2 / 3.6.3 / 0.4.1 |
 
 Every version is pinned in [`gradle/libs.versions.toml`](gradle/libs.versions.toml),
