@@ -1,14 +1,17 @@
 # Update plan: Compose Multiplatform 1.13.0 and build cleanup
 
-Handoff notes written 2026-12-01. Current release: **v1.12.2-6** (published on
-all three platforms). `main` is clean and matches `origin/main`.
+Handoff notes, last updated 2026-12-01. Current release: **v1.12.2-6**
+(published on all three platforms). The 1.13.0 work is on branch
+**`chore/compose-1.13.0`**. When it lands, 1.13.0 goes straight to `main` and
+this file is deleted; a `1.12.x` branch is cut only if a hotfix is ever needed.
 
 ## Status at handoff
 
 | Item | State |
 |---|---|
-| Compose Multiplatform 1.13.0 | Released 2026-12-01. `v1.13.0` tag exists in both `compose-multiplatform-core` and `compose-multiplatform`. Not started here. |
-| skiko fork for 1.13 (`0.156.1-mingw.1`) | **Published** to maven.bitsycore.com (root module, mingwX64 klib, `windows-x64.dll`). Release tag not pushed yet. |
+| Compose Multiplatform 1.13.0 | **Started** on `chore/compose-1.13.0`: refs + catalog bumped (WIP commit, does not build). Blocked on the `ui-skiko` restructure - see "The ui-skiko split" below. |
+| skiko fork for 1.13 (`0.156.1-mingw.1`) | **Done**: published to maven.bitsycore.com and tagged `v0.156.1-mingw.1`. |
+| compose-fork tooling | Fixed on the branch (`ab194034`): every script now skips `.claude/` (session worktrees were being synced). Worth landing on `main` on its own. |
 | Build cleanup | Reviewed only; nothing changed. |
 
 ### skiko fork (`bitsycore/skiko`)
@@ -32,13 +35,8 @@ all three platforms). `main` is clean and matches `origin/main`.
   new machine: `git clone https://github.com/bitsycore/skiko.git`, then
   `git remote add upstream https://github.com/JetBrains/skiko.git`.
 
-**Next steps for the fork**
-
-1. Tag the published commit `a2806950` as `v0.156.1-mingw.1` (previous
-   releases are tagged the same way) and push the tag:
-   `git tag -a v0.156.1-mingw.1 a2806950 -m v0.156.1-mingw.1 && git push origin v0.156.1-mingw.1`.
-2. The DLL is only proven to build and link; it is first exercised at runtime
-   by Part 1 step 8 (the Windows demo build against it).
+The DLL is only proven to build and link; it is first exercised at runtime by
+the Windows demo build against it (Part 1, step 8).
 
 ## Part 1 - Compose Multiplatform 1.13.0 bump (this repo)
 
@@ -66,6 +64,66 @@ Everything not integrated by CMP is already on its latest stable: Kotlin
 2.4.21 (2.5.0 still RC; CMP 1.13 needs Kotlin/Native >= 2.4.0), SDL 3.4.20,
 Koin 4.2.2, Coil 3.6.3, Pulse 0.4.1, Ktor 3.6.2, all kotlinx libraries.
 
+### The ui-skiko split (the main work)
+
+Upstream commit `d1209ee2415` "Prepare ui-graphics/ui-text for future
+upstreaming: extract skiko implementation into separate module" (#3126)
+restructured exactly the modules where this port's own Skia code lives:
+
+| Upstream module | v1.12.2 | v1.13.0 |
+|---|---|---|
+| `ui-text` | `skikoMain` 28 files | `nonAndroidMain` 23, new `commonStubsMain` 16 |
+| `ui-graphics` | `skikoMain` 19 files | `skikoMain` 6, `nonAndroidMain` 20, new `commonStubsMain` 18 |
+| `ui-skiko` | - | **new**: `nonAndroidMain` 32, `nativeMain` 4, `nonJvmMain` 1, `nonAndroidExcludingWebMain` 1 (+ desktop/web) |
+
+- `ui-skiko` is a **published artifact** (`org.jetbrains.compose.ui:ui-skiko:1.13.0`).
+  Dependencies: `ui-skiko` -> api `ui-graphics`, `ui-text`; `ui` -> `ui-skiko`.
+  `ui-graphics` / `ui-text` no longer depend on skiko: their `commonStubsMain`
+  holds stubs, and `ui-skiko` supplies the Skia implementations
+  (an implementation registry - see upstream `ImplementationRegistryTest`).
+- Sync currently fails at the first casualty:
+  `ui-text/src/skikoMain/.../Paragraph.skiko.kt` no longer exists (pinned in
+  `compose/ui/ui-text/compose-fork.txt:111`). `sync.py` aborts on the first
+  missing file, so expect more in `ui-graphics` / `ui-text` after that one.
+
+**Proposed approach (needs your call):**
+
+1. Add a **`:compose:ui:ui-skiko`** module (directory `compose/ui/ui-skiko`,
+   so the artifactId is `ui-skiko`), with its own `compose-fork.txt` pulling
+   upstream `ui-skiko`'s `nonAndroidMain` / `nativeMain` / `nonJvmMain` /
+   `nonAndroidExcludingWebMain`. Wire it like the others: settings include,
+   `kPublishedLibs` + group `com.bitsycore.compose.ui`, the bridge plugin's
+   substitution table, the root build's bridge if an in-repo commonMain
+   declares it, `publish.yml` `MODULES`, an API dump.
+2. Re-point the `ui-graphics` / `ui-text` manifests at the new upstream source
+   sets (`nonAndroidMain`, `commonStubsMain` where the port needs the stubs),
+   dropping the old `skikoMain` pins.
+3. Move this port's own Skia code where upstream moved it: the
+   `skikoRendererMain` / `skikoRendererMingwMain` trees of `ui-graphics`
+   (`SkiaBackedCanvas.skiko.kt`, `SkiaImageAsset.skiko.kt`, `SkiaImageCache`,
+   …) and `ui-text` (`SkiaParagraphEngine.kt`, `SkiaFonts`, …) into
+   `ui-skiko`, keeping the two parallel skiko branches (official for
+   macOS/Linux, the bitsycore fork for mingwX64). Check each manual vendor's
+   `VENDOR-BASE` against its new upstream location.
+4. `:compose:ui:ui` depends on `:compose:ui:ui-skiko` (api), mirroring upstream.
+5. Alternative if (1)-(4) is too much at once: keep the Skia code where it is
+   and vendor `ui-skiko`'s files into `ui-graphics` / `ui-text` - smaller now,
+   but it breaks "one module per upstream artifact" and bridge consumers that
+   declare `ui-skiko` would get nothing. Not recommended.
+
+### Manual vendors to reconcile (drift check, 2026-12-01)
+
+`check-vendor-drift.py` flagged 20 manual vendors at base v1.12.1 vs pin
+v1.13.0. Upstream **changed** these - reconcile by hand:
+`compose/ui/ui/src/commonMain/.../platform/Synchronization.kt`,
+`compose/ui/ui-text/src/commonMain/.../text/platform/Synchronization.kt`,
+`compose/ui/ui/src/nativeMain/.../node/GraphicsLayerOwnerLayer.kt`, plus the
+ones the run reported as "clone diff unavailable" (re-run the script after the
+sync succeeds; several are in `ui-graphics` / `ui-text` and may simply have
+moved to `ui-skiko`). Upstream **unchanged** - only re-stamp the
+`VENDOR-BASE` ref: `DomXmlParser.kt`, foundation `Scrollbar.skiko.kt` and
+`v2/Scrollbar.skiko.kt`.
+
 ### Upstream changes to watch during the re-sync
 
 - **Skottie** left core skiko (now `org.jetbrains.skiko:skiko-skottie`). Nothing
@@ -82,9 +140,10 @@ Koin 4.2.2, Coil 3.6.3, Pulse 0.4.1, Ktor 3.6.2, all kotlinx libraries.
 
 ### Steps
 
-1. Branch: `git switch -c chore/compose-1.13.0`.
-2. Edit `compose.properties` (both refs) and the catalog rows above.
-3. `scripts/compose-fork/sync.sh`, then
+1. ~~Branch `chore/compose-1.13.0`~~ (done).
+2. ~~Edit `compose.properties` (both refs) and the catalog rows above~~ (done,
+   commit `2e4b822a`; Gradle 9.9.3 not done yet).
+3. Do "The ui-skiko split" above, then `scripts/compose-fork/sync.sh`, then
    `python3 scripts/compose-fork/check-vendor-drift.py` - reconcile every
    `VENDOR-BASE` file whose upstream base changed between v1.12.2 and v1.13.0,
    re-stamp the rest. `python3 scripts/compose-fork/audit-exclusions.py`.
