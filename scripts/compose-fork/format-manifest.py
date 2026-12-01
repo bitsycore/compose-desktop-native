@@ -224,7 +224,7 @@ def discover_manifests(repo_root):
 	results = []
 	for dirpath, dirs, files in os.walk(repo_root):
 		# Prune build / gradle / tool dirs
-		dirs[:] = [d for d in dirs if d not in {'build', '.gradle', '.git', 'node_modules'}]
+		dirs[:] = [d for d in dirs if d not in {'build', '.gradle', '.git', 'node_modules', '.claude'}]
 		if 'compose-fork.txt' in files:
 			# Avoid the legacy scripts/compose-fork/manifest.txt (has a different name anyway).
 			results.append(os.path.join(dirpath, 'compose-fork.txt'))

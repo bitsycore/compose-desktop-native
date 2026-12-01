@@ -69,7 +69,7 @@ def strip_fork_header(inText):
 vLocal = {}
 for vPath in pathlib.Path(".").rglob("*.kt"):
 	vAsPosix = vPath.as_posix()
-	if "/src/vendor/" in vAsPosix or "/build/" in vAsPosix:
+	if "/src/vendor/" in vAsPosix or "/build/" in vAsPosix or ".claude" in vPath.parts:
 		continue
 	if "/src/" not in vAsPosix:
 		continue
@@ -81,7 +81,7 @@ for vPath in pathlib.Path(".").rglob("*.kt"):
 
 vRows = []
 for vManifest in pathlib.Path(".").rglob("compose-fork.txt"):
-	if "build" in vManifest.parts:
+	if "build" in vManifest.parts or ".claude" in vManifest.parts:
 		continue
 	vModule = vManifest.parent
 	vRepoKey = "COMPOSE_CORE_REF"

@@ -85,6 +85,8 @@ def main() -> int:
     for f in REPO.rglob("*.kt"):
         if "/src/vendor/" in f.as_posix():
             continue  # gitignored verbatim re-sync tree - not manual vendors
+        if ".claude" in f.relative_to(REPO).parts:
+            continue  # session worktrees hold whole repo copies
         try:
             text = f.read_text(encoding="utf-8", errors="ignore")
         except Exception:

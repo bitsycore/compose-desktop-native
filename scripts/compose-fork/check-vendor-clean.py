@@ -28,7 +28,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-PRUNE_DIRS = {'build', '.gradle', '.git', 'node_modules', 'scripts'}
+PRUNE_DIRS = {'build', '.gradle', '.git', 'node_modules', 'scripts', '.claude'}  # .claude: session worktrees hold whole repo copies
 
 
 # ============

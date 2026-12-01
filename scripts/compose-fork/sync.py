@@ -133,7 +133,7 @@ def _need_repo(what):
 
 
 # Dirs we never descend into when auto-discovering manifests.
-PRUNE_DIRS = {'build', '.gradle', '.git', 'node_modules', 'scripts'}
+PRUNE_DIRS = {'build', '.gradle', '.git', 'node_modules', 'scripts', '.claude'}  # .claude: session worktrees hold whole repo copies
 
 # `compose/<area>/<module>` prefix at the start of an upstream path -- one per
 # sparse-checkout dir.
