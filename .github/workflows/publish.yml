@@ -46,6 +46,13 @@ jobs:
             host: windows
             target: MingwX64
             exe_ext: exe
+            # Build from a copy on C: (NTFS). Since the 2026-11-30 images the
+            # runner's D: drive - where the workspace lives - is ReFS
+            # (actions/runner-images#15315), and K/N's lld cannot write its
+            # output there: "failed to write output '...demo.exe': not
+            # supported" broke v1.13.0-1. Klib compilation was unaffected; only
+            # the final exe link fails. Forward slashes so the release glob works.
+            workdir: C:/cdn
             # WINDOWS owns the root KotlinMultiplatform metadata modules: it is
             # the ONLY host that declares every target (vHostSupportsMingw is
             # host-gated), so only its generated .module files carry the full
@@ -67,8 +74,28 @@ jobs:
       PUBLISH_VERSION: ${{ github.ref_name }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+    # Every run step works in matrix.workdir when the host sets one (Windows:
+    # the C: copy below), else in the checkout itself.
+    defaults:
+      run:
+        working-directory: ${{ matrix.workdir || github.workspace }}
+
     steps:
       - uses: actions/checkout@v7
+
+      # Windows only: mirror the checkout (with .git, so sync.sh's git use works)
+      # onto C: - see matrix.workdir. Everything after this builds there; the D:
+      # checkout stays only for hashFiles(), which reads inside the workspace.
+      - name: Copy checkout to NTFS (Windows)
+        if: matrix.workdir != ''
+        working-directory: ${{ github.workspace }}
+        shell: pwsh
+        run: |
+          $dst = '${{ matrix.workdir }}'.Replace('/', '\')
+          robocopy $env:GITHUB_WORKSPACE $dst /E /NFL /NDL /NJH /NP
+          # robocopy: 0-7 = success (files copied / extras), 8+ = failure.
+          if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
+          exit 0
 
       - name: Set up JDK 21
         uses: actions/setup-java@v6
@@ -115,7 +142,8 @@ jobs:
         id: cache-libs
         uses: actions/cache@v6
         with:
-          path: libs
+          # Relative paths resolve against the D: checkout, not defaults.run.
+          path: ${{ matrix.workdir && format('{0}/libs', matrix.workdir) || 'libs' }}
           key: sdl-libs-v3-${{ matrix.host }}-${{ hashFiles('scripts/build-sdl/**') }}
 
       - name: Build static native deps
@@ -305,5 +333,5 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          files: dist/*.zip
+          files: ${{ matrix.workdir && format('{0}/dist/*.zip', matrix.workdir) || 'dist/*.zip' }}
           fail_on_unmatched_files: true
