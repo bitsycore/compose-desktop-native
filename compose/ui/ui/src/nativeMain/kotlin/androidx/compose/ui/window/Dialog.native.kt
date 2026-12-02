@@ -221,7 +221,12 @@ actual fun Dialog(
 				// a dismiss. Descendants keep receiving their normal pointer
 				// events because we only touch changes that reach us
 				// UN-consumed on the Main pass, and even then we consume
-				// silently.
+				// silently. MOVES are never consumed: a click whose pointer
+				// moves while pressed (any trackpad click) would otherwise be
+				// cancelled - foundation's tap detector drops the gesture when
+				// it sees a consumed change between down and up, so every
+				// dialog button "did nothing" (apidemo's Replace-session
+				// dialog; demo --menudialogtest pass 3).
 				Layout(
 					content = content,
 					modifier = Modifier
@@ -237,6 +242,7 @@ actual fun Dialog(
 							awaitPointerEventScope {
 								while (true) {
 									val vEv = awaitPointerEvent()
+									if (vEv.type == PointerEventType.Move) continue
 									vEv.changes.forEach { if (!it.isConsumed) it.consume() }
 								}
 							}
@@ -269,10 +275,15 @@ actual fun Dialog(
 				// consumed Press here (content descendants had first crack
 				// via the Main pass, so if we see un-consumed it wasn't on
 				// any child interactive) also triggers onDismissRequest.
+				// Moves pass through unconsumed for the same reason as the
+				// content wrapper above (consuming them cancels clicks in
+				// progress); nothing underneath can start a drag without the
+				// press this consumes.
 				.pointerInput(properties.dismissOnClickOutside, onDismissRequest) {
 					awaitPointerEventScope {
 						while (true) {
 							val vEv = awaitPointerEvent()
+							if (vEv.type == PointerEventType.Move) continue
 							val vCh = vEv.changes.firstOrNull() ?: continue
 							if (vCh.isConsumed) continue
 							vCh.consume()

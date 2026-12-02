@@ -150,6 +150,12 @@ fun main(args: Array<String>) {
         runDialogAnimTest()
         return
     }
+    // apidemo's "Default session" flow: a DropdownMenuItem closes its menu and
+    // opens a Dialog in one click; the dialog's Cancel must then close it.
+    if (args.any { it == "--menudialogtest" }) {
+        runMenuDialogTest()
+        return
+    }
     // Traces AnimatedVisibility(fade+expand/shrink) frame-by-frame: the AV
     // container's animated size + the Y of a marker below it, across three
     // toggles - diagnoses end-of-animation size snaps / instant transitions.
