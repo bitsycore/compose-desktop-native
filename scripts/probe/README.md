@@ -13,22 +13,25 @@ would catch whatever's on top).
 
 ```bash
 # screenshot a demo screen
-python scripts/probe/probe.py demo --screen=Images --shot images.png
+python3 scripts/probe/probe.py demo --screen=Images --shot images.png
 
 # press-and-hold a point (fraction of the window) and capture DURING the press
-python scripts/probe/probe.py demo --screen=Buttons --hold 0.1,0.32 --shot press.png
+python3 scripts/probe/probe.py demo --screen=Buttons --hold 0.1,0.32 --shot press.png
 
 # hover then capture
-python scripts/probe/probe.py demo --screen=Shapes --hover 0.3,0.45 --shot hov.png
+python3 scripts/probe/probe.py demo --screen=Shapes --hover 0.3,0.45 --shot hov.png
 
 # an app built elsewhere (e.g. the bridge example)
-python scripts/probe/probe.py shared --exe /path/to/shared.exe --click 0.5,0.5 --shot x.png
+python3 scripts/probe/probe.py shared --exe /path/to/shared.exe --click 0.5,0.5 --shot x.png
 ```
 
 - `proc` = the window's process name (`demo`, `apidemo`, `shared`).
-- Actions run in order; `--hold` captures mid-press (async), `--click` /
-  `--hover` complete first. `--shot` captures after `--settle` seconds.
-- Windows-only (uses Win32 input + PrintWindow). Pillow only needed if you
+- Actions always run in a fixed order, whatever the flag order: `--hover`, then
+  `--click`, then `--hold` (which captures mid-press). `--shot` captures after
+  `--settle` seconds. Other flags: `--args`, `--boot` (seconds before input,
+  default 4), `--hold-ms` (default 900), `--exe`.
+- Windows-only (uses Win32 input + PrintWindow). On macOS / Linux use the
+  demo's in-app probes (`demo.kexe --clicktest`, ...; see TOOLING.md). Pillow only needed if you
   post-process the PNG.
 
 Pairs with `scripts/parity/` (whole-screen diffing); this is for targeted

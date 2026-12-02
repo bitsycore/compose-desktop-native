@@ -66,7 +66,7 @@ private const val kBridgeFontsTask = "bundleComposeNativeFonts"
  * - Stages the same fonts (always full, never subset) plus the bridge plugin's default
  *   Noto fonts onto the JVM classpath via jvmProcessResources: the :material-symbols
  *   JVM actual loads font/<Style>.ttf, and the parity harness's JVM leg renders with
- *   the same NotoSans as the native leg (P0.3, RENDERER.md §8).
+ *   the same NotoSans as the native leg.
  */
 fun Project.registerComposeFontBundling(configure: ComposeFontBundlingConfig.() -> Unit) {
 	val vConfig = ComposeFontBundlingConfig().apply(configure)

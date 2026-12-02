@@ -13,7 +13,7 @@
 #     why it is safe. Today there is one: androidxSavedState.
 #
 #  Keep in lockstep with the upstream git refs in
-#  scripts/compose-fork/compose.properties, and with the "Pinned versions"
+#  scripts/compose-fork/compose.properties, and with the "Versions"
 #  tables in README.md.
 #
 # ==========================================================================

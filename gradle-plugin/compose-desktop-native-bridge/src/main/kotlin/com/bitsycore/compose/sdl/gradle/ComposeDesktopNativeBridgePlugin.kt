@@ -189,6 +189,10 @@ class ComposeDesktopNativeBridgePlugin : Plugin<Any> {
 // ==================
 
 private fun installBridge(project: Project) {
+	// Applied in settings AND in the module (a common mix-up): the second install
+	// would re-register the same configurations and tasks and fail the build.
+	// The extension below is created exactly once, so it marks "already installed".
+	if (project.extensions.findByName("composeDesktopNative") != null) return
 	installResourcePackaging(project)
 	installNativeApplicationDsl(project)
 	installWindowsSkiaDll(project)
@@ -199,17 +203,15 @@ private fun installBridge(project: Project) {
 	// Advertise the Compose versions the port tracks so consumers align their
 	// official coords without guessing. Extension for the common per-module apply
 	// (type-safe accessor); extra properties for the settings apply (no accessor).
-	if (project.extensions.findByName("composeDesktopNative") == null) {
-		project.extensions.create(
-			"composeDesktopNative",
-			ComposeDesktopNativeBridgeExtension::class.java,
-			version,
-			bridgeProperty("compose"),
-			bridgeProperty("composeMaterial3"),
-			bridgeProperty("composeMaterial3Adaptive"),
-			bridgeProperty("composeRuntime"),
-		)
-	}
+	project.extensions.create(
+		"composeDesktopNative",
+		ComposeDesktopNativeBridgeExtension::class.java,
+		version,
+		bridgeProperty("compose"),
+		bridgeProperty("composeMaterial3"),
+		bridgeProperty("composeMaterial3Adaptive"),
+		bridgeProperty("composeRuntime"),
+	)
 	project.extensions.extraProperties.let { extra ->
 		extra["composeDesktopNative.version"] = version
 		extra["composeDesktopNative.compose"] = bridgeProperty("compose")

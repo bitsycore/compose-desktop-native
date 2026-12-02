@@ -8,6 +8,5 @@ import androidx.compose.ui.graphics.SkiaGraphicsContext
 // ==================
 
 /** The Skia leg uses upstream's SkiaGraphicsContext, which owns a skiko
-   RenderNodeContext and creates upstream GraphicsLayer(skiko.RenderNode) instances.
-   See RENDERER.md (B6.2, section 4). */
+   RenderNodeContext and creates upstream GraphicsLayer(skiko.RenderNode) instances. */
 actual fun createGraphicsContext(): GraphicsContext = SkiaGraphicsContext()

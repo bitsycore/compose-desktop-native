@@ -23,8 +23,7 @@ Requires on every host: git, cmake, python 3. Ninja is fetched into
 libs/.build/ninja-bin when absent. Windows also needs a mingw-w64 g++ on PATH
 (for SDL3's GameInput backend; K/N's bundled mingw is C-only). URLs + refs for
 each library come from build-sdl.properties; edit it to change versions or
-repos, or set the corresponding env vars (SDL_URL / SDL_REF / SDL_IMAGE_URL /
-SDL_IMAGE_REF / SDL_TTF_URL / SDL_TTF_REF / FREETYPE_URL / FREETYPE_TAG) for a
+repos, or set an env var of the same name (e.g. SDL_URL / SDL_REF) for a
 one-off override.
 """
 

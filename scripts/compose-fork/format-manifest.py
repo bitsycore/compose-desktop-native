@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# LEGACY - every manifest in the repo now uses the SET_REPO / SET_FOLDER / `->`
+# folder style, which this script does not understand; it refuses those files
+# (rewriting them would drop every directive). sync.py re-annotates folder-style
+# manifests itself. Kept only for a hand-written per-file manifest.
+#
 # Canonicalize a per-module `<module>/compose-fork.txt` manifest in place.
 # Each manifest lives alongside its Gradle module's `build.gradle.kts` and lists
 # upstream files vendored into that specific module. Dest paths are relative to
@@ -192,6 +197,11 @@ def run_one(path, check, cmp_ref):
 	module = module_name(path)
 	with open(path, encoding='utf-8') as f:
 		cur = f.read()
+	# Folder-style manifests are sync.py's; canonical() would rewrite them from
+	# per-file entries alone and silently drop SET_REPO / SET_FOLDER / -> / ! lines.
+	if 'SET_FOLDER' in cur or '->' in cur:
+		sys.stderr.write('skip %s: folder-style manifest (maintained by sync.py)\n' % path)
+		return 0
 
 	added = 0
 	text = cur

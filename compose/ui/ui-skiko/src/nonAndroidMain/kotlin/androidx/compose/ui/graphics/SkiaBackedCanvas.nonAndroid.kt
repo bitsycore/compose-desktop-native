@@ -22,7 +22,6 @@
 // which draws through THIS canvas. Bridged methods forward to `skiaLeafDrawer`
 // using `internalSkiaCanvas`. (Plus the K2 @file:Suppress every vendored file gets:
 // the @file:JvmName below has no JVM target to resolve against in this module.)
-// See RENDERER.md (B6.1, section 4).
 
 @file:Suppress("OPTIONAL_DECLARATION_USAGE_IN_NON_COMMON_SOURCE", "LESS_VISIBLE_TYPE_ACCESS_IN_INLINE")
 @file:OptIn(InternalComposeUiApi::class)

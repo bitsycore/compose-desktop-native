@@ -21,8 +21,8 @@ Examples:
 
 `proc` is the window's process name (demo / apidemo / shared). Native apps
 built here use the mingwX64 debug exe by default; override with --exe. Actions
-run in order; --shot captures after them. Windows-only. Needs Pillow only if
-you pass --crop.
+run in a fixed order (--hover, --click, --hold); --shot captures after them.
+Windows-only.
 """
 import argparse, subprocess, sys, time, os, signal
 from pathlib import Path

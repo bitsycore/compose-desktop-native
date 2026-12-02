@@ -7,10 +7,11 @@ linuxX64, linuxArm64, macosArm64 - no JVM).
 
 Gradle dependency-substitution rules cannot ship inside a Maven artifact, so
 this plugin carries them instead: on every configuration belonging to a native
-desktop target it substitutes the official `org.jetbrains.compose.*`
-coordinates for the published `com.bitsycore.compose.sdl:*` klibs. All other
-targets (android / jvm / iOS / wasm) keep resolving the official artifacts
-untouched. `org.jetbrains.compose.runtime` is never substituted - the official
+desktop target it replaces the official coordinates (`org.jetbrains.compose.*`,
+and the vendored ecosystem libraries below) with the port's published klibs
+(`com.bitsycore.compose.*`, `com.bitsycore.koin`, ...; full list under
+[What gets substituted](#what-gets-substituted)). All other targets
+(android / jvm / iOS / wasm) keep resolving the official artifacts untouched. `org.jetbrains.compose.runtime` is never substituted - the official
 runtime klibs serve every target.
 
 ## Usage
@@ -24,10 +25,10 @@ pluginManagement {
         gradlePluginPortal()
         mavenCentral()
     }
-}
-
-plugins {
-    id("com.bitsycore.compose-desktop-native.bridge") version "<release-version>"
+    plugins {
+        // Pins the version only; the module below applies it.
+        id("com.bitsycore.compose-desktop-native.bridge") version "<release-version>"
+    }
 }
 
 dependencyResolutionManagement {
@@ -54,6 +55,7 @@ dependencyResolutionManagement {
 // them against compose.properties.
 plugins {
     kotlin("multiplatform")
+    kotlin("plugin.compose")
     id("org.jetbrains.compose")
     id("com.bitsycore.compose-desktop-native.bridge")
 }
@@ -67,14 +69,19 @@ kotlin {
             implementation("org.jetbrains.compose.foundation:foundation:${composeDesktopNative.compose}")
             implementation("org.jetbrains.compose.material3:material3:${composeDesktopNative.composeMaterial3}")
         }
+        // The native app shell (nativeComposeApp / Window / Tray) is the port's
+        // own API - no official coordinate to substitute, depend on it directly.
+        nativeMain.dependencies {
+            implementation("com.bitsycore.compose:desktop-native-window:${composeDesktopNative.version}")
+        }
     }
 }
 ```
 
-`composeDesktopNative` exposes four read-only values: `compose` (ui /
-foundation / animation / material), `composeMaterial3` (versioned separately
-upstream), `composeRuntime`, and `version` (the port klib version being
-substituted). You can still write literal versions if you prefer; the extension
+`composeDesktopNative` exposes five read-only values: `compose` (ui /
+foundation / animation / material), `composeMaterial3` and
+`composeMaterial3Adaptive` (each versioned separately upstream),
+`composeRuntime`, and `version` (the port klib version being substituted). You can still write literal versions if you prefer; the extension
 just removes the drift.
 
 ### Ecosystem libraries
@@ -86,8 +93,9 @@ they resolve everywhere:
 
 ```kotlin
 commonMain.dependencies {
-    // Koin - koin-core already ships desktop-native klibs; these four are the
-    // ones upstream builds for apple + android only.
+    // Koin - koin-core already ships desktop-native klibs and is used as-is;
+    // koin-compose, koin-compose-viewmodel, koin-compose-navigation3 (and
+    // koin-core-viewmodel underneath) are the vendored, substituted ones.
     implementation("io.insert-koin:koin-core:4.2.2")
     implementation("io.insert-koin:koin-compose:4.2.2")
     implementation("io.insert-koin:koin-compose-viewmodel:4.2.2")
@@ -115,9 +123,34 @@ Two caveats:
   If your own build also pulls the `org.jetbrains.androidx.lifecycle:*` mirrors,
   you will get the same classes twice - pick one.
 
+### What gets substituted
+
+On native desktop configurations only, each official coordinate below resolves to
+the port's klib at `composeDesktopNative.version`:
+
+| Official | Modules |
+|---|---|
+| `org.jetbrains.compose.ui` | ui, ui-graphics, ui-text, ui-skiko, ui-unit, ui-geometry, ui-util, ui-backhandler, ui-tooling-preview |
+| `org.jetbrains.compose.foundation` | foundation, foundation-layout |
+| `org.jetbrains.compose.animation` | animation, animation-core, animation-graphics |
+| `org.jetbrains.compose.material3` / `.material` | material3, material3-ripple / material-ripple |
+| `org.jetbrains.compose.material3.adaptive` | adaptive, adaptive-layout, adaptive-navigation, adaptive-navigation3 |
+| `org.jetbrains.compose.components` | components-resources |
+| `org.jetbrains.androidx.navigation3` | navigation3-ui |
+| `io.insert-koin` | koin-core-viewmodel, koin-compose, koin-compose-viewmodel, koin-compose-navigation3 |
+| `io.coil-kt.coil3` | coil-core, coil, coil-compose-core, coil-compose, coil-svg, coil-network-core, coil-network-ktor3 |
+| `com.bitsycore.lib` | pulse, pulse-viewmodel, pulse-compose, pulse-test |
+
+Never substituted: the Compose runtime, `koin-core`, the androidx architecture
+libraries (lifecycle, savedstate, navigation3-runtime, navigationevent,
+window-core - they ship desktop-native klibs), and the port's own
+`desktop-native-window` / `sdl-core`. The source of truth is `bridgeTable` in
+`ComposeDesktopNativeBridgePlugin.kt`.
+
 ### Settings-wide or per-module
 
-The plugin applies at either level:
+The plugin applies at either level, but only one of them per build (applying in
+both is ignored the second time):
 
 ```kotlin
 // settings.gradle.kts - every module of the build
@@ -144,6 +177,7 @@ project extra properties:
 val compose = project.extra["composeDesktopNative.compose"] as String
 val material3 = project.extra["composeDesktopNative.composeMaterial3"] as String
 val runtime = project.extra["composeDesktopNative.composeRuntime"] as String
+// also composeDesktopNative.composeMaterial3Adaptive and composeDesktopNative.version
 ```
 
 ## compose.desktop.native - the application block for native
@@ -232,6 +266,7 @@ compose.desktop {
         fonts {
             bundleNotoSans.set(false)        // optional: FontFamily.Default → system sans-serif
             bundleNotoSansItalic.set(false)  // optional: Italic → synthetic slant of NotoSans
+                                             // (also skipped when bundleNotoSans is false)
             bundleNotoSansMono.set(false)    // optional: FontFamily.Monospace → system monospace
         }
     }
@@ -249,7 +284,9 @@ Your own fonts go through Compose Resources (`Res.font.*`) as usual.
 If the module also applies the official `org.jetbrains.compose` plugin, the
 bridge completes the resources story on the native desktop targets: it
 registers a `package<Variant>ComposeResources<Target>` task per native
-executable that bundles the Compose plugin's prepared resources into
+executable that bundles the target's aggregated resources (this module's plus
+its dependencies', from Kotlin's `<target>AggregateResources`; the Compose
+plugin's prepared resources when that task doesn't exist) into
 `data.kres` next to the binary (a STORED zip the port's runtime reads via
 SDL_GetBasePath). Files under `src/commonMain/composeResources/` + the
 generated `Res.*` accessors then work exactly like on every other platform -
@@ -269,6 +306,23 @@ overrides follow the default hierarchy (a `mingwX64Main` resource beats a
 fseek+fread). Pass `-PcompressResources=true` (or set it in `gradle.properties`)
 to DEFLATE them for a smaller distributable - the runtime inflates on read.
 
+## Windows runtime files
+
+On mingwX64, Skia comes from the bitsycore skiko fork as a DLL, and Skia's text
+shaping needs its ICU data file. Kotlin/Native has no runtime library loader, so
+both must sit next to the `.exe`. The plugin provisions them for every mingwX64
+executable, after `link*ExecutableMingwX64` and before `run*ExecutableMingwX64`:
+
+- `provisionSkikoDll{Debug,Release}MingwX64` copies `skiko-windows-x64.dll` from
+  `com.bitsycore.skiko:skiko-mingwx64:<v>:windows-x64@dll`.
+- `provisionSkikoIcu{Debug,Release}MingwX64` extracts `icudtl.dat` from the
+  official `org.jetbrains.skiko:skiko-awt-runtime-windows-x64` jar (Maven Central).
+  Without it, the first paragraph layout aborts.
+
+`<v>` defaults to the fork the port was built against; override it with
+`-PskikoMingwVersion=<v>`. A Windows distributable is therefore `<app>.exe`,
+`data.kres`, `skiko-windows-x64.dll` and `icudtl.dat`.
+
 ## Notes
 
 - The substituted klib version defaults to the plugin's own version (both ship
@@ -284,6 +338,8 @@ to DEFLATE them for a smaller distributable - the runtime inflates on read.
   the official artifacts at the version you write, so matching what the port
   tracks keeps every target on the same API. The values come straight from the
   release the plugin shipped with; no need to read `compose.properties` by hand.
-- Requires Gradle 8.8+ when applied in settings (`gradle.lifecycle.beforeProject`).
+- Needs a Gradle daemon on JVM 17+. The settings apply uses
+  `gradle.lifecycle.beforeProject` (Gradle 8.8+); the plugin is built and tested
+  with Gradle 9.x and Kotlin 2.4.
 - App windowing/main-loop (`com.bitsycore.compose:desktop-native-window`) is the
   port's own API - depend on it directly; no substitution involved.

@@ -17,8 +17,9 @@ as a native binary, with no JVM. One executable for macOS (arm64), Linux
 | Linux x64 / arm64 | `linuxX64` / `linuxArm64` | Skia / OpenGL (official Skiko) |
 | Windows x64 | `mingwX64` | Skia / OpenGL ([bitsycore Skiko fork](https://maven.bitsycore.com/releases)) |
 
-A distributable is the executable plus a `data.kres` resource bundle (and
-`skiko-windows-x64.dll` on Windows). SDL3 is linked in statically.
+A distributable is the executable plus a `data.kres` resource bundle; on
+Windows also `skiko-windows-x64.dll` and Skia's `icudtl.dat`, which the bridge
+plugin puts next to the `.exe`. SDL3 is linked in statically.
 
 ## Philosophy: stay close to upstream
 
@@ -55,16 +56,24 @@ Android, JVM, iOS and web keep the official artifacts.
 ```kotlin
 plugins {
     kotlin("multiplatform")
+    kotlin("plugin.compose")
     id("org.jetbrains.compose")
     id("com.bitsycore.compose-desktop-native.bridge") version "<release>"
 }
 
 kotlin {
-    sourceSets.commonMain.dependencies {
-        // The plugin exposes the Compose versions the port tracks.
-        implementation("org.jetbrains.compose.ui:ui:${composeDesktopNative.compose}")
-        implementation("org.jetbrains.compose.foundation:foundation:${composeDesktopNative.compose}")
-        implementation("org.jetbrains.compose.material3:material3:${composeDesktopNative.composeMaterial3}")
+    macosArm64(); linuxX64(); mingwX64()   // plus jvm(), android, iOS... as usual
+    sourceSets {
+        commonMain.dependencies {
+            // The plugin exposes the Compose versions the port tracks.
+            implementation("org.jetbrains.compose.ui:ui:${composeDesktopNative.compose}")
+            implementation("org.jetbrains.compose.foundation:foundation:${composeDesktopNative.compose}")
+            implementation("org.jetbrains.compose.material3:material3:${composeDesktopNative.composeMaterial3}")
+        }
+        // The native entry point (nativeComposeApp / Window / Tray) is the port's own API.
+        nativeMain.dependencies {
+            implementation("com.bitsycore.compose:desktop-native-window:${composeDesktopNative.version}")
+        }
     }
 }
 ```
@@ -80,10 +89,12 @@ is a complete Android + JVM + native project.
 
 ### Write an app
 
-The entry point mirrors Compose Desktop's `application { Window(...) }`:
+The entry point mirrors Compose Desktop's `application { Window(...) }`
+(`nativeComposeApp`, `Window` and `Tray` are in `com.compose.sdl`;
+`rememberWindowState` is upstream's `androidx.compose.ui.window`; other imports
+omitted):
 
 ```kotlin
-import com.compose.sdl.*
 
 fun main() = nativeComposeApp {
     var showInspector by remember { mutableStateOf(false) }
@@ -107,14 +118,15 @@ fun main() = nativeComposeApp {
 ```
 
 - `Window()` takes Compose Desktop's parameters (`state`, `visible`,
-  `undecorated`, `transparent`, `resizable`, `alwaysOnTop`, key handlers, …).
-  `WindowState` is upstream's: size, position, placement and minimized sync both
-  ways with the OS.
+  `undecorated`, `transparent`, `resizable`, `alwaysOnTop`, key handlers, …),
+  except that `icon` is an `AppWindowIcon` (images bundled in `data.kres`), plus
+  port-only `gpu`, `showFpsInTitle` and `onFrame`. `WindowState` is upstream's:
+  size, position, placement and minimized sync both ways with the OS.
 - Each window has its own `Lifecycle`, `ViewModelStore` and
   `SavedStateRegistry`, so ViewModels and saved state work as on Android.
 - `nativeComposeWindow(title = …) { }` is the single-window shortcut.
-- Port-only extras live on `LocalComposeNativeWindow.current` (pixel density,
-  FPS, renderer name, `raise()`) and `rawSdlHandles()` gives the raw SDL / GL /
+- Port-only extras live on `LocalComposeNativeWindow.current`: pixel density,
+  FPS, renderer name, `raise()`, and `rawSdlHandles()` for the raw SDL / GL /
   Metal handles when you need SDL directly.
 
 The entry point is the one native-specific piece: everything inside `Window`
@@ -128,7 +140,7 @@ bridge plugin, so you still declare their official coordinates:
 
 | Library | Why it's vendored |
 |---|---|
-| Compose `ui`, `foundation`, `animation`, `material3`, `material-ripple` | the port itself |
+| Compose `ui` (with `ui-graphics`, `ui-text`, `ui-skiko`, …), `foundation`, `animation`, `material3`, `material3-ripple`, `material-ripple` | the port itself |
 | `material3-adaptive` (all four modules) | upstream publishes apple targets only |
 | `components-resources`, `navigation3-ui` | no Linux / Windows klibs upstream |
 | Koin `koin-compose*` / `koin-core-viewmodel` | apple + android only upstream (`koin-core` is used as-is) |
@@ -170,7 +182,7 @@ Every host needs `git`, `cmake` and Python 3, plus the Xcode command line tools
 (macOS), gcc and the X11 / Wayland dev headers (Linux), or a mingw-w64 g++ on
 `PATH` (Windows). Windows builds must run on Windows.
 
-The repo has two sample apps: **`:demo`**, a tour of 30+ screens of Compose and
+The repo has two sample apps: **`:demo`**, a tour of 50+ screens of Compose and
 Material 3, and **`:apidemo`**, a Postman-style REST client with mTLS and
 TLS-chain inspection.
 
@@ -182,7 +194,7 @@ TLS-chain inspection.
   probes, the release runbook.
 - [CLAUDE.md](CLAUDE.md): architecture, module layout, vendoring rules,
   source sets and common pitfalls.
-- [PLAN.md](PLAN.md): known gaps and the road to 1.0.
+- [PLAN.md](PLAN.md): open work and known gaps.
 - [Bridge plugin](gradle-plugin/compose-desktop-native-bridge/README.md):
   consuming the port from another build.
 

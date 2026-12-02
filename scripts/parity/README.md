@@ -1,47 +1,51 @@
 # Parity harness
 
-Renders every `:demo` screen on the **native** (SDL/Skia, Kotlin/Native) stack
-and on the **JVM** upstream-Compose stack from the *same* commonMain
+Renders every `:demo` screen on the **native** stack (this port, Kotlin/Native)
+and on the **JVM** stack (stock Compose Desktop) from the *same* commonMain
 composables, then pixel-diffs them per screen. It's a regression net: a screen
-whose difference jumps far above its usual level is a port bug (missing
-content, wrong shape/colour, broken clip). Several of this project's renderer
-regressions would have surfaced here.
+whose difference jumps above its baseline is a port bug (missing content, wrong
+shape or colour, broken clip).
 
 ```bash
-python scripts/parity/parity.py                 # all screens (builds first)
-python scripts/parity/parity.py Buttons Shapes  # a subset
-python scripts/parity/parity.py --no-build      # reuse the last renders
-python scripts/parity/parity.py --gpu=sdl3      # native renderer (default sdl3)
+python3 scripts/parity/parity.py                     # all screens (builds first)
+python3 scripts/parity/parity.py Buttons Shapes      # a subset
+python3 scripts/parity/parity.py --no-build          # reuse the last renders
+python3 scripts/parity/parity.py --gpu=opengl        # force a native driver (auto|cpu|metal|opengl)
+python3 scripts/parity/parity.py --target=linuxX64   # explicit native target
+python3 scripts/parity/parity.py --update-baselines  # re-seed baselines.json from this run
 ```
 
-Output → `build/parity/` (gitignored):
+Output goes to `build/parity/` (gitignored):
 
-- `<pct>_<Name>_compare.png` - native ∣ jvm ∣ amplified-diff, side by side
+- `<pct>_<Name>_compare.png` - native | jvm | amplified diff, side by side
 - `<pct>_<Name>_diff.png` - the amplified difference heatmap alone
 - `report.txt` - screens ranked by % differing
 
-The `<pct>` prefix is zero-padded, so a plain file listing (or the report)
-sorts worst-first.
+The zero-padded `<pct>` prefix makes a plain file listing sort worst-first.
+
+## The gate
+
+`baselines.json` holds each screen's expected % per native target (key:
+`macosArm64`, ...). A screen fails when it exceeds its baseline by more than
+max(3 points, 25%), and the script exits non-zero. A target with no baselines
+runs without gating (it says so). Re-seed with `--update-baselines` only when a
+difference legitimately moved, and say why in the commit.
+
+Since 1.13 both stacks use upstream's text engine and the same bundled Noto
+fonts, so most screens differ by well under 1% (2026-12-02, macOS: all under 6%,
+the date pickers highest).
 
 ## Reading the result
 
-**Absolute % is not the metric - the ranking is.** The two stacks use
-different default fonts, so text carries a steady baseline difference (in the
-heatmap, every text line shows a faint *doubled* ghost from slightly different
-line metrics). Buttons, cards, shapes, images should align (dark). So:
-
-- **doubled/ghosted text, dark shapes** → normal font drift.
-- **a solid bright block, or a shape present on one side only** → a real
-  regression. Open the `_compare.png` to see which stack is wrong.
-
-Compare a screen's % against its neighbours and its own history: Buttons ~16%,
-Shapes ~14%, Colors ~4% are the healthy baseline (mostly text). A screen that
-reads 60% when text-light is the bug.
+- **faint doubled text, dark shapes**: sub-pixel text drift, normal.
+- **a solid bright block, or a shape on one side only**: a real regression.
+  Open the `_compare.png` to see which stack is wrong.
 
 ## Requirements
 
-- Windows for the native leg today (mingwX64 exe); the JVM leg is host-neutral.
+- Runs the native leg for the host's target: macosArm64, linuxX64, linuxArm64 or
+  mingwX64 (no Intel macOS). The JVM leg is host-neutral.
 - Pillow (`pip install pillow`).
-- The JVM leg renders all screens headlessly via `ImageComposeScene` in one
-  process (`:demo:run --args=--screenshot-all=…`); native takes one exe launch
-  per screen.
+- The JVM leg renders every screen in one process
+  (`:demo:run --args=--screenshot-all=<dir>`); the native leg launches the exe
+  once per screen.
