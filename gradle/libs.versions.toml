@@ -10,7 +10,7 @@
 #     src/vendor were compiled against them.
 #  2. If CMP does not integrate it, pin the latest release.
 #  3. Deliberate exceptions to (1) are allowed, but each one is COMMENTED with
-#     why it is safe. Today there is one: androidxSavedState.
+#     why it is safe. Today there are none.
 #
 #  Keep in lockstep with the upstream git refs in
 #  scripts/compose-fork/compose.properties, and with the "Versions"
@@ -23,11 +23,11 @@
 # ============
 #  Toolchain
 
-# Policy 2 (not something CMP dictates): latest release. Newer than the Kotlin
-# CMP 1.13.0 is itself built with (2.4.20; its K/N floor is 2.4.0), which is fine - Kotlin/Native reads
-# older klibs, and the whole port + both sample apps compile and link clean on
-# 2.4.21 with no klib API diff against 2.4.0.
-kotlin = "2.4.21"
+# Policy 1: exactly the Kotlin CMP 1.13.0 is built with (release notes; its K/N
+# consumer floor is 2.4.0). Gradle 9.9.x embeds 2.4.21 for build scripts - no
+# Gradle release embeds 2.4.20 - which only affects buildSrc / *.gradle.kts, never
+# the published klibs.
+kotlin = "2.4.20"
 
 # ============
 #  Compose Multiplatform  (CMP-pinned - policy 1)
@@ -72,14 +72,16 @@ androidxCollection = "1.6.0"
 # the androidx stack here - both sets publish linux + mingw + macos for this one.
 androidxWindow = "1.5.1"
 androidxGraphicsShapes = "1.1.0"
-# CMP ships org.jetbrains.androidx.navigationevent 1.1.0 == Jetpack 1.1.1; 1.1.2
-# is the latest PATCH of that same minor, so it stays inside policy 1.
-androidxNavigationEvent = "1.1.2"
+# CMP 1.13.0 ships org.jetbrains.androidx.navigationevent 1.1.0 == Jetpack 1.1.1
+# (release notes + its native POMs); navigation3-runtime 1.2.0 requests 1.1.1 too.
+androidxNavigationEvent = "1.1.1"
 # What CMP 1.13.0 ships (redirectversions.toml). The vendored
 # :navigation3:navigation3-ui is that same source, so the runtime must match it.
 navigation3Runtime = "1.2.0"
-# Policy 1: CMP 1.13.0's ui-desktop POM pulls savedstate-compose 1.5.0 (its
-# redirectversions.toml still says 1.5.0-alpha01, but the published POM wins).
+# What every CMP 1.13.0 app resolves: CMP's release table lists 1.4.0 (what its ui
+# module declares), but Compose runtime-saveable 1.13.0 itself requires
+# savedstate-compose 1.5.0, so Gradle lands on 1.5.0 on every target - CMP's own too.
+# Pinning 1.4.0 would be overridden anyway.
 androidxSavedState = "1.5.0"
 
 # ============

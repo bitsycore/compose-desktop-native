@@ -1,4 +1,4 @@
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.13.0-blue.svg?style=flat)](https://github.com/JetBrains/compose-multiplatform)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 
@@ -160,7 +160,7 @@ needs Navigation 2, which has no desktop-native klibs); use
 | | Version |
 |---|---|
 | Compose Multiplatform | 1.13.0 (material3 1.13.0, material3-adaptive 1.4.0-alpha01) |
-| Kotlin | 2.4.21 |
+| Kotlin | 2.4.20 |
 | SDL3 | 3.4.22 |
 | Skiko | 0.156.1 (Windows fork: 0.156.1-mingw.1) |
 | Koin / Coil / Pulse | 4.2.2 / 3.6.3 / 0.4.1 |

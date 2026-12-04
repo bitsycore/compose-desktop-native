@@ -88,10 +88,9 @@ label for a release that clears the P1 list below, or drop the notion.
       Isolated Projects), `-Xexpect-actual-classes` (41) and the fork coordinate
       `com.bitsycore.skiko:skiko:${...}` (7) into one `cdn.native-library` plugin with
       a `skikoFork()` helper.
-- [ ] **P2** Versions that bypass the catalog: `lifecycle-viewmodel-compose:2.11.0` in
-      `compose/ui/ui/build.gradle.kts`; `navigation3-ui:1.1.2` in
-      `demo/build.gradle.kts` (stale against navigation3 1.2.0); runtime string
-      coordinates in `compose/ui/ui/build.gradle.kts`.
+- [x] **P2** Versions that bypass the catalog: lifecycle-viewmodel-compose (:ui) and
+      navigation3-ui (demo, was stale 1.1.2) now come from the catalog; the runtime
+      string coordinates in :ui already use catalog versions.
 - [ ] **P2** CI installs JDK 21 (`publish.yml`) while `gradle/gradle-daemon-jvm.properties`
       asks for 25, so every run downloads a second JDK. Install 25 directly.
 - [ ] **P3** `build.gradle.kts` `consumeVersion` defaults to `"0.1.0"`; derive it from

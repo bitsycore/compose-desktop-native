@@ -56,7 +56,7 @@ kotlin {
                 api(libs.androidx.navigationevent.compose)
                 api(libs.androidx.savedstate)
                 api(libs.androidx.savedstate.compose)
-                api("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
+                api(libs.androidx.lifecycle.viewmodel.compose)
                 api(libs.androidx.lifecycle.runtime.compose)
                 api(libs.androidx.navigation3.runtime)
                 api(libs.androidx.lifecycle.viewmodel.navigation3)

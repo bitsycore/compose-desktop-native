@@ -79,7 +79,7 @@ kotlin {
 
                 // nav3 + lifecycle: real KMP Maven artifacts on every target
                 implementation(libs.androidx.navigation3.runtime)
-                implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.1.2")
+                implementation("org.jetbrains.androidx.navigation3:navigation3-ui:${libs.versions.navigation3Runtime.get()}")
                 implementation(libs.androidx.lifecycle.viewmodel.navigation3)
             }
         }
